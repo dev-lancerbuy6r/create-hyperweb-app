@@ -1,5 +1,4 @@
 import React, { ReactNode } from "react";
-import { WalletStatus } from "@keplr-wallet/stores";
 import { Text, useColorModeValue, Stack, Box } from "@chakra-ui/react";
 import { ConnectedUserCardType } from "./types";
 
@@ -53,19 +52,4 @@ export const ConnectedUserInfo = ({
   icon?: ReactNode;
 }) => {
   return <ConnectedUserCard userName={name} icon={icon} />;
-};
-
-export const UserInfo = ({
-  walletStatus,
-  connected,
-}: {
-  walletStatus: WalletStatus;
-  connected: ReactNode;
-}) => {
-  switch (walletStatus) {
-    case WalletStatus.Loaded:
-      return <>{connected}</>;
-    default:
-      return <></>;
-  }
 };

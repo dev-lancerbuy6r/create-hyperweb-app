@@ -1,5 +1,5 @@
 {
-  "name": "connect-chain",
+  "name": "@cosmos-app/connect-chain",
   "version": "0.1.0",
   "private": true,
   "scripts": {

@@ -1,15 +1,11 @@
 import {
   Box,
-  VStack,
   Divider,
   Grid,
-  Link,
   Heading,
   SimpleGrid,
-  Icon,
   Text,
   Stack,
-  HStack,
   Container
 } from '@chakra-ui/react';
 import {
@@ -19,49 +15,18 @@ import {
   Disconnect,
   NotExist,
   Rejected,
-  UserInfo,
   WalletConnectComponent,
-  Astronaut
+  Astronaut,
+  Dependency,
+  Product
 } from '../components';
 import styles from '../styles/Home.module.css';
 import { useWalletManager, useWallet } from '@cosmos-kit/react';
 import { mapStatusFromCosmosWallet } from "../utils";
 import { MouseEventHandler } from 'react';
 import Head from 'next/head';
-import { LinkIcon } from '@chakra-ui/icons';
+import { dependencies, products } from '../config';
 
-interface FeatureProps {
-  title: string;
-  text: string;
-  href: string;
-}
-
-const Feature = ({ title, text, href }: FeatureProps) => {
-  return (
-    <a href={href} target="_blank">
-      <Box p={5} shadow='md' borderWidth='1px'
-        _hover={{ color: 'purple.500', borderColor: 'purple.300' }}>
-        <Heading fontSize='xl'>{title} &rarr;</Heading>
-        <Text mt={4}>{text}</Text>
-      </Box>
-    </a>
-  );
-};
-
-const dependencies = [
-  {
-    id: 1,
-    title: 'Chakra UI',
-    text: 'A simple, modular and accessible React Component Library.',
-    href: 'https://chakra-ui.com/'
-  },
-  {
-    id: 2,
-    title: 'Next.js',
-    text: 'A React Framework supports hybrid static & server rendering.',
-    href: 'https://nextjs.org/'
-  }
-];
 
 export default function Home() {
   const { connect, disconnect } = useWalletManager();
@@ -78,16 +43,13 @@ export default function Home() {
     disconnect();
   };
 
-  const ConnectedUserInfoCard = (
-    <UserInfo
-      walletStatus={walletStatus}
-      connected={
-        <ConnectedUserInfo name={name || ''} icon={<Astronaut />} />
-      }
-    />
-  );
+  const userInfoCard = (name)
+    ? (
+      <ConnectedUserInfo name={name} icon={<Astronaut />} />
+    )
+    : <></>;
 
-  const ConnectWalletButton = (
+  const connectWalletButton = (
     <WalletConnectComponent
       walletStatus={walletStatus}
       disconnect={
@@ -120,13 +82,13 @@ export default function Home() {
             textAlign={'center'} alignContent={'center'} alignItems='center'>
             <Heading
               fontWeight={800}
-              fontSize={{ base: '2xl', sm: '4xl', md: '6xl' }}
+              fontSize={{ base: '3xl', sm: '4xl', md: '6xl' }}
               lineHeight={'110%'}>
               Cosmos App Made Easy <br />
             </Heading>
             <Heading
               fontWeight={700}
-              fontSize={{ base: '2xl', sm: '4xl', md: '4xl' }}
+              fontSize={{ base: '2xl', sm: '3xl', md: '4xl' }}
               lineHeight={'110%'}>
               <Text as={'span'}>
                 Welcome to {' '}
@@ -135,10 +97,16 @@ export default function Home() {
                 CosmosKit.js + Telescope + Next.js
               </Text>
             </Heading>
-            <HStack pt={30} spacing={2} justifyContent="center" alignItems="center">
-              {ConnectedUserInfoCard}
-              {ConnectWalletButton}
-            </HStack>
+            <Stack
+              pt={30}
+              spacing={{ base: 4, sm: 6 }}
+              direction={{ base: 'column', sm: 'row' }}
+              alignItems="center"
+              justifyContent="center"
+            >
+              {userInfoCard}
+              {connectWalletButton}
+            </Stack>
           </Stack>
           <Grid
             mt={90}
@@ -148,51 +116,12 @@ export default function Home() {
               sm: 'repeat(2, 1fr)',
               md: 'repeat(3, 1fr)',
             }}
-            gap={{ base: '8', sm: '12', md: '8' }}>
-            <Feature
-              title={'Cosmos Kit'}
-              text={'A wallet adapter for react with mobile WalletConnect support for the Cosmos ecosystem.'}
-              href={'https://github.com/cosmology-tech/cosmos-kit'}
-            />
-            <Feature
-              title={'Telescope'}
-              text={'A TypeScript Transpiler for Cosmos Protobufs to generate libraries for Cosmos blockchains.'}
-              href={'https://github.com/osmosis-labs/telescope'}
-            />
-            <Feature
-              title={'Ts Codegen'}
-              text={'The quickest and easiest way to convert CosmWasm Contracts into dev-friendly TypeScript classes.'}
-              href={'https://github.com/CosmWasm/ts-codegen'}
-            />
-            <Feature
-              title={'Cosmology'}
-              text={'Build web3 applications on top of Osmosis and the Cosmos.'}
-              href={'https://github.com/cosmology-tech/cosmology'}
-            />
-            <Feature
-              title={'Chain Registry'}
-              text={'The npm package for the Official Cosmos chain registry.'}
-              href={'https://github.com/cosmology-tech/chain-registry'}
-            />
-            <Feature
-              title={'Videos'}
-              text={'Learn more from the official website of @cosmology-tech.'}
-              href={'https://cosmology.tech/'}
-            />
+            gap={{ base: '3', sm: '6', md: '8' }}>
+            {products.map(product => <Product {...product} key={product.title}></Product>)}
           </Grid>
           <Divider mt={12} mb={12} />
           <SimpleGrid columns={{ base: 1, md: 2, lg: 2 }} spacing={20} mb={50}>
-            {dependencies.map((dependency) => (
-              <HStack key={dependency.id} align={'top'}>
-                <Box color={'purple.500'} px={2}>
-                  <Icon as={LinkIcon} />
-                </Box>
-                <VStack align={'start'}>
-                  <Text fontWeight={600}><Link href={dependency.href} target={'_blank'}>{dependency.title}</Link></Text>
-                  <Text color={'gray.600'}>{dependency.text}</Text>
-                </VStack>
-              </HStack>
-            ))}
+            {dependencies.map((dependency) => <Dependency {...dependency}></Dependency>)}
           </SimpleGrid>
         </Box>
       </main>
