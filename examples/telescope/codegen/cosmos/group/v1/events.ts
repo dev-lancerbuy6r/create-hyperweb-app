@@ -1,64 +1,124 @@
-import { ProposalExecutorResult, proposalExecutorResultFromJSON, proposalExecutorResultToJSON } from "./types";
+import { ProposalExecutorResult, ProposalExecutorResultSDKType } from "./types";
 import * as _m0 from "protobufjs/minimal";
-import { Long, isSet } from "@osmonauts/helpers";
-
+import { Long } from "@osmonauts/helpers";
 /** EventCreateGroup is an event emitted when a group is created. */
+
 export interface EventCreateGroup {
   /** group_id is the unique ID of the group. */
   groupId: Long;
 }
+/** EventCreateGroup is an event emitted when a group is created. */
 
+export interface EventCreateGroupSDKType {
+  /** group_id is the unique ID of the group. */
+  group_id: Long;
+}
 /** EventUpdateGroup is an event emitted when a group is updated. */
+
 export interface EventUpdateGroup {
   /** group_id is the unique ID of the group. */
   groupId: Long;
 }
+/** EventUpdateGroup is an event emitted when a group is updated. */
 
+export interface EventUpdateGroupSDKType {
+  /** group_id is the unique ID of the group. */
+  group_id: Long;
+}
 /** EventCreateGroupPolicy is an event emitted when a group policy is created. */
+
 export interface EventCreateGroupPolicy {
   /** address is the account address of the group policy. */
   address: string;
 }
+/** EventCreateGroupPolicy is an event emitted when a group policy is created. */
 
+export interface EventCreateGroupPolicySDKType {
+  /** address is the account address of the group policy. */
+  address: string;
+}
 /** EventUpdateGroupPolicy is an event emitted when a group policy is updated. */
+
 export interface EventUpdateGroupPolicy {
   /** address is the account address of the group policy. */
   address: string;
 }
+/** EventUpdateGroupPolicy is an event emitted when a group policy is updated. */
 
+export interface EventUpdateGroupPolicySDKType {
+  /** address is the account address of the group policy. */
+  address: string;
+}
 /** EventSubmitProposal is an event emitted when a proposal is created. */
+
 export interface EventSubmitProposal {
   /** proposal_id is the unique ID of the proposal. */
   proposalId: Long;
 }
+/** EventSubmitProposal is an event emitted when a proposal is created. */
 
+export interface EventSubmitProposalSDKType {
+  /** proposal_id is the unique ID of the proposal. */
+  proposal_id: Long;
+}
 /** EventWithdrawProposal is an event emitted when a proposal is withdrawn. */
+
 export interface EventWithdrawProposal {
   /** proposal_id is the unique ID of the proposal. */
   proposalId: Long;
 }
+/** EventWithdrawProposal is an event emitted when a proposal is withdrawn. */
 
+export interface EventWithdrawProposalSDKType {
+  /** proposal_id is the unique ID of the proposal. */
+  proposal_id: Long;
+}
 /** EventVote is an event emitted when a voter votes on a proposal. */
+
 export interface EventVote {
   /** proposal_id is the unique ID of the proposal. */
   proposalId: Long;
 }
+/** EventVote is an event emitted when a voter votes on a proposal. */
 
+export interface EventVoteSDKType {
+  /** proposal_id is the unique ID of the proposal. */
+  proposal_id: Long;
+}
 /** EventExec is an event emitted when a proposal is executed. */
+
 export interface EventExec {
   /** proposal_id is the unique ID of the proposal. */
   proposalId: Long;
-
   /** result is the proposal execution result. */
+
   result: ProposalExecutorResult;
 }
+/** EventExec is an event emitted when a proposal is executed. */
 
+export interface EventExecSDKType {
+  /** proposal_id is the unique ID of the proposal. */
+  proposal_id: Long;
+  /** result is the proposal execution result. */
+
+  result: ProposalExecutorResultSDKType;
+}
 /** EventLeaveGroup is an event emitted when group member leaves the group. */
+
 export interface EventLeaveGroup {
   /** group_id is the unique ID of the group. */
   groupId: Long;
-
   /** address is the account address of the group member. */
+
+  address: string;
+}
+/** EventLeaveGroup is an event emitted when group member leaves the group. */
+
+export interface EventLeaveGroupSDKType {
+  /** group_id is the unique ID of the group. */
+  group_id: Long;
+  /** address is the account address of the group member. */
+
   address: string;
 }
 
@@ -97,18 +157,6 @@ export const EventCreateGroup = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): EventCreateGroup {
-    return {
-      groupId: isSet(object.groupId) ? Long.fromString(object.groupId) : Long.UZERO
-    };
-  },
-
-  toJSON(message: EventCreateGroup): unknown {
-    const obj: any = {};
-    message.groupId !== undefined && (obj.groupId = (message.groupId || Long.UZERO).toString());
-    return obj;
   },
 
   fromPartial(object: Partial<EventCreateGroup>): EventCreateGroup {
@@ -156,18 +204,6 @@ export const EventUpdateGroup = {
     return message;
   },
 
-  fromJSON(object: any): EventUpdateGroup {
-    return {
-      groupId: isSet(object.groupId) ? Long.fromString(object.groupId) : Long.UZERO
-    };
-  },
-
-  toJSON(message: EventUpdateGroup): unknown {
-    const obj: any = {};
-    message.groupId !== undefined && (obj.groupId = (message.groupId || Long.UZERO).toString());
-    return obj;
-  },
-
   fromPartial(object: Partial<EventUpdateGroup>): EventUpdateGroup {
     const message = createBaseEventUpdateGroup();
     message.groupId = object.groupId !== undefined && object.groupId !== null ? Long.fromValue(object.groupId) : Long.UZERO;
@@ -211,18 +247,6 @@ export const EventCreateGroupPolicy = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): EventCreateGroupPolicy {
-    return {
-      address: isSet(object.address) ? String(object.address) : ""
-    };
-  },
-
-  toJSON(message: EventCreateGroupPolicy): unknown {
-    const obj: any = {};
-    message.address !== undefined && (obj.address = message.address);
-    return obj;
   },
 
   fromPartial(object: Partial<EventCreateGroupPolicy>): EventCreateGroupPolicy {
@@ -270,18 +294,6 @@ export const EventUpdateGroupPolicy = {
     return message;
   },
 
-  fromJSON(object: any): EventUpdateGroupPolicy {
-    return {
-      address: isSet(object.address) ? String(object.address) : ""
-    };
-  },
-
-  toJSON(message: EventUpdateGroupPolicy): unknown {
-    const obj: any = {};
-    message.address !== undefined && (obj.address = message.address);
-    return obj;
-  },
-
   fromPartial(object: Partial<EventUpdateGroupPolicy>): EventUpdateGroupPolicy {
     const message = createBaseEventUpdateGroupPolicy();
     message.address = object.address ?? "";
@@ -325,18 +337,6 @@ export const EventSubmitProposal = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): EventSubmitProposal {
-    return {
-      proposalId: isSet(object.proposalId) ? Long.fromString(object.proposalId) : Long.UZERO
-    };
-  },
-
-  toJSON(message: EventSubmitProposal): unknown {
-    const obj: any = {};
-    message.proposalId !== undefined && (obj.proposalId = (message.proposalId || Long.UZERO).toString());
-    return obj;
   },
 
   fromPartial(object: Partial<EventSubmitProposal>): EventSubmitProposal {
@@ -384,18 +384,6 @@ export const EventWithdrawProposal = {
     return message;
   },
 
-  fromJSON(object: any): EventWithdrawProposal {
-    return {
-      proposalId: isSet(object.proposalId) ? Long.fromString(object.proposalId) : Long.UZERO
-    };
-  },
-
-  toJSON(message: EventWithdrawProposal): unknown {
-    const obj: any = {};
-    message.proposalId !== undefined && (obj.proposalId = (message.proposalId || Long.UZERO).toString());
-    return obj;
-  },
-
   fromPartial(object: Partial<EventWithdrawProposal>): EventWithdrawProposal {
     const message = createBaseEventWithdrawProposal();
     message.proposalId = object.proposalId !== undefined && object.proposalId !== null ? Long.fromValue(object.proposalId) : Long.UZERO;
@@ -439,18 +427,6 @@ export const EventVote = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): EventVote {
-    return {
-      proposalId: isSet(object.proposalId) ? Long.fromString(object.proposalId) : Long.UZERO
-    };
-  },
-
-  toJSON(message: EventVote): unknown {
-    const obj: any = {};
-    message.proposalId !== undefined && (obj.proposalId = (message.proposalId || Long.UZERO).toString());
-    return obj;
   },
 
   fromPartial(object: Partial<EventVote>): EventVote {
@@ -507,20 +483,6 @@ export const EventExec = {
     return message;
   },
 
-  fromJSON(object: any): EventExec {
-    return {
-      proposalId: isSet(object.proposalId) ? Long.fromString(object.proposalId) : Long.UZERO,
-      result: isSet(object.result) ? proposalExecutorResultFromJSON(object.result) : 0
-    };
-  },
-
-  toJSON(message: EventExec): unknown {
-    const obj: any = {};
-    message.proposalId !== undefined && (obj.proposalId = (message.proposalId || Long.UZERO).toString());
-    message.result !== undefined && (obj.result = proposalExecutorResultToJSON(message.result));
-    return obj;
-  },
-
   fromPartial(object: Partial<EventExec>): EventExec {
     const message = createBaseEventExec();
     message.proposalId = object.proposalId !== undefined && object.proposalId !== null ? Long.fromValue(object.proposalId) : Long.UZERO;
@@ -574,20 +536,6 @@ export const EventLeaveGroup = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): EventLeaveGroup {
-    return {
-      groupId: isSet(object.groupId) ? Long.fromString(object.groupId) : Long.UZERO,
-      address: isSet(object.address) ? String(object.address) : ""
-    };
-  },
-
-  toJSON(message: EventLeaveGroup): unknown {
-    const obj: any = {};
-    message.groupId !== undefined && (obj.groupId = (message.groupId || Long.UZERO).toString());
-    message.address !== undefined && (obj.address = message.address);
-    return obj;
   },
 
   fromPartial(object: Partial<EventLeaveGroup>): EventLeaveGroup {

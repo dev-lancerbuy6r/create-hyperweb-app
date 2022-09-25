@@ -1,32 +1,45 @@
-import { Channel, Packet } from "./channel";
-import { Height } from "../../client/v1/client";
+import { Channel, ChannelSDKType, Packet, PacketSDKType } from "./channel";
+import { Height, HeightSDKType } from "../../client/v1/client";
 import * as _m0 from "protobufjs/minimal";
-import { isSet, bytesFromBase64, base64FromBytes, Long } from "@osmonauts/helpers";
-
+import { Long } from "@osmonauts/helpers";
 /**
  * MsgChannelOpenInit defines an sdk.Msg to initialize a channel handshake. It
  * is called by a relayer on Chain A.
  */
+
 export interface MsgChannelOpenInit {
   portId: string;
   channel: Channel | undefined;
   signer: string;
 }
+/**
+ * MsgChannelOpenInit defines an sdk.Msg to initialize a channel handshake. It
+ * is called by a relayer on Chain A.
+ */
 
+export interface MsgChannelOpenInitSDKType {
+  port_id: string;
+  channel: ChannelSDKType | undefined;
+  signer: string;
+}
 /** MsgChannelOpenInitResponse defines the Msg/ChannelOpenInit response type. */
-export interface MsgChannelOpenInitResponse {}
 
+export interface MsgChannelOpenInitResponse {}
+/** MsgChannelOpenInitResponse defines the Msg/ChannelOpenInit response type. */
+
+export interface MsgChannelOpenInitResponseSDKType {}
 /**
  * MsgChannelOpenInit defines a msg sent by a Relayer to try to open a channel
  * on Chain B.
  */
+
 export interface MsgChannelOpenTry {
   portId: string;
-
   /**
    * in the case of crossing hello's, when both chains call OpenInit, we need
    * the channel identifier of the previous channel in state INIT
    */
+
   previousChannelId: string;
   channel: Channel | undefined;
   counterpartyVersion: string;
@@ -34,14 +47,36 @@ export interface MsgChannelOpenTry {
   proofHeight: Height | undefined;
   signer: string;
 }
+/**
+ * MsgChannelOpenInit defines a msg sent by a Relayer to try to open a channel
+ * on Chain B.
+ */
 
+export interface MsgChannelOpenTrySDKType {
+  port_id: string;
+  /**
+   * in the case of crossing hello's, when both chains call OpenInit, we need
+   * the channel identifier of the previous channel in state INIT
+   */
+
+  previous_channel_id: string;
+  channel: ChannelSDKType | undefined;
+  counterparty_version: string;
+  proof_init: Uint8Array;
+  proof_height: HeightSDKType | undefined;
+  signer: string;
+}
 /** MsgChannelOpenTryResponse defines the Msg/ChannelOpenTry response type. */
-export interface MsgChannelOpenTryResponse {}
 
+export interface MsgChannelOpenTryResponse {}
+/** MsgChannelOpenTryResponse defines the Msg/ChannelOpenTry response type. */
+
+export interface MsgChannelOpenTryResponseSDKType {}
 /**
  * MsgChannelOpenAck defines a msg sent by a Relayer to Chain A to acknowledge
  * the change of channel state to TRYOPEN on Chain B.
  */
+
 export interface MsgChannelOpenAck {
   portId: string;
   channelId: string;
@@ -51,14 +86,31 @@ export interface MsgChannelOpenAck {
   proofHeight: Height | undefined;
   signer: string;
 }
+/**
+ * MsgChannelOpenAck defines a msg sent by a Relayer to Chain A to acknowledge
+ * the change of channel state to TRYOPEN on Chain B.
+ */
 
+export interface MsgChannelOpenAckSDKType {
+  port_id: string;
+  channel_id: string;
+  counterparty_channel_id: string;
+  counterparty_version: string;
+  proof_try: Uint8Array;
+  proof_height: HeightSDKType | undefined;
+  signer: string;
+}
 /** MsgChannelOpenAckResponse defines the Msg/ChannelOpenAck response type. */
-export interface MsgChannelOpenAckResponse {}
 
+export interface MsgChannelOpenAckResponse {}
+/** MsgChannelOpenAckResponse defines the Msg/ChannelOpenAck response type. */
+
+export interface MsgChannelOpenAckResponseSDKType {}
 /**
  * MsgChannelOpenConfirm defines a msg sent by a Relayer to Chain B to
  * acknowledge the change of channel state to OPEN on Chain A.
  */
+
 export interface MsgChannelOpenConfirm {
   portId: string;
   channelId: string;
@@ -66,30 +118,61 @@ export interface MsgChannelOpenConfirm {
   proofHeight: Height | undefined;
   signer: string;
 }
+/**
+ * MsgChannelOpenConfirm defines a msg sent by a Relayer to Chain B to
+ * acknowledge the change of channel state to OPEN on Chain A.
+ */
 
+export interface MsgChannelOpenConfirmSDKType {
+  port_id: string;
+  channel_id: string;
+  proof_ack: Uint8Array;
+  proof_height: HeightSDKType | undefined;
+  signer: string;
+}
 /**
  * MsgChannelOpenConfirmResponse defines the Msg/ChannelOpenConfirm response
  * type.
  */
-export interface MsgChannelOpenConfirmResponse {}
 
+export interface MsgChannelOpenConfirmResponse {}
+/**
+ * MsgChannelOpenConfirmResponse defines the Msg/ChannelOpenConfirm response
+ * type.
+ */
+
+export interface MsgChannelOpenConfirmResponseSDKType {}
 /**
  * MsgChannelCloseInit defines a msg sent by a Relayer to Chain A
  * to close a channel with Chain B.
  */
+
 export interface MsgChannelCloseInit {
   portId: string;
   channelId: string;
   signer: string;
 }
+/**
+ * MsgChannelCloseInit defines a msg sent by a Relayer to Chain A
+ * to close a channel with Chain B.
+ */
 
+export interface MsgChannelCloseInitSDKType {
+  port_id: string;
+  channel_id: string;
+  signer: string;
+}
 /** MsgChannelCloseInitResponse defines the Msg/ChannelCloseInit response type. */
-export interface MsgChannelCloseInitResponse {}
 
+export interface MsgChannelCloseInitResponse {}
+/** MsgChannelCloseInitResponse defines the Msg/ChannelCloseInit response type. */
+
+export interface MsgChannelCloseInitResponseSDKType {}
 /**
  * MsgChannelCloseConfirm defines a msg sent by a Relayer to Chain B
  * to acknowledge the change of channel state to CLOSED on Chain A.
  */
+
 export interface MsgChannelCloseConfirm {
   portId: string;
   channelId: string;
@@ -97,25 +180,54 @@ export interface MsgChannelCloseConfirm {
   proofHeight: Height | undefined;
   signer: string;
 }
+/**
+ * MsgChannelCloseConfirm defines a msg sent by a Relayer to Chain B
+ * to acknowledge the change of channel state to CLOSED on Chain A.
+ */
 
+export interface MsgChannelCloseConfirmSDKType {
+  port_id: string;
+  channel_id: string;
+  proof_init: Uint8Array;
+  proof_height: HeightSDKType | undefined;
+  signer: string;
+}
 /**
  * MsgChannelCloseConfirmResponse defines the Msg/ChannelCloseConfirm response
  * type.
  */
-export interface MsgChannelCloseConfirmResponse {}
 
+export interface MsgChannelCloseConfirmResponse {}
+/**
+ * MsgChannelCloseConfirmResponse defines the Msg/ChannelCloseConfirm response
+ * type.
+ */
+
+export interface MsgChannelCloseConfirmResponseSDKType {}
 /** MsgRecvPacket receives incoming IBC packet */
+
 export interface MsgRecvPacket {
   packet: Packet | undefined;
   proofCommitment: Uint8Array;
   proofHeight: Height | undefined;
   signer: string;
 }
+/** MsgRecvPacket receives incoming IBC packet */
 
+export interface MsgRecvPacketSDKType {
+  packet: PacketSDKType | undefined;
+  proof_commitment: Uint8Array;
+  proof_height: HeightSDKType | undefined;
+  signer: string;
+}
 /** MsgRecvPacketResponse defines the Msg/RecvPacket response type. */
-export interface MsgRecvPacketResponse {}
 
+export interface MsgRecvPacketResponse {}
+/** MsgRecvPacketResponse defines the Msg/RecvPacket response type. */
+
+export interface MsgRecvPacketResponseSDKType {}
 /** MsgTimeout receives timed-out packet */
+
 export interface MsgTimeout {
   packet: Packet | undefined;
   proofUnreceived: Uint8Array;
@@ -123,11 +235,23 @@ export interface MsgTimeout {
   nextSequenceRecv: Long;
   signer: string;
 }
+/** MsgTimeout receives timed-out packet */
 
+export interface MsgTimeoutSDKType {
+  packet: PacketSDKType | undefined;
+  proof_unreceived: Uint8Array;
+  proof_height: HeightSDKType | undefined;
+  next_sequence_recv: Long;
+  signer: string;
+}
 /** MsgTimeoutResponse defines the Msg/Timeout response type. */
-export interface MsgTimeoutResponse {}
 
+export interface MsgTimeoutResponse {}
+/** MsgTimeoutResponse defines the Msg/Timeout response type. */
+
+export interface MsgTimeoutResponseSDKType {}
 /** MsgTimeoutOnClose timed-out packet upon counterparty channel closure. */
+
 export interface MsgTimeoutOnClose {
   packet: Packet | undefined;
   proofUnreceived: Uint8Array;
@@ -136,11 +260,24 @@ export interface MsgTimeoutOnClose {
   nextSequenceRecv: Long;
   signer: string;
 }
+/** MsgTimeoutOnClose timed-out packet upon counterparty channel closure. */
 
+export interface MsgTimeoutOnCloseSDKType {
+  packet: PacketSDKType | undefined;
+  proof_unreceived: Uint8Array;
+  proof_close: Uint8Array;
+  proof_height: HeightSDKType | undefined;
+  next_sequence_recv: Long;
+  signer: string;
+}
 /** MsgTimeoutOnCloseResponse defines the Msg/TimeoutOnClose response type. */
-export interface MsgTimeoutOnCloseResponse {}
 
+export interface MsgTimeoutOnCloseResponse {}
+/** MsgTimeoutOnCloseResponse defines the Msg/TimeoutOnClose response type. */
+
+export interface MsgTimeoutOnCloseResponseSDKType {}
 /** MsgAcknowledgement receives incoming IBC acknowledgement */
+
 export interface MsgAcknowledgement {
   packet: Packet | undefined;
   acknowledgement: Uint8Array;
@@ -148,9 +285,21 @@ export interface MsgAcknowledgement {
   proofHeight: Height | undefined;
   signer: string;
 }
+/** MsgAcknowledgement receives incoming IBC acknowledgement */
 
+export interface MsgAcknowledgementSDKType {
+  packet: PacketSDKType | undefined;
+  acknowledgement: Uint8Array;
+  proof_acked: Uint8Array;
+  proof_height: HeightSDKType | undefined;
+  signer: string;
+}
 /** MsgAcknowledgementResponse defines the Msg/Acknowledgement response type. */
+
 export interface MsgAcknowledgementResponse {}
+/** MsgAcknowledgementResponse defines the Msg/Acknowledgement response type. */
+
+export interface MsgAcknowledgementResponseSDKType {}
 
 function createBaseMsgChannelOpenInit(): MsgChannelOpenInit {
   return {
@@ -207,22 +356,6 @@ export const MsgChannelOpenInit = {
     return message;
   },
 
-  fromJSON(object: any): MsgChannelOpenInit {
-    return {
-      portId: isSet(object.portId) ? String(object.portId) : "",
-      channel: isSet(object.channel) ? Channel.fromJSON(object.channel) : undefined,
-      signer: isSet(object.signer) ? String(object.signer) : ""
-    };
-  },
-
-  toJSON(message: MsgChannelOpenInit): unknown {
-    const obj: any = {};
-    message.portId !== undefined && (obj.portId = message.portId);
-    message.channel !== undefined && (obj.channel = message.channel ? Channel.toJSON(message.channel) : undefined);
-    message.signer !== undefined && (obj.signer = message.signer);
-    return obj;
-  },
-
   fromPartial(object: Partial<MsgChannelOpenInit>): MsgChannelOpenInit {
     const message = createBaseMsgChannelOpenInit();
     message.portId = object.portId ?? "";
@@ -242,7 +375,7 @@ export const MsgChannelOpenInitResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): MsgChannelOpenInitResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): MsgChannelOpenInitResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseMsgChannelOpenInitResponse();
@@ -258,15 +391,6 @@ export const MsgChannelOpenInitResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(_: any): MsgChannelOpenInitResponse {
-    return {};
-  },
-
-  toJSON(_: MsgChannelOpenInitResponse): unknown {
-    const obj: any = {};
-    return obj;
   },
 
   fromPartial(_: Partial<MsgChannelOpenInitResponse>): MsgChannelOpenInitResponse {
@@ -367,30 +491,6 @@ export const MsgChannelOpenTry = {
     return message;
   },
 
-  fromJSON(object: any): MsgChannelOpenTry {
-    return {
-      portId: isSet(object.portId) ? String(object.portId) : "",
-      previousChannelId: isSet(object.previousChannelId) ? String(object.previousChannelId) : "",
-      channel: isSet(object.channel) ? Channel.fromJSON(object.channel) : undefined,
-      counterpartyVersion: isSet(object.counterpartyVersion) ? String(object.counterpartyVersion) : "",
-      proofInit: isSet(object.proofInit) ? bytesFromBase64(object.proofInit) : new Uint8Array(),
-      proofHeight: isSet(object.proofHeight) ? Height.fromJSON(object.proofHeight) : undefined,
-      signer: isSet(object.signer) ? String(object.signer) : ""
-    };
-  },
-
-  toJSON(message: MsgChannelOpenTry): unknown {
-    const obj: any = {};
-    message.portId !== undefined && (obj.portId = message.portId);
-    message.previousChannelId !== undefined && (obj.previousChannelId = message.previousChannelId);
-    message.channel !== undefined && (obj.channel = message.channel ? Channel.toJSON(message.channel) : undefined);
-    message.counterpartyVersion !== undefined && (obj.counterpartyVersion = message.counterpartyVersion);
-    message.proofInit !== undefined && (obj.proofInit = base64FromBytes(message.proofInit !== undefined ? message.proofInit : new Uint8Array()));
-    message.proofHeight !== undefined && (obj.proofHeight = message.proofHeight ? Height.toJSON(message.proofHeight) : undefined);
-    message.signer !== undefined && (obj.signer = message.signer);
-    return obj;
-  },
-
   fromPartial(object: Partial<MsgChannelOpenTry>): MsgChannelOpenTry {
     const message = createBaseMsgChannelOpenTry();
     message.portId = object.portId ?? "";
@@ -414,7 +514,7 @@ export const MsgChannelOpenTryResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): MsgChannelOpenTryResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): MsgChannelOpenTryResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseMsgChannelOpenTryResponse();
@@ -430,15 +530,6 @@ export const MsgChannelOpenTryResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(_: any): MsgChannelOpenTryResponse {
-    return {};
-  },
-
-  toJSON(_: MsgChannelOpenTryResponse): unknown {
-    const obj: any = {};
-    return obj;
   },
 
   fromPartial(_: Partial<MsgChannelOpenTryResponse>): MsgChannelOpenTryResponse {
@@ -539,30 +630,6 @@ export const MsgChannelOpenAck = {
     return message;
   },
 
-  fromJSON(object: any): MsgChannelOpenAck {
-    return {
-      portId: isSet(object.portId) ? String(object.portId) : "",
-      channelId: isSet(object.channelId) ? String(object.channelId) : "",
-      counterpartyChannelId: isSet(object.counterpartyChannelId) ? String(object.counterpartyChannelId) : "",
-      counterpartyVersion: isSet(object.counterpartyVersion) ? String(object.counterpartyVersion) : "",
-      proofTry: isSet(object.proofTry) ? bytesFromBase64(object.proofTry) : new Uint8Array(),
-      proofHeight: isSet(object.proofHeight) ? Height.fromJSON(object.proofHeight) : undefined,
-      signer: isSet(object.signer) ? String(object.signer) : ""
-    };
-  },
-
-  toJSON(message: MsgChannelOpenAck): unknown {
-    const obj: any = {};
-    message.portId !== undefined && (obj.portId = message.portId);
-    message.channelId !== undefined && (obj.channelId = message.channelId);
-    message.counterpartyChannelId !== undefined && (obj.counterpartyChannelId = message.counterpartyChannelId);
-    message.counterpartyVersion !== undefined && (obj.counterpartyVersion = message.counterpartyVersion);
-    message.proofTry !== undefined && (obj.proofTry = base64FromBytes(message.proofTry !== undefined ? message.proofTry : new Uint8Array()));
-    message.proofHeight !== undefined && (obj.proofHeight = message.proofHeight ? Height.toJSON(message.proofHeight) : undefined);
-    message.signer !== undefined && (obj.signer = message.signer);
-    return obj;
-  },
-
   fromPartial(object: Partial<MsgChannelOpenAck>): MsgChannelOpenAck {
     const message = createBaseMsgChannelOpenAck();
     message.portId = object.portId ?? "";
@@ -586,7 +653,7 @@ export const MsgChannelOpenAckResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): MsgChannelOpenAckResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): MsgChannelOpenAckResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseMsgChannelOpenAckResponse();
@@ -602,15 +669,6 @@ export const MsgChannelOpenAckResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(_: any): MsgChannelOpenAckResponse {
-    return {};
-  },
-
-  toJSON(_: MsgChannelOpenAckResponse): unknown {
-    const obj: any = {};
-    return obj;
   },
 
   fromPartial(_: Partial<MsgChannelOpenAckResponse>): MsgChannelOpenAckResponse {
@@ -693,26 +751,6 @@ export const MsgChannelOpenConfirm = {
     return message;
   },
 
-  fromJSON(object: any): MsgChannelOpenConfirm {
-    return {
-      portId: isSet(object.portId) ? String(object.portId) : "",
-      channelId: isSet(object.channelId) ? String(object.channelId) : "",
-      proofAck: isSet(object.proofAck) ? bytesFromBase64(object.proofAck) : new Uint8Array(),
-      proofHeight: isSet(object.proofHeight) ? Height.fromJSON(object.proofHeight) : undefined,
-      signer: isSet(object.signer) ? String(object.signer) : ""
-    };
-  },
-
-  toJSON(message: MsgChannelOpenConfirm): unknown {
-    const obj: any = {};
-    message.portId !== undefined && (obj.portId = message.portId);
-    message.channelId !== undefined && (obj.channelId = message.channelId);
-    message.proofAck !== undefined && (obj.proofAck = base64FromBytes(message.proofAck !== undefined ? message.proofAck : new Uint8Array()));
-    message.proofHeight !== undefined && (obj.proofHeight = message.proofHeight ? Height.toJSON(message.proofHeight) : undefined);
-    message.signer !== undefined && (obj.signer = message.signer);
-    return obj;
-  },
-
   fromPartial(object: Partial<MsgChannelOpenConfirm>): MsgChannelOpenConfirm {
     const message = createBaseMsgChannelOpenConfirm();
     message.portId = object.portId ?? "";
@@ -734,7 +772,7 @@ export const MsgChannelOpenConfirmResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): MsgChannelOpenConfirmResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): MsgChannelOpenConfirmResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseMsgChannelOpenConfirmResponse();
@@ -750,15 +788,6 @@ export const MsgChannelOpenConfirmResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(_: any): MsgChannelOpenConfirmResponse {
-    return {};
-  },
-
-  toJSON(_: MsgChannelOpenConfirmResponse): unknown {
-    const obj: any = {};
-    return obj;
   },
 
   fromPartial(_: Partial<MsgChannelOpenConfirmResponse>): MsgChannelOpenConfirmResponse {
@@ -823,22 +852,6 @@ export const MsgChannelCloseInit = {
     return message;
   },
 
-  fromJSON(object: any): MsgChannelCloseInit {
-    return {
-      portId: isSet(object.portId) ? String(object.portId) : "",
-      channelId: isSet(object.channelId) ? String(object.channelId) : "",
-      signer: isSet(object.signer) ? String(object.signer) : ""
-    };
-  },
-
-  toJSON(message: MsgChannelCloseInit): unknown {
-    const obj: any = {};
-    message.portId !== undefined && (obj.portId = message.portId);
-    message.channelId !== undefined && (obj.channelId = message.channelId);
-    message.signer !== undefined && (obj.signer = message.signer);
-    return obj;
-  },
-
   fromPartial(object: Partial<MsgChannelCloseInit>): MsgChannelCloseInit {
     const message = createBaseMsgChannelCloseInit();
     message.portId = object.portId ?? "";
@@ -858,7 +871,7 @@ export const MsgChannelCloseInitResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): MsgChannelCloseInitResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): MsgChannelCloseInitResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseMsgChannelCloseInitResponse();
@@ -874,15 +887,6 @@ export const MsgChannelCloseInitResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(_: any): MsgChannelCloseInitResponse {
-    return {};
-  },
-
-  toJSON(_: MsgChannelCloseInitResponse): unknown {
-    const obj: any = {};
-    return obj;
   },
 
   fromPartial(_: Partial<MsgChannelCloseInitResponse>): MsgChannelCloseInitResponse {
@@ -965,26 +969,6 @@ export const MsgChannelCloseConfirm = {
     return message;
   },
 
-  fromJSON(object: any): MsgChannelCloseConfirm {
-    return {
-      portId: isSet(object.portId) ? String(object.portId) : "",
-      channelId: isSet(object.channelId) ? String(object.channelId) : "",
-      proofInit: isSet(object.proofInit) ? bytesFromBase64(object.proofInit) : new Uint8Array(),
-      proofHeight: isSet(object.proofHeight) ? Height.fromJSON(object.proofHeight) : undefined,
-      signer: isSet(object.signer) ? String(object.signer) : ""
-    };
-  },
-
-  toJSON(message: MsgChannelCloseConfirm): unknown {
-    const obj: any = {};
-    message.portId !== undefined && (obj.portId = message.portId);
-    message.channelId !== undefined && (obj.channelId = message.channelId);
-    message.proofInit !== undefined && (obj.proofInit = base64FromBytes(message.proofInit !== undefined ? message.proofInit : new Uint8Array()));
-    message.proofHeight !== undefined && (obj.proofHeight = message.proofHeight ? Height.toJSON(message.proofHeight) : undefined);
-    message.signer !== undefined && (obj.signer = message.signer);
-    return obj;
-  },
-
   fromPartial(object: Partial<MsgChannelCloseConfirm>): MsgChannelCloseConfirm {
     const message = createBaseMsgChannelCloseConfirm();
     message.portId = object.portId ?? "";
@@ -1006,7 +990,7 @@ export const MsgChannelCloseConfirmResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): MsgChannelCloseConfirmResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): MsgChannelCloseConfirmResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseMsgChannelCloseConfirmResponse();
@@ -1022,15 +1006,6 @@ export const MsgChannelCloseConfirmResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(_: any): MsgChannelCloseConfirmResponse {
-    return {};
-  },
-
-  toJSON(_: MsgChannelCloseConfirmResponse): unknown {
-    const obj: any = {};
-    return obj;
   },
 
   fromPartial(_: Partial<MsgChannelCloseConfirmResponse>): MsgChannelCloseConfirmResponse {
@@ -1104,24 +1079,6 @@ export const MsgRecvPacket = {
     return message;
   },
 
-  fromJSON(object: any): MsgRecvPacket {
-    return {
-      packet: isSet(object.packet) ? Packet.fromJSON(object.packet) : undefined,
-      proofCommitment: isSet(object.proofCommitment) ? bytesFromBase64(object.proofCommitment) : new Uint8Array(),
-      proofHeight: isSet(object.proofHeight) ? Height.fromJSON(object.proofHeight) : undefined,
-      signer: isSet(object.signer) ? String(object.signer) : ""
-    };
-  },
-
-  toJSON(message: MsgRecvPacket): unknown {
-    const obj: any = {};
-    message.packet !== undefined && (obj.packet = message.packet ? Packet.toJSON(message.packet) : undefined);
-    message.proofCommitment !== undefined && (obj.proofCommitment = base64FromBytes(message.proofCommitment !== undefined ? message.proofCommitment : new Uint8Array()));
-    message.proofHeight !== undefined && (obj.proofHeight = message.proofHeight ? Height.toJSON(message.proofHeight) : undefined);
-    message.signer !== undefined && (obj.signer = message.signer);
-    return obj;
-  },
-
   fromPartial(object: Partial<MsgRecvPacket>): MsgRecvPacket {
     const message = createBaseMsgRecvPacket();
     message.packet = object.packet !== undefined && object.packet !== null ? Packet.fromPartial(object.packet) : undefined;
@@ -1142,7 +1099,7 @@ export const MsgRecvPacketResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): MsgRecvPacketResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): MsgRecvPacketResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseMsgRecvPacketResponse();
@@ -1158,15 +1115,6 @@ export const MsgRecvPacketResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(_: any): MsgRecvPacketResponse {
-    return {};
-  },
-
-  toJSON(_: MsgRecvPacketResponse): unknown {
-    const obj: any = {};
-    return obj;
   },
 
   fromPartial(_: Partial<MsgRecvPacketResponse>): MsgRecvPacketResponse {
@@ -1249,26 +1197,6 @@ export const MsgTimeout = {
     return message;
   },
 
-  fromJSON(object: any): MsgTimeout {
-    return {
-      packet: isSet(object.packet) ? Packet.fromJSON(object.packet) : undefined,
-      proofUnreceived: isSet(object.proofUnreceived) ? bytesFromBase64(object.proofUnreceived) : new Uint8Array(),
-      proofHeight: isSet(object.proofHeight) ? Height.fromJSON(object.proofHeight) : undefined,
-      nextSequenceRecv: isSet(object.nextSequenceRecv) ? Long.fromString(object.nextSequenceRecv) : Long.UZERO,
-      signer: isSet(object.signer) ? String(object.signer) : ""
-    };
-  },
-
-  toJSON(message: MsgTimeout): unknown {
-    const obj: any = {};
-    message.packet !== undefined && (obj.packet = message.packet ? Packet.toJSON(message.packet) : undefined);
-    message.proofUnreceived !== undefined && (obj.proofUnreceived = base64FromBytes(message.proofUnreceived !== undefined ? message.proofUnreceived : new Uint8Array()));
-    message.proofHeight !== undefined && (obj.proofHeight = message.proofHeight ? Height.toJSON(message.proofHeight) : undefined);
-    message.nextSequenceRecv !== undefined && (obj.nextSequenceRecv = (message.nextSequenceRecv || Long.UZERO).toString());
-    message.signer !== undefined && (obj.signer = message.signer);
-    return obj;
-  },
-
   fromPartial(object: Partial<MsgTimeout>): MsgTimeout {
     const message = createBaseMsgTimeout();
     message.packet = object.packet !== undefined && object.packet !== null ? Packet.fromPartial(object.packet) : undefined;
@@ -1290,7 +1218,7 @@ export const MsgTimeoutResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): MsgTimeoutResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): MsgTimeoutResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseMsgTimeoutResponse();
@@ -1306,15 +1234,6 @@ export const MsgTimeoutResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(_: any): MsgTimeoutResponse {
-    return {};
-  },
-
-  toJSON(_: MsgTimeoutResponse): unknown {
-    const obj: any = {};
-    return obj;
   },
 
   fromPartial(_: Partial<MsgTimeoutResponse>): MsgTimeoutResponse {
@@ -1406,28 +1325,6 @@ export const MsgTimeoutOnClose = {
     return message;
   },
 
-  fromJSON(object: any): MsgTimeoutOnClose {
-    return {
-      packet: isSet(object.packet) ? Packet.fromJSON(object.packet) : undefined,
-      proofUnreceived: isSet(object.proofUnreceived) ? bytesFromBase64(object.proofUnreceived) : new Uint8Array(),
-      proofClose: isSet(object.proofClose) ? bytesFromBase64(object.proofClose) : new Uint8Array(),
-      proofHeight: isSet(object.proofHeight) ? Height.fromJSON(object.proofHeight) : undefined,
-      nextSequenceRecv: isSet(object.nextSequenceRecv) ? Long.fromString(object.nextSequenceRecv) : Long.UZERO,
-      signer: isSet(object.signer) ? String(object.signer) : ""
-    };
-  },
-
-  toJSON(message: MsgTimeoutOnClose): unknown {
-    const obj: any = {};
-    message.packet !== undefined && (obj.packet = message.packet ? Packet.toJSON(message.packet) : undefined);
-    message.proofUnreceived !== undefined && (obj.proofUnreceived = base64FromBytes(message.proofUnreceived !== undefined ? message.proofUnreceived : new Uint8Array()));
-    message.proofClose !== undefined && (obj.proofClose = base64FromBytes(message.proofClose !== undefined ? message.proofClose : new Uint8Array()));
-    message.proofHeight !== undefined && (obj.proofHeight = message.proofHeight ? Height.toJSON(message.proofHeight) : undefined);
-    message.nextSequenceRecv !== undefined && (obj.nextSequenceRecv = (message.nextSequenceRecv || Long.UZERO).toString());
-    message.signer !== undefined && (obj.signer = message.signer);
-    return obj;
-  },
-
   fromPartial(object: Partial<MsgTimeoutOnClose>): MsgTimeoutOnClose {
     const message = createBaseMsgTimeoutOnClose();
     message.packet = object.packet !== undefined && object.packet !== null ? Packet.fromPartial(object.packet) : undefined;
@@ -1450,7 +1347,7 @@ export const MsgTimeoutOnCloseResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): MsgTimeoutOnCloseResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): MsgTimeoutOnCloseResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseMsgTimeoutOnCloseResponse();
@@ -1466,15 +1363,6 @@ export const MsgTimeoutOnCloseResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(_: any): MsgTimeoutOnCloseResponse {
-    return {};
-  },
-
-  toJSON(_: MsgTimeoutOnCloseResponse): unknown {
-    const obj: any = {};
-    return obj;
   },
 
   fromPartial(_: Partial<MsgTimeoutOnCloseResponse>): MsgTimeoutOnCloseResponse {
@@ -1557,26 +1445,6 @@ export const MsgAcknowledgement = {
     return message;
   },
 
-  fromJSON(object: any): MsgAcknowledgement {
-    return {
-      packet: isSet(object.packet) ? Packet.fromJSON(object.packet) : undefined,
-      acknowledgement: isSet(object.acknowledgement) ? bytesFromBase64(object.acknowledgement) : new Uint8Array(),
-      proofAcked: isSet(object.proofAcked) ? bytesFromBase64(object.proofAcked) : new Uint8Array(),
-      proofHeight: isSet(object.proofHeight) ? Height.fromJSON(object.proofHeight) : undefined,
-      signer: isSet(object.signer) ? String(object.signer) : ""
-    };
-  },
-
-  toJSON(message: MsgAcknowledgement): unknown {
-    const obj: any = {};
-    message.packet !== undefined && (obj.packet = message.packet ? Packet.toJSON(message.packet) : undefined);
-    message.acknowledgement !== undefined && (obj.acknowledgement = base64FromBytes(message.acknowledgement !== undefined ? message.acknowledgement : new Uint8Array()));
-    message.proofAcked !== undefined && (obj.proofAcked = base64FromBytes(message.proofAcked !== undefined ? message.proofAcked : new Uint8Array()));
-    message.proofHeight !== undefined && (obj.proofHeight = message.proofHeight ? Height.toJSON(message.proofHeight) : undefined);
-    message.signer !== undefined && (obj.signer = message.signer);
-    return obj;
-  },
-
   fromPartial(object: Partial<MsgAcknowledgement>): MsgAcknowledgement {
     const message = createBaseMsgAcknowledgement();
     message.packet = object.packet !== undefined && object.packet !== null ? Packet.fromPartial(object.packet) : undefined;
@@ -1598,7 +1466,7 @@ export const MsgAcknowledgementResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): MsgAcknowledgementResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): MsgAcknowledgementResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseMsgAcknowledgementResponse();
@@ -1614,15 +1482,6 @@ export const MsgAcknowledgementResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(_: any): MsgAcknowledgementResponse {
-    return {};
-  },
-
-  toJSON(_: MsgAcknowledgementResponse): unknown {
-    const obj: any = {};
-    return obj;
   },
 
   fromPartial(_: Partial<MsgAcknowledgementResponse>): MsgAcknowledgementResponse {

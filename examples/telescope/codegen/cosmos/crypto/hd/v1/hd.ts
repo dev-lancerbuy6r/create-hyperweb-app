@@ -1,25 +1,45 @@
 import * as _m0 from "protobufjs/minimal";
-import { isSet } from "@osmonauts/helpers";
-
 /** BIP44Params is used as path field in ledger item in Record. */
+
 export interface BIP44Params {
   /** purpose is a constant set to 44' (or 0x8000002C) following the BIP43 recommendation */
   purpose: number;
-
   /** coin_type is a constant that improves privacy */
+
   coinType: number;
-
   /** account splits the key space into independent user identities */
-  account: number;
 
+  account: number;
   /**
    * change is a constant used for public derivation. Constant 0 is used for external chain and constant 1 for internal
    * chain.
    */
-  change: boolean;
 
+  change: boolean;
   /** address_index is used as child index in BIP32 derivation */
+
   addressIndex: number;
+}
+/** BIP44Params is used as path field in ledger item in Record. */
+
+export interface BIP44ParamsSDKType {
+  /** purpose is a constant set to 44' (or 0x8000002C) following the BIP43 recommendation */
+  purpose: number;
+  /** coin_type is a constant that improves privacy */
+
+  coin_type: number;
+  /** account splits the key space into independent user identities */
+
+  account: number;
+  /**
+   * change is a constant used for public derivation. Constant 0 is used for external chain and constant 1 for internal
+   * chain.
+   */
+
+  change: boolean;
+  /** address_index is used as child index in BIP32 derivation */
+
+  address_index: number;
 }
 
 function createBaseBIP44Params(): BIP44Params {
@@ -93,26 +113,6 @@ export const BIP44Params = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): BIP44Params {
-    return {
-      purpose: isSet(object.purpose) ? Number(object.purpose) : 0,
-      coinType: isSet(object.coinType) ? Number(object.coinType) : 0,
-      account: isSet(object.account) ? Number(object.account) : 0,
-      change: isSet(object.change) ? Boolean(object.change) : false,
-      addressIndex: isSet(object.addressIndex) ? Number(object.addressIndex) : 0
-    };
-  },
-
-  toJSON(message: BIP44Params): unknown {
-    const obj: any = {};
-    message.purpose !== undefined && (obj.purpose = Math.round(message.purpose));
-    message.coinType !== undefined && (obj.coinType = Math.round(message.coinType));
-    message.account !== undefined && (obj.account = Math.round(message.account));
-    message.change !== undefined && (obj.change = message.change);
-    message.addressIndex !== undefined && (obj.addressIndex = Math.round(message.addressIndex));
-    return obj;
   },
 
   fromPartial(object: Partial<BIP44Params>): BIP44Params {

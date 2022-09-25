@@ -1,10 +1,15 @@
 import * as _m0 from "protobufjs/minimal";
-import { bytesFromBase64, base64FromBytes } from "@osmonauts/helpers";
-
 /** GenesisState defines the raw genesis transaction in JSON. */
+
 export interface GenesisState {
   /** gen_txs defines the genesis transactions. */
   genTxs: Uint8Array[];
+}
+/** GenesisState defines the raw genesis transaction in JSON. */
+
+export interface GenesisStateSDKType {
+  /** gen_txs defines the genesis transactions. */
+  gen_txs: Uint8Array[];
 }
 
 function createBaseGenesisState(): GenesisState {
@@ -42,24 +47,6 @@ export const GenesisState = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): GenesisState {
-    return {
-      genTxs: Array.isArray(object?.genTxs) ? object.genTxs.map((e: any) => bytesFromBase64(e)) : []
-    };
-  },
-
-  toJSON(message: GenesisState): unknown {
-    const obj: any = {};
-
-    if (message.genTxs) {
-      obj.genTxs = message.genTxs.map(e => base64FromBytes(e !== undefined ? e : new Uint8Array()));
-    } else {
-      obj.genTxs = [];
-    }
-
-    return obj;
   },
 
   fromPartial(object: Partial<GenesisState>): GenesisState {

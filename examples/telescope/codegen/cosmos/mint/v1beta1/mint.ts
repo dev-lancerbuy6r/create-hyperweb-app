@@ -1,34 +1,64 @@
 import * as _m0 from "protobufjs/minimal";
-import { isSet, Long } from "@osmonauts/helpers";
-
+import { Long } from "@osmonauts/helpers";
 /** Minter represents the minting state. */
+
 export interface Minter {
   /** current annual inflation rate */
   inflation: string;
-
   /** current annual expected provisions */
+
   annualProvisions: string;
 }
+/** Minter represents the minting state. */
 
+export interface MinterSDKType {
+  /** current annual inflation rate */
+  inflation: string;
+  /** current annual expected provisions */
+
+  annual_provisions: string;
+}
 /** Params holds parameters for the mint module. */
+
 export interface Params {
   /** type of coin to mint */
   mintDenom: string;
-
   /** maximum annual change in inflation rate */
+
   inflationRateChange: string;
-
   /** maximum inflation rate */
+
   inflationMax: string;
-
   /** minimum inflation rate */
+
   inflationMin: string;
-
   /** goal of percent bonded atoms */
-  goalBonded: string;
 
+  goalBonded: string;
   /** expected blocks per year */
+
   blocksPerYear: Long;
+}
+/** Params holds parameters for the mint module. */
+
+export interface ParamsSDKType {
+  /** type of coin to mint */
+  mint_denom: string;
+  /** maximum annual change in inflation rate */
+
+  inflation_rate_change: string;
+  /** maximum inflation rate */
+
+  inflation_max: string;
+  /** minimum inflation rate */
+
+  inflation_min: string;
+  /** goal of percent bonded atoms */
+
+  goal_bonded: string;
+  /** expected blocks per year */
+
+  blocks_per_year: Long;
 }
 
 function createBaseMinter(): Minter {
@@ -75,20 +105,6 @@ export const Minter = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): Minter {
-    return {
-      inflation: isSet(object.inflation) ? String(object.inflation) : "",
-      annualProvisions: isSet(object.annualProvisions) ? String(object.annualProvisions) : ""
-    };
-  },
-
-  toJSON(message: Minter): unknown {
-    const obj: any = {};
-    message.inflation !== undefined && (obj.inflation = message.inflation);
-    message.annualProvisions !== undefined && (obj.annualProvisions = message.annualProvisions);
-    return obj;
   },
 
   fromPartial(object: Partial<Minter>): Minter {
@@ -180,28 +196,6 @@ export const Params = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): Params {
-    return {
-      mintDenom: isSet(object.mintDenom) ? String(object.mintDenom) : "",
-      inflationRateChange: isSet(object.inflationRateChange) ? String(object.inflationRateChange) : "",
-      inflationMax: isSet(object.inflationMax) ? String(object.inflationMax) : "",
-      inflationMin: isSet(object.inflationMin) ? String(object.inflationMin) : "",
-      goalBonded: isSet(object.goalBonded) ? String(object.goalBonded) : "",
-      blocksPerYear: isSet(object.blocksPerYear) ? Long.fromString(object.blocksPerYear) : Long.UZERO
-    };
-  },
-
-  toJSON(message: Params): unknown {
-    const obj: any = {};
-    message.mintDenom !== undefined && (obj.mintDenom = message.mintDenom);
-    message.inflationRateChange !== undefined && (obj.inflationRateChange = message.inflationRateChange);
-    message.inflationMax !== undefined && (obj.inflationMax = message.inflationMax);
-    message.inflationMin !== undefined && (obj.inflationMin = message.inflationMin);
-    message.goalBonded !== undefined && (obj.goalBonded = message.goalBonded);
-    message.blocksPerYear !== undefined && (obj.blocksPerYear = (message.blocksPerYear || Long.UZERO).toString());
-    return obj;
   },
 
   fromPartial(object: Partial<Params>): Params {

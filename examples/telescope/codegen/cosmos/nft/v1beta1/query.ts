@@ -1,84 +1,162 @@
-import { PageRequest, PageResponse } from "../../base/query/v1beta1/pagination";
-import { NFT, Class } from "./nft";
+import { PageRequest, PageRequestSDKType, PageResponse, PageResponseSDKType } from "../../base/query/v1beta1/pagination";
+import { NFT, NFTSDKType, Class, ClassSDKType } from "./nft";
 import * as _m0 from "protobufjs/minimal";
-import { isSet, Long } from "@osmonauts/helpers";
-
+import { Long } from "@osmonauts/helpers";
 /** QueryBalanceRequest is the request type for the Query/Balance RPC method */
+
 export interface QueryBalanceRequest {
   classId: string;
   owner: string;
 }
+/** QueryBalanceRequest is the request type for the Query/Balance RPC method */
 
+export interface QueryBalanceRequestSDKType {
+  class_id: string;
+  owner: string;
+}
 /** QueryBalanceResponse is the response type for the Query/Balance RPC method */
+
 export interface QueryBalanceResponse {
   amount: Long;
 }
+/** QueryBalanceResponse is the response type for the Query/Balance RPC method */
 
+export interface QueryBalanceResponseSDKType {
+  amount: Long;
+}
 /** QueryOwnerRequest is the request type for the Query/Owner RPC method */
+
 export interface QueryOwnerRequest {
   classId: string;
   id: string;
 }
+/** QueryOwnerRequest is the request type for the Query/Owner RPC method */
 
+export interface QueryOwnerRequestSDKType {
+  class_id: string;
+  id: string;
+}
 /** QueryOwnerResponse is the response type for the Query/Owner RPC method */
+
 export interface QueryOwnerResponse {
   owner: string;
 }
+/** QueryOwnerResponse is the response type for the Query/Owner RPC method */
 
+export interface QueryOwnerResponseSDKType {
+  owner: string;
+}
 /** QuerySupplyRequest is the request type for the Query/Supply RPC method */
+
 export interface QuerySupplyRequest {
   classId: string;
 }
+/** QuerySupplyRequest is the request type for the Query/Supply RPC method */
 
+export interface QuerySupplyRequestSDKType {
+  class_id: string;
+}
 /** QuerySupplyResponse is the response type for the Query/Supply RPC method */
+
 export interface QuerySupplyResponse {
   amount: Long;
 }
+/** QuerySupplyResponse is the response type for the Query/Supply RPC method */
 
+export interface QuerySupplyResponseSDKType {
+  amount: Long;
+}
 /** QueryNFTstRequest is the request type for the Query/NFTs RPC method */
+
 export interface QueryNFTsRequest {
-  classId: string;
-  owner: string;
+  classId?: string;
+  owner?: string;
   pagination?: PageRequest | undefined;
 }
+/** QueryNFTstRequest is the request type for the Query/NFTs RPC method */
 
+export interface QueryNFTsRequestSDKType {
+  class_id?: string;
+  owner?: string;
+  pagination?: PageRequestSDKType | undefined;
+}
 /** QueryNFTsResponse is the response type for the Query/NFTs RPC methods */
+
 export interface QueryNFTsResponse {
   nfts: NFT[];
   pagination?: PageResponse | undefined;
 }
+/** QueryNFTsResponse is the response type for the Query/NFTs RPC methods */
 
+export interface QueryNFTsResponseSDKType {
+  nfts: NFTSDKType[];
+  pagination?: PageResponseSDKType | undefined;
+}
 /** QueryNFTRequest is the request type for the Query/NFT RPC method */
+
 export interface QueryNFTRequest {
   classId: string;
   id: string;
 }
+/** QueryNFTRequest is the request type for the Query/NFT RPC method */
 
+export interface QueryNFTRequestSDKType {
+  class_id: string;
+  id: string;
+}
 /** QueryNFTResponse is the response type for the Query/NFT RPC method */
+
 export interface QueryNFTResponse {
   nft: NFT | undefined;
 }
+/** QueryNFTResponse is the response type for the Query/NFT RPC method */
 
+export interface QueryNFTResponseSDKType {
+  nft: NFTSDKType | undefined;
+}
 /** QueryClassRequest is the request type for the Query/Class RPC method */
+
 export interface QueryClassRequest {
   classId: string;
 }
+/** QueryClassRequest is the request type for the Query/Class RPC method */
 
+export interface QueryClassRequestSDKType {
+  class_id: string;
+}
 /** QueryClassResponse is the response type for the Query/Class RPC method */
+
 export interface QueryClassResponse {
   class: Class | undefined;
 }
+/** QueryClassResponse is the response type for the Query/Class RPC method */
 
+export interface QueryClassResponseSDKType {
+  class: ClassSDKType | undefined;
+}
 /** QueryClassesRequest is the request type for the Query/Classes RPC method */
+
 export interface QueryClassesRequest {
   /** pagination defines an optional pagination for the request. */
   pagination?: PageRequest | undefined;
 }
+/** QueryClassesRequest is the request type for the Query/Classes RPC method */
 
+export interface QueryClassesRequestSDKType {
+  /** pagination defines an optional pagination for the request. */
+  pagination?: PageRequestSDKType | undefined;
+}
 /** QueryClassesResponse is the response type for the Query/Classes RPC method */
+
 export interface QueryClassesResponse {
   classes: Class[];
   pagination?: PageResponse | undefined;
+}
+/** QueryClassesResponse is the response type for the Query/Classes RPC method */
+
+export interface QueryClassesResponseSDKType {
+  classes: ClassSDKType[];
+  pagination?: PageResponseSDKType | undefined;
 }
 
 function createBaseQueryBalanceRequest(): QueryBalanceRequest {
@@ -127,20 +205,6 @@ export const QueryBalanceRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryBalanceRequest {
-    return {
-      classId: isSet(object.classId) ? String(object.classId) : "",
-      owner: isSet(object.owner) ? String(object.owner) : ""
-    };
-  },
-
-  toJSON(message: QueryBalanceRequest): unknown {
-    const obj: any = {};
-    message.classId !== undefined && (obj.classId = message.classId);
-    message.owner !== undefined && (obj.owner = message.owner);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryBalanceRequest>): QueryBalanceRequest {
     const message = createBaseQueryBalanceRequest();
     message.classId = object.classId ?? "";
@@ -165,7 +229,7 @@ export const QueryBalanceResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryBalanceResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryBalanceResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryBalanceResponse();
@@ -185,18 +249,6 @@ export const QueryBalanceResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryBalanceResponse {
-    return {
-      amount: isSet(object.amount) ? Long.fromString(object.amount) : Long.UZERO
-    };
-  },
-
-  toJSON(message: QueryBalanceResponse): unknown {
-    const obj: any = {};
-    message.amount !== undefined && (obj.amount = (message.amount || Long.UZERO).toString());
-    return obj;
   },
 
   fromPartial(object: Partial<QueryBalanceResponse>): QueryBalanceResponse {
@@ -253,20 +305,6 @@ export const QueryOwnerRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryOwnerRequest {
-    return {
-      classId: isSet(object.classId) ? String(object.classId) : "",
-      id: isSet(object.id) ? String(object.id) : ""
-    };
-  },
-
-  toJSON(message: QueryOwnerRequest): unknown {
-    const obj: any = {};
-    message.classId !== undefined && (obj.classId = message.classId);
-    message.id !== undefined && (obj.id = message.id);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryOwnerRequest>): QueryOwnerRequest {
     const message = createBaseQueryOwnerRequest();
     message.classId = object.classId ?? "";
@@ -291,7 +329,7 @@ export const QueryOwnerResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryOwnerResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryOwnerResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryOwnerResponse();
@@ -311,18 +349,6 @@ export const QueryOwnerResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryOwnerResponse {
-    return {
-      owner: isSet(object.owner) ? String(object.owner) : ""
-    };
-  },
-
-  toJSON(message: QueryOwnerResponse): unknown {
-    const obj: any = {};
-    message.owner !== undefined && (obj.owner = message.owner);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryOwnerResponse>): QueryOwnerResponse {
@@ -370,18 +396,6 @@ export const QuerySupplyRequest = {
     return message;
   },
 
-  fromJSON(object: any): QuerySupplyRequest {
-    return {
-      classId: isSet(object.classId) ? String(object.classId) : ""
-    };
-  },
-
-  toJSON(message: QuerySupplyRequest): unknown {
-    const obj: any = {};
-    message.classId !== undefined && (obj.classId = message.classId);
-    return obj;
-  },
-
   fromPartial(object: Partial<QuerySupplyRequest>): QuerySupplyRequest {
     const message = createBaseQuerySupplyRequest();
     message.classId = object.classId ?? "";
@@ -405,7 +419,7 @@ export const QuerySupplyResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QuerySupplyResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QuerySupplyResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQuerySupplyResponse();
@@ -425,18 +439,6 @@ export const QuerySupplyResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QuerySupplyResponse {
-    return {
-      amount: isSet(object.amount) ? Long.fromString(object.amount) : Long.UZERO
-    };
-  },
-
-  toJSON(message: QuerySupplyResponse): unknown {
-    const obj: any = {};
-    message.amount !== undefined && (obj.amount = (message.amount || Long.UZERO).toString());
-    return obj;
   },
 
   fromPartial(object: Partial<QuerySupplyResponse>): QuerySupplyResponse {
@@ -502,22 +504,6 @@ export const QueryNFTsRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryNFTsRequest {
-    return {
-      classId: isSet(object.classId) ? String(object.classId) : "",
-      owner: isSet(object.owner) ? String(object.owner) : "",
-      pagination: isSet(object.pagination) ? PageRequest.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryNFTsRequest): unknown {
-    const obj: any = {};
-    message.classId !== undefined && (obj.classId = message.classId);
-    message.owner !== undefined && (obj.owner = message.owner);
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageRequest.toJSON(message.pagination) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryNFTsRequest>): QueryNFTsRequest {
     const message = createBaseQueryNFTsRequest();
     message.classId = object.classId ?? "";
@@ -548,7 +534,7 @@ export const QueryNFTsResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryNFTsResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryNFTsResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryNFTsResponse();
@@ -572,26 +558,6 @@ export const QueryNFTsResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryNFTsResponse {
-    return {
-      nfts: Array.isArray(object?.nfts) ? object.nfts.map((e: any) => NFT.fromJSON(e)) : [],
-      pagination: isSet(object.pagination) ? PageResponse.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryNFTsResponse): unknown {
-    const obj: any = {};
-
-    if (message.nfts) {
-      obj.nfts = message.nfts.map(e => e ? NFT.toJSON(e) : undefined);
-    } else {
-      obj.nfts = [];
-    }
-
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageResponse.toJSON(message.pagination) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryNFTsResponse>): QueryNFTsResponse {
@@ -649,20 +615,6 @@ export const QueryNFTRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryNFTRequest {
-    return {
-      classId: isSet(object.classId) ? String(object.classId) : "",
-      id: isSet(object.id) ? String(object.id) : ""
-    };
-  },
-
-  toJSON(message: QueryNFTRequest): unknown {
-    const obj: any = {};
-    message.classId !== undefined && (obj.classId = message.classId);
-    message.id !== undefined && (obj.id = message.id);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryNFTRequest>): QueryNFTRequest {
     const message = createBaseQueryNFTRequest();
     message.classId = object.classId ?? "";
@@ -687,7 +639,7 @@ export const QueryNFTResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryNFTResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryNFTResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryNFTResponse();
@@ -707,18 +659,6 @@ export const QueryNFTResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryNFTResponse {
-    return {
-      nft: isSet(object.nft) ? NFT.fromJSON(object.nft) : undefined
-    };
-  },
-
-  toJSON(message: QueryNFTResponse): unknown {
-    const obj: any = {};
-    message.nft !== undefined && (obj.nft = message.nft ? NFT.toJSON(message.nft) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryNFTResponse>): QueryNFTResponse {
@@ -766,18 +706,6 @@ export const QueryClassRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryClassRequest {
-    return {
-      classId: isSet(object.classId) ? String(object.classId) : ""
-    };
-  },
-
-  toJSON(message: QueryClassRequest): unknown {
-    const obj: any = {};
-    message.classId !== undefined && (obj.classId = message.classId);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryClassRequest>): QueryClassRequest {
     const message = createBaseQueryClassRequest();
     message.classId = object.classId ?? "";
@@ -801,7 +729,7 @@ export const QueryClassResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryClassResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryClassResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryClassResponse();
@@ -821,18 +749,6 @@ export const QueryClassResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryClassResponse {
-    return {
-      class: isSet(object.class) ? Class.fromJSON(object.class) : undefined
-    };
-  },
-
-  toJSON(message: QueryClassResponse): unknown {
-    const obj: any = {};
-    message.class !== undefined && (obj.class = message.class ? Class.toJSON(message.class) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryClassResponse>): QueryClassResponse {
@@ -880,18 +796,6 @@ export const QueryClassesRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryClassesRequest {
-    return {
-      pagination: isSet(object.pagination) ? PageRequest.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryClassesRequest): unknown {
-    const obj: any = {};
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageRequest.toJSON(message.pagination) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryClassesRequest>): QueryClassesRequest {
     const message = createBaseQueryClassesRequest();
     message.pagination = object.pagination !== undefined && object.pagination !== null ? PageRequest.fromPartial(object.pagination) : undefined;
@@ -920,7 +824,7 @@ export const QueryClassesResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryClassesResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryClassesResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryClassesResponse();
@@ -944,26 +848,6 @@ export const QueryClassesResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryClassesResponse {
-    return {
-      classes: Array.isArray(object?.classes) ? object.classes.map((e: any) => Class.fromJSON(e)) : [],
-      pagination: isSet(object.pagination) ? PageResponse.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryClassesResponse): unknown {
-    const obj: any = {};
-
-    if (message.classes) {
-      obj.classes = message.classes.map(e => e ? Class.toJSON(e) : undefined);
-    } else {
-      obj.classes = [];
-    }
-
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageResponse.toJSON(message.pagination) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryClassesResponse>): QueryClassesResponse {

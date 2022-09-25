@@ -1,17 +1,28 @@
-import { Height } from "../../../core/client/v1/client";
+import { Height, HeightSDKType } from "../../../core/client/v1/client";
 import * as _m0 from "protobufjs/minimal";
-import { isSet } from "@osmonauts/helpers";
-
 /**
  * ClientState defines a loopback (localhost) client. It requires (read-only)
  * access to keys outside the client prefix.
  */
+
 export interface ClientState {
   /** self chain ID */
   chainId: string;
-
   /** self latest block height */
+
   height: Height | undefined;
+}
+/**
+ * ClientState defines a loopback (localhost) client. It requires (read-only)
+ * access to keys outside the client prefix.
+ */
+
+export interface ClientStateSDKType {
+  /** self chain ID */
+  chain_id: string;
+  /** self latest block height */
+
+  height: HeightSDKType | undefined;
 }
 
 function createBaseClientState(): ClientState {
@@ -58,20 +69,6 @@ export const ClientState = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): ClientState {
-    return {
-      chainId: isSet(object.chainId) ? String(object.chainId) : "",
-      height: isSet(object.height) ? Height.fromJSON(object.height) : undefined
-    };
-  },
-
-  toJSON(message: ClientState): unknown {
-    const obj: any = {};
-    message.chainId !== undefined && (obj.chainId = message.chainId);
-    message.height !== undefined && (obj.height = message.height ? Height.toJSON(message.height) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<ClientState>): ClientState {

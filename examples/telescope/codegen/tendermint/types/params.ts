@@ -1,42 +1,76 @@
-import { Duration } from "../../google/protobuf/duration";
+import { Duration, DurationSDKType } from "../../google/protobuf/duration";
 import * as _m0 from "protobufjs/minimal";
-import { isSet, Long } from "@osmonauts/helpers";
-
+import { Long } from "@osmonauts/helpers";
 /**
  * ConsensusParams contains consensus critical parameters that determine the
  * validity of blocks.
  */
+
 export interface ConsensusParams {
   block: BlockParams | undefined;
   evidence: EvidenceParams | undefined;
   validator: ValidatorParams | undefined;
   version: VersionParams | undefined;
 }
+/**
+ * ConsensusParams contains consensus critical parameters that determine the
+ * validity of blocks.
+ */
 
+export interface ConsensusParamsSDKType {
+  block: BlockParamsSDKType | undefined;
+  evidence: EvidenceParamsSDKType | undefined;
+  validator: ValidatorParamsSDKType | undefined;
+  version: VersionParamsSDKType | undefined;
+}
 /** BlockParams contains limits on the block size. */
+
 export interface BlockParams {
   /**
    * Max block size, in bytes.
    * Note: must be greater than 0
    */
   maxBytes: Long;
-
   /**
    * Max gas per block.
    * Note: must be greater or equal to -1
    */
-  maxGas: Long;
 
+  maxGas: Long;
   /**
    * Minimum time increment between consecutive blocks (in milliseconds) If the
    * block header timestamp is ahead of the system clock, decrease this value.
    * 
    * Not exposed to the application.
    */
+
   timeIotaMs: Long;
 }
+/** BlockParams contains limits on the block size. */
 
+export interface BlockParamsSDKType {
+  /**
+   * Max block size, in bytes.
+   * Note: must be greater than 0
+   */
+  max_bytes: Long;
+  /**
+   * Max gas per block.
+   * Note: must be greater or equal to -1
+   */
+
+  max_gas: Long;
+  /**
+   * Minimum time increment between consecutive blocks (in milliseconds) If the
+   * block header timestamp is ahead of the system clock, decrease this value.
+   * 
+   * Not exposed to the application.
+   */
+
+  time_iota_ms: Long;
+}
 /** EvidenceParams determine how we handle evidence of malfeasance. */
+
 export interface EvidenceParams {
   /**
    * Max age of evidence, in blocks.
@@ -45,7 +79,6 @@ export interface EvidenceParams {
    * time}.
    */
   maxAgeNumBlocks: Long;
-
   /**
    * Max age of evidence, in time.
    * 
@@ -53,37 +86,88 @@ export interface EvidenceParams {
    * mechanism for handling [Nothing-At-Stake
    * attacks](https://github.com/ethereum/wiki/wiki/Proof-of-Stake-FAQ#what-is-the-nothing-at-stake-problem-and-how-can-it-be-fixed).
    */
-  maxAgeDuration: Duration | undefined;
 
+  maxAgeDuration: Duration | undefined;
   /**
    * This sets the maximum size of total evidence in bytes that can be committed in a single block.
    * and should fall comfortably under the max block bytes.
    * Default is 1048576 or 1MB
    */
+
   maxBytes: Long;
 }
+/** EvidenceParams determine how we handle evidence of malfeasance. */
 
+export interface EvidenceParamsSDKType {
+  /**
+   * Max age of evidence, in blocks.
+   * 
+   * The basic formula for calculating this is: MaxAgeDuration / {average block
+   * time}.
+   */
+  max_age_num_blocks: Long;
+  /**
+   * Max age of evidence, in time.
+   * 
+   * It should correspond with an app's "unbonding period" or other similar
+   * mechanism for handling [Nothing-At-Stake
+   * attacks](https://github.com/ethereum/wiki/wiki/Proof-of-Stake-FAQ#what-is-the-nothing-at-stake-problem-and-how-can-it-be-fixed).
+   */
+
+  max_age_duration: DurationSDKType | undefined;
+  /**
+   * This sets the maximum size of total evidence in bytes that can be committed in a single block.
+   * and should fall comfortably under the max block bytes.
+   * Default is 1048576 or 1MB
+   */
+
+  max_bytes: Long;
+}
 /**
  * ValidatorParams restrict the public key types validators can use.
  * NOTE: uses ABCI pubkey naming, not Amino names.
  */
+
 export interface ValidatorParams {
   pubKeyTypes: string[];
 }
+/**
+ * ValidatorParams restrict the public key types validators can use.
+ * NOTE: uses ABCI pubkey naming, not Amino names.
+ */
 
+export interface ValidatorParamsSDKType {
+  pub_key_types: string[];
+}
 /** VersionParams contains the ABCI application version. */
+
 export interface VersionParams {
   appVersion: Long;
 }
+/** VersionParams contains the ABCI application version. */
 
+export interface VersionParamsSDKType {
+  app_version: Long;
+}
 /**
  * HashedParams is a subset of ConsensusParams.
  * 
  * It is hashed into the Header.ConsensusHash.
  */
+
 export interface HashedParams {
   blockMaxBytes: Long;
   blockMaxGas: Long;
+}
+/**
+ * HashedParams is a subset of ConsensusParams.
+ * 
+ * It is hashed into the Header.ConsensusHash.
+ */
+
+export interface HashedParamsSDKType {
+  block_max_bytes: Long;
+  block_max_gas: Long;
 }
 
 function createBaseConsensusParams(): ConsensusParams {
@@ -148,24 +232,6 @@ export const ConsensusParams = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): ConsensusParams {
-    return {
-      block: isSet(object.block) ? BlockParams.fromJSON(object.block) : undefined,
-      evidence: isSet(object.evidence) ? EvidenceParams.fromJSON(object.evidence) : undefined,
-      validator: isSet(object.validator) ? ValidatorParams.fromJSON(object.validator) : undefined,
-      version: isSet(object.version) ? VersionParams.fromJSON(object.version) : undefined
-    };
-  },
-
-  toJSON(message: ConsensusParams): unknown {
-    const obj: any = {};
-    message.block !== undefined && (obj.block = message.block ? BlockParams.toJSON(message.block) : undefined);
-    message.evidence !== undefined && (obj.evidence = message.evidence ? EvidenceParams.toJSON(message.evidence) : undefined);
-    message.validator !== undefined && (obj.validator = message.validator ? ValidatorParams.toJSON(message.validator) : undefined);
-    message.version !== undefined && (obj.version = message.version ? VersionParams.toJSON(message.version) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<ConsensusParams>): ConsensusParams {
@@ -234,22 +300,6 @@ export const BlockParams = {
     return message;
   },
 
-  fromJSON(object: any): BlockParams {
-    return {
-      maxBytes: isSet(object.maxBytes) ? Long.fromString(object.maxBytes) : Long.ZERO,
-      maxGas: isSet(object.maxGas) ? Long.fromString(object.maxGas) : Long.ZERO,
-      timeIotaMs: isSet(object.timeIotaMs) ? Long.fromString(object.timeIotaMs) : Long.ZERO
-    };
-  },
-
-  toJSON(message: BlockParams): unknown {
-    const obj: any = {};
-    message.maxBytes !== undefined && (obj.maxBytes = (message.maxBytes || Long.ZERO).toString());
-    message.maxGas !== undefined && (obj.maxGas = (message.maxGas || Long.ZERO).toString());
-    message.timeIotaMs !== undefined && (obj.timeIotaMs = (message.timeIotaMs || Long.ZERO).toString());
-    return obj;
-  },
-
   fromPartial(object: Partial<BlockParams>): BlockParams {
     const message = createBaseBlockParams();
     message.maxBytes = object.maxBytes !== undefined && object.maxBytes !== null ? Long.fromValue(object.maxBytes) : Long.ZERO;
@@ -315,22 +365,6 @@ export const EvidenceParams = {
     return message;
   },
 
-  fromJSON(object: any): EvidenceParams {
-    return {
-      maxAgeNumBlocks: isSet(object.maxAgeNumBlocks) ? Long.fromString(object.maxAgeNumBlocks) : Long.ZERO,
-      maxAgeDuration: isSet(object.maxAgeDuration) ? Duration.fromJSON(object.maxAgeDuration) : undefined,
-      maxBytes: isSet(object.maxBytes) ? Long.fromString(object.maxBytes) : Long.ZERO
-    };
-  },
-
-  toJSON(message: EvidenceParams): unknown {
-    const obj: any = {};
-    message.maxAgeNumBlocks !== undefined && (obj.maxAgeNumBlocks = (message.maxAgeNumBlocks || Long.ZERO).toString());
-    message.maxAgeDuration !== undefined && (obj.maxAgeDuration = message.maxAgeDuration);
-    message.maxBytes !== undefined && (obj.maxBytes = (message.maxBytes || Long.ZERO).toString());
-    return obj;
-  },
-
   fromPartial(object: Partial<EvidenceParams>): EvidenceParams {
     const message = createBaseEvidenceParams();
     message.maxAgeNumBlocks = object.maxAgeNumBlocks !== undefined && object.maxAgeNumBlocks !== null ? Long.fromValue(object.maxAgeNumBlocks) : Long.ZERO;
@@ -378,24 +412,6 @@ export const ValidatorParams = {
     return message;
   },
 
-  fromJSON(object: any): ValidatorParams {
-    return {
-      pubKeyTypes: Array.isArray(object?.pubKeyTypes) ? object.pubKeyTypes.map((e: any) => String(e)) : []
-    };
-  },
-
-  toJSON(message: ValidatorParams): unknown {
-    const obj: any = {};
-
-    if (message.pubKeyTypes) {
-      obj.pubKeyTypes = message.pubKeyTypes.map(e => e);
-    } else {
-      obj.pubKeyTypes = [];
-    }
-
-    return obj;
-  },
-
   fromPartial(object: Partial<ValidatorParams>): ValidatorParams {
     const message = createBaseValidatorParams();
     message.pubKeyTypes = object.pubKeyTypes?.map(e => e) || [];
@@ -439,18 +455,6 @@ export const VersionParams = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): VersionParams {
-    return {
-      appVersion: isSet(object.appVersion) ? Long.fromString(object.appVersion) : Long.UZERO
-    };
-  },
-
-  toJSON(message: VersionParams): unknown {
-    const obj: any = {};
-    message.appVersion !== undefined && (obj.appVersion = (message.appVersion || Long.UZERO).toString());
-    return obj;
   },
 
   fromPartial(object: Partial<VersionParams>): VersionParams {
@@ -505,20 +509,6 @@ export const HashedParams = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): HashedParams {
-    return {
-      blockMaxBytes: isSet(object.blockMaxBytes) ? Long.fromString(object.blockMaxBytes) : Long.ZERO,
-      blockMaxGas: isSet(object.blockMaxGas) ? Long.fromString(object.blockMaxGas) : Long.ZERO
-    };
-  },
-
-  toJSON(message: HashedParams): unknown {
-    const obj: any = {};
-    message.blockMaxBytes !== undefined && (obj.blockMaxBytes = (message.blockMaxBytes || Long.ZERO).toString());
-    message.blockMaxGas !== undefined && (obj.blockMaxGas = (message.blockMaxGas || Long.ZERO).toString());
-    return obj;
   },
 
   fromPartial(object: Partial<HashedParams>): HashedParams {

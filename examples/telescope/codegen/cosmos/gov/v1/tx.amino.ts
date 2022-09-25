@@ -1,11 +1,9 @@
-import { Any } from "../../../google/protobuf/any";
-import { Coin } from "../../base/v1beta1/coin";
-import { VoteOption, WeightedVoteOption, voteOptionFromJSON } from "./gov";
+import { voteOptionFromJSON } from "./gov";
 import { AminoMsg } from "@cosmjs/amino";
 import { Long } from "@osmonauts/helpers";
 import { MsgSubmitProposal, MsgExecLegacyContent, MsgVote, MsgVoteWeighted, MsgDeposit } from "./tx";
 export interface AminoMsgSubmitProposal extends AminoMsg {
-  type: "cosmos-sdk/MsgSubmitProposal";
+  type: "cosmos-sdk/v1/MsgSubmitProposal";
   value: {
     messages: {
       type_url: string;
@@ -20,7 +18,7 @@ export interface AminoMsgSubmitProposal extends AminoMsg {
   };
 }
 export interface AminoMsgExecLegacyContent extends AminoMsg {
-  type: "cosmos-sdk/MsgExecLegacyContent";
+  type: "cosmos-sdk/v1/MsgExecLegacyContent";
   value: {
     content: {
       type_url: string;
@@ -30,7 +28,7 @@ export interface AminoMsgExecLegacyContent extends AminoMsg {
   };
 }
 export interface AminoMsgVote extends AminoMsg {
-  type: "cosmos-sdk/MsgVote";
+  type: "cosmos-sdk/v1/MsgVote";
   value: {
     proposal_id: string;
     voter: string;
@@ -39,7 +37,7 @@ export interface AminoMsgVote extends AminoMsg {
   };
 }
 export interface AminoMsgVoteWeighted extends AminoMsg {
-  type: "cosmos-sdk/MsgVoteWeighted";
+  type: "cosmos-sdk/v1/MsgVoteWeighted";
   value: {
     proposal_id: string;
     voter: string;
@@ -51,7 +49,7 @@ export interface AminoMsgVoteWeighted extends AminoMsg {
   };
 }
 export interface AminoMsgDeposit extends AminoMsg {
-  type: "cosmos-sdk/MsgDeposit";
+  type: "cosmos-sdk/v1/MsgDeposit";
   value: {
     proposal_id: string;
     depositor: string;
@@ -63,7 +61,7 @@ export interface AminoMsgDeposit extends AminoMsg {
 }
 export const AminoConverter = {
   "/cosmos.gov.v1.MsgSubmitProposal": {
-    aminoType: "cosmos-sdk/MsgSubmitProposal",
+    aminoType: "cosmos-sdk/v1/MsgSubmitProposal",
     toAmino: ({
       messages,
       initialDeposit,
@@ -104,7 +102,7 @@ export const AminoConverter = {
     }
   },
   "/cosmos.gov.v1.MsgExecLegacyContent": {
-    aminoType: "cosmos-sdk/MsgExecLegacyContent",
+    aminoType: "cosmos-sdk/v1/MsgExecLegacyContent",
     toAmino: ({
       content,
       authority
@@ -131,7 +129,7 @@ export const AminoConverter = {
     }
   },
   "/cosmos.gov.v1.MsgVote": {
-    aminoType: "cosmos-sdk/MsgVote",
+    aminoType: "cosmos-sdk/v1/MsgVote",
     toAmino: ({
       proposalId,
       voter,
@@ -160,7 +158,7 @@ export const AminoConverter = {
     }
   },
   "/cosmos.gov.v1.MsgVoteWeighted": {
-    aminoType: "cosmos-sdk/MsgVoteWeighted",
+    aminoType: "cosmos-sdk/v1/MsgVoteWeighted",
     toAmino: ({
       proposalId,
       voter,
@@ -195,7 +193,7 @@ export const AminoConverter = {
     }
   },
   "/cosmos.gov.v1.MsgDeposit": {
-    aminoType: "cosmos-sdk/MsgDeposit",
+    aminoType: "cosmos-sdk/v1/MsgDeposit",
     toAmino: ({
       proposalId,
       depositor,

@@ -1,14 +1,51 @@
-import { Any } from "../../../../google/protobuf/any";
-import { ConnectionEnd } from "../../../core/connection/v1/connection";
-import { Channel } from "../../../core/channel/v1/channel";
+import { Any, AnySDKType } from "../../../../google/protobuf/any";
+import { ConnectionEnd, ConnectionEndSDKType } from "../../../core/connection/v1/connection";
+import { Channel, ChannelSDKType } from "../../../core/channel/v1/channel";
 import * as _m0 from "protobufjs/minimal";
-import { Long, isSet, bytesFromBase64, base64FromBytes } from "@osmonauts/helpers";
-
+import { Long } from "@osmonauts/helpers";
 /**
  * DataType defines the type of solo machine proof being created. This is done
  * to preserve uniqueness of different data sign byte encodings.
  */
+
 export enum DataType {
+  /** DATA_TYPE_UNINITIALIZED_UNSPECIFIED - Default State */
+  DATA_TYPE_UNINITIALIZED_UNSPECIFIED = 0,
+
+  /** DATA_TYPE_CLIENT_STATE - Data type for client state verification */
+  DATA_TYPE_CLIENT_STATE = 1,
+
+  /** DATA_TYPE_CONSENSUS_STATE - Data type for consensus state verification */
+  DATA_TYPE_CONSENSUS_STATE = 2,
+
+  /** DATA_TYPE_CONNECTION_STATE - Data type for connection state verification */
+  DATA_TYPE_CONNECTION_STATE = 3,
+
+  /** DATA_TYPE_CHANNEL_STATE - Data type for channel state verification */
+  DATA_TYPE_CHANNEL_STATE = 4,
+
+  /** DATA_TYPE_PACKET_COMMITMENT - Data type for packet commitment verification */
+  DATA_TYPE_PACKET_COMMITMENT = 5,
+
+  /** DATA_TYPE_PACKET_ACKNOWLEDGEMENT - Data type for packet acknowledgement verification */
+  DATA_TYPE_PACKET_ACKNOWLEDGEMENT = 6,
+
+  /** DATA_TYPE_PACKET_RECEIPT_ABSENCE - Data type for packet receipt absence verification */
+  DATA_TYPE_PACKET_RECEIPT_ABSENCE = 7,
+
+  /** DATA_TYPE_NEXT_SEQUENCE_RECV - Data type for next sequence recv verification */
+  DATA_TYPE_NEXT_SEQUENCE_RECV = 8,
+
+  /** DATA_TYPE_HEADER - Data type for header verification */
+  DATA_TYPE_HEADER = 9,
+  UNRECOGNIZED = -1,
+}
+/**
+ * DataType defines the type of solo machine proof being created. This is done
+ * to preserve uniqueness of different data sign byte encodings.
+ */
+
+export enum DataTypeSDKType {
   /** DATA_TYPE_UNINITIALIZED_UNSPECIFIED - Default State */
   DATA_TYPE_UNINITIALIZED_UNSPECIFIED = 0,
 
@@ -124,45 +161,82 @@ export function dataTypeToJSON(object: DataType): string {
       return "UNKNOWN";
   }
 }
-
 /**
  * ClientState defines a solo machine client that tracks the current consensus
  * state and if the client is frozen.
  */
+
 export interface ClientState {
   /** latest sequence of the client state */
   sequence: Long;
-
   /** frozen sequence of the solo machine */
+
   isFrozen: boolean;
   consensusState: ConsensusState | undefined;
-
   /**
    * when set to true, will allow governance to update a solo machine client.
    * The client will be unfrozen if it is frozen.
    */
+
   allowUpdateAfterProposal: boolean;
 }
+/**
+ * ClientState defines a solo machine client that tracks the current consensus
+ * state and if the client is frozen.
+ */
 
+export interface ClientStateSDKType {
+  /** latest sequence of the client state */
+  sequence: Long;
+  /** frozen sequence of the solo machine */
+
+  is_frozen: boolean;
+  consensus_state: ConsensusStateSDKType | undefined;
+  /**
+   * when set to true, will allow governance to update a solo machine client.
+   * The client will be unfrozen if it is frozen.
+   */
+
+  allow_update_after_proposal: boolean;
+}
 /**
  * ConsensusState defines a solo machine consensus state. The sequence of a
  * consensus state is contained in the "height" key used in storing the
  * consensus state.
  */
+
 export interface ConsensusState {
   /** public key of the solo machine */
   publicKey: Any | undefined;
-
   /**
    * diversifier allows the same public key to be re-used across different solo
    * machine clients (potentially on different chains) without being considered
    * misbehaviour.
    */
+
   diversifier: string;
   timestamp: Long;
 }
+/**
+ * ConsensusState defines a solo machine consensus state. The sequence of a
+ * consensus state is contained in the "height" key used in storing the
+ * consensus state.
+ */
 
+export interface ConsensusStateSDKType {
+  /** public key of the solo machine */
+  public_key: AnySDKType | undefined;
+  /**
+   * diversifier allows the same public key to be re-used across different solo
+   * machine clients (potentially on different chains) without being considered
+   * misbehaviour.
+   */
+
+  diversifier: string;
+  timestamp: Long;
+}
 /** Header defines a solo machine consensus header */
+
 export interface Header {
   /** sequence to update solo machine public key at */
   sequence: Long;
@@ -171,126 +245,257 @@ export interface Header {
   newPublicKey: Any | undefined;
   newDiversifier: string;
 }
+/** Header defines a solo machine consensus header */
 
+export interface HeaderSDKType {
+  /** sequence to update solo machine public key at */
+  sequence: Long;
+  timestamp: Long;
+  signature: Uint8Array;
+  new_public_key: AnySDKType | undefined;
+  new_diversifier: string;
+}
 /**
  * Misbehaviour defines misbehaviour for a solo machine which consists
  * of a sequence and two signatures over different messages at that sequence.
  */
+
 export interface Misbehaviour {
   clientId: string;
   sequence: Long;
   signatureOne: SignatureAndData | undefined;
   signatureTwo: SignatureAndData | undefined;
 }
+/**
+ * Misbehaviour defines misbehaviour for a solo machine which consists
+ * of a sequence and two signatures over different messages at that sequence.
+ */
 
+export interface MisbehaviourSDKType {
+  client_id: string;
+  sequence: Long;
+  signature_one: SignatureAndDataSDKType | undefined;
+  signature_two: SignatureAndDataSDKType | undefined;
+}
 /**
  * SignatureAndData contains a signature and the data signed over to create that
  * signature.
  */
+
 export interface SignatureAndData {
   signature: Uint8Array;
   dataType: DataType;
   data: Uint8Array;
   timestamp: Long;
 }
+/**
+ * SignatureAndData contains a signature and the data signed over to create that
+ * signature.
+ */
 
+export interface SignatureAndDataSDKType {
+  signature: Uint8Array;
+  data_type: DataTypeSDKType;
+  data: Uint8Array;
+  timestamp: Long;
+}
 /**
  * TimestampedSignatureData contains the signature data and the timestamp of the
  * signature.
  */
+
 export interface TimestampedSignatureData {
   signatureData: Uint8Array;
   timestamp: Long;
 }
+/**
+ * TimestampedSignatureData contains the signature data and the timestamp of the
+ * signature.
+ */
 
+export interface TimestampedSignatureDataSDKType {
+  signature_data: Uint8Array;
+  timestamp: Long;
+}
 /** SignBytes defines the signed bytes used for signature verification. */
+
 export interface SignBytes {
   sequence: Long;
   timestamp: Long;
   diversifier: string;
-
   /** type of the data used */
-  dataType: DataType;
 
+  dataType: DataType;
   /** marshaled data */
+
   data: Uint8Array;
 }
+/** SignBytes defines the signed bytes used for signature verification. */
 
+export interface SignBytesSDKType {
+  sequence: Long;
+  timestamp: Long;
+  diversifier: string;
+  /** type of the data used */
+
+  data_type: DataTypeSDKType;
+  /** marshaled data */
+
+  data: Uint8Array;
+}
 /** HeaderData returns the SignBytes data for update verification. */
+
 export interface HeaderData {
   /** header public key */
   newPubKey: Any | undefined;
-
   /** header diversifier */
+
   newDiversifier: string;
 }
+/** HeaderData returns the SignBytes data for update verification. */
 
+export interface HeaderDataSDKType {
+  /** header public key */
+  new_pub_key: AnySDKType | undefined;
+  /** header diversifier */
+
+  new_diversifier: string;
+}
 /** ClientStateData returns the SignBytes data for client state verification. */
+
 export interface ClientStateData {
   path: Uint8Array;
   clientState: Any | undefined;
 }
+/** ClientStateData returns the SignBytes data for client state verification. */
 
+export interface ClientStateDataSDKType {
+  path: Uint8Array;
+  client_state: AnySDKType | undefined;
+}
 /**
  * ConsensusStateData returns the SignBytes data for consensus state
  * verification.
  */
+
 export interface ConsensusStateData {
   path: Uint8Array;
   consensusState: Any | undefined;
 }
+/**
+ * ConsensusStateData returns the SignBytes data for consensus state
+ * verification.
+ */
 
+export interface ConsensusStateDataSDKType {
+  path: Uint8Array;
+  consensus_state: AnySDKType | undefined;
+}
 /**
  * ConnectionStateData returns the SignBytes data for connection state
  * verification.
  */
+
 export interface ConnectionStateData {
   path: Uint8Array;
   connection: ConnectionEnd | undefined;
 }
+/**
+ * ConnectionStateData returns the SignBytes data for connection state
+ * verification.
+ */
 
+export interface ConnectionStateDataSDKType {
+  path: Uint8Array;
+  connection: ConnectionEndSDKType | undefined;
+}
 /**
  * ChannelStateData returns the SignBytes data for channel state
  * verification.
  */
+
 export interface ChannelStateData {
   path: Uint8Array;
   channel: Channel | undefined;
 }
+/**
+ * ChannelStateData returns the SignBytes data for channel state
+ * verification.
+ */
 
+export interface ChannelStateDataSDKType {
+  path: Uint8Array;
+  channel: ChannelSDKType | undefined;
+}
 /**
  * PacketCommitmentData returns the SignBytes data for packet commitment
  * verification.
  */
+
 export interface PacketCommitmentData {
   path: Uint8Array;
   commitment: Uint8Array;
 }
+/**
+ * PacketCommitmentData returns the SignBytes data for packet commitment
+ * verification.
+ */
 
+export interface PacketCommitmentDataSDKType {
+  path: Uint8Array;
+  commitment: Uint8Array;
+}
 /**
  * PacketAcknowledgementData returns the SignBytes data for acknowledgement
  * verification.
  */
+
 export interface PacketAcknowledgementData {
   path: Uint8Array;
   acknowledgement: Uint8Array;
 }
+/**
+ * PacketAcknowledgementData returns the SignBytes data for acknowledgement
+ * verification.
+ */
 
+export interface PacketAcknowledgementDataSDKType {
+  path: Uint8Array;
+  acknowledgement: Uint8Array;
+}
 /**
  * PacketReceiptAbsenceData returns the SignBytes data for
  * packet receipt absence verification.
  */
+
 export interface PacketReceiptAbsenceData {
   path: Uint8Array;
 }
+/**
+ * PacketReceiptAbsenceData returns the SignBytes data for
+ * packet receipt absence verification.
+ */
 
+export interface PacketReceiptAbsenceDataSDKType {
+  path: Uint8Array;
+}
 /**
  * NextSequenceRecvData returns the SignBytes data for verification of the next
  * sequence to be received.
  */
+
 export interface NextSequenceRecvData {
   path: Uint8Array;
   nextSeqRecv: Long;
+}
+/**
+ * NextSequenceRecvData returns the SignBytes data for verification of the next
+ * sequence to be received.
+ */
+
+export interface NextSequenceRecvDataSDKType {
+  path: Uint8Array;
+  next_seq_recv: Long;
 }
 
 function createBaseClientState(): ClientState {
@@ -357,24 +562,6 @@ export const ClientState = {
     return message;
   },
 
-  fromJSON(object: any): ClientState {
-    return {
-      sequence: isSet(object.sequence) ? Long.fromString(object.sequence) : Long.UZERO,
-      isFrozen: isSet(object.isFrozen) ? Boolean(object.isFrozen) : false,
-      consensusState: isSet(object.consensusState) ? ConsensusState.fromJSON(object.consensusState) : undefined,
-      allowUpdateAfterProposal: isSet(object.allowUpdateAfterProposal) ? Boolean(object.allowUpdateAfterProposal) : false
-    };
-  },
-
-  toJSON(message: ClientState): unknown {
-    const obj: any = {};
-    message.sequence !== undefined && (obj.sequence = (message.sequence || Long.UZERO).toString());
-    message.isFrozen !== undefined && (obj.isFrozen = message.isFrozen);
-    message.consensusState !== undefined && (obj.consensusState = message.consensusState ? ConsensusState.toJSON(message.consensusState) : undefined);
-    message.allowUpdateAfterProposal !== undefined && (obj.allowUpdateAfterProposal = message.allowUpdateAfterProposal);
-    return obj;
-  },
-
   fromPartial(object: Partial<ClientState>): ClientState {
     const message = createBaseClientState();
     message.sequence = object.sequence !== undefined && object.sequence !== null ? Long.fromValue(object.sequence) : Long.UZERO;
@@ -439,22 +626,6 @@ export const ConsensusState = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): ConsensusState {
-    return {
-      publicKey: isSet(object.publicKey) ? Any.fromJSON(object.publicKey) : undefined,
-      diversifier: isSet(object.diversifier) ? String(object.diversifier) : "",
-      timestamp: isSet(object.timestamp) ? Long.fromString(object.timestamp) : Long.UZERO
-    };
-  },
-
-  toJSON(message: ConsensusState): unknown {
-    const obj: any = {};
-    message.publicKey !== undefined && (obj.publicKey = message.publicKey ? Any.toJSON(message.publicKey) : undefined);
-    message.diversifier !== undefined && (obj.diversifier = message.diversifier);
-    message.timestamp !== undefined && (obj.timestamp = (message.timestamp || Long.UZERO).toString());
-    return obj;
   },
 
   fromPartial(object: Partial<ConsensusState>): ConsensusState {
@@ -540,26 +711,6 @@ export const Header = {
     return message;
   },
 
-  fromJSON(object: any): Header {
-    return {
-      sequence: isSet(object.sequence) ? Long.fromString(object.sequence) : Long.UZERO,
-      timestamp: isSet(object.timestamp) ? Long.fromString(object.timestamp) : Long.UZERO,
-      signature: isSet(object.signature) ? bytesFromBase64(object.signature) : new Uint8Array(),
-      newPublicKey: isSet(object.newPublicKey) ? Any.fromJSON(object.newPublicKey) : undefined,
-      newDiversifier: isSet(object.newDiversifier) ? String(object.newDiversifier) : ""
-    };
-  },
-
-  toJSON(message: Header): unknown {
-    const obj: any = {};
-    message.sequence !== undefined && (obj.sequence = (message.sequence || Long.UZERO).toString());
-    message.timestamp !== undefined && (obj.timestamp = (message.timestamp || Long.UZERO).toString());
-    message.signature !== undefined && (obj.signature = base64FromBytes(message.signature !== undefined ? message.signature : new Uint8Array()));
-    message.newPublicKey !== undefined && (obj.newPublicKey = message.newPublicKey ? Any.toJSON(message.newPublicKey) : undefined);
-    message.newDiversifier !== undefined && (obj.newDiversifier = message.newDiversifier);
-    return obj;
-  },
-
   fromPartial(object: Partial<Header>): Header {
     const message = createBaseHeader();
     message.sequence = object.sequence !== undefined && object.sequence !== null ? Long.fromValue(object.sequence) : Long.UZERO;
@@ -634,24 +785,6 @@ export const Misbehaviour = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): Misbehaviour {
-    return {
-      clientId: isSet(object.clientId) ? String(object.clientId) : "",
-      sequence: isSet(object.sequence) ? Long.fromString(object.sequence) : Long.UZERO,
-      signatureOne: isSet(object.signatureOne) ? SignatureAndData.fromJSON(object.signatureOne) : undefined,
-      signatureTwo: isSet(object.signatureTwo) ? SignatureAndData.fromJSON(object.signatureTwo) : undefined
-    };
-  },
-
-  toJSON(message: Misbehaviour): unknown {
-    const obj: any = {};
-    message.clientId !== undefined && (obj.clientId = message.clientId);
-    message.sequence !== undefined && (obj.sequence = (message.sequence || Long.UZERO).toString());
-    message.signatureOne !== undefined && (obj.signatureOne = message.signatureOne ? SignatureAndData.toJSON(message.signatureOne) : undefined);
-    message.signatureTwo !== undefined && (obj.signatureTwo = message.signatureTwo ? SignatureAndData.toJSON(message.signatureTwo) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<Misbehaviour>): Misbehaviour {
@@ -729,24 +862,6 @@ export const SignatureAndData = {
     return message;
   },
 
-  fromJSON(object: any): SignatureAndData {
-    return {
-      signature: isSet(object.signature) ? bytesFromBase64(object.signature) : new Uint8Array(),
-      dataType: isSet(object.dataType) ? dataTypeFromJSON(object.dataType) : 0,
-      data: isSet(object.data) ? bytesFromBase64(object.data) : new Uint8Array(),
-      timestamp: isSet(object.timestamp) ? Long.fromString(object.timestamp) : Long.UZERO
-    };
-  },
-
-  toJSON(message: SignatureAndData): unknown {
-    const obj: any = {};
-    message.signature !== undefined && (obj.signature = base64FromBytes(message.signature !== undefined ? message.signature : new Uint8Array()));
-    message.dataType !== undefined && (obj.dataType = dataTypeToJSON(message.dataType));
-    message.data !== undefined && (obj.data = base64FromBytes(message.data !== undefined ? message.data : new Uint8Array()));
-    message.timestamp !== undefined && (obj.timestamp = (message.timestamp || Long.UZERO).toString());
-    return obj;
-  },
-
   fromPartial(object: Partial<SignatureAndData>): SignatureAndData {
     const message = createBaseSignatureAndData();
     message.signature = object.signature ?? new Uint8Array();
@@ -802,20 +917,6 @@ export const TimestampedSignatureData = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): TimestampedSignatureData {
-    return {
-      signatureData: isSet(object.signatureData) ? bytesFromBase64(object.signatureData) : new Uint8Array(),
-      timestamp: isSet(object.timestamp) ? Long.fromString(object.timestamp) : Long.UZERO
-    };
-  },
-
-  toJSON(message: TimestampedSignatureData): unknown {
-    const obj: any = {};
-    message.signatureData !== undefined && (obj.signatureData = base64FromBytes(message.signatureData !== undefined ? message.signatureData : new Uint8Array()));
-    message.timestamp !== undefined && (obj.timestamp = (message.timestamp || Long.UZERO).toString());
-    return obj;
   },
 
   fromPartial(object: Partial<TimestampedSignatureData>): TimestampedSignatureData {
@@ -900,26 +1001,6 @@ export const SignBytes = {
     return message;
   },
 
-  fromJSON(object: any): SignBytes {
-    return {
-      sequence: isSet(object.sequence) ? Long.fromString(object.sequence) : Long.UZERO,
-      timestamp: isSet(object.timestamp) ? Long.fromString(object.timestamp) : Long.UZERO,
-      diversifier: isSet(object.diversifier) ? String(object.diversifier) : "",
-      dataType: isSet(object.dataType) ? dataTypeFromJSON(object.dataType) : 0,
-      data: isSet(object.data) ? bytesFromBase64(object.data) : new Uint8Array()
-    };
-  },
-
-  toJSON(message: SignBytes): unknown {
-    const obj: any = {};
-    message.sequence !== undefined && (obj.sequence = (message.sequence || Long.UZERO).toString());
-    message.timestamp !== undefined && (obj.timestamp = (message.timestamp || Long.UZERO).toString());
-    message.diversifier !== undefined && (obj.diversifier = message.diversifier);
-    message.dataType !== undefined && (obj.dataType = dataTypeToJSON(message.dataType));
-    message.data !== undefined && (obj.data = base64FromBytes(message.data !== undefined ? message.data : new Uint8Array()));
-    return obj;
-  },
-
   fromPartial(object: Partial<SignBytes>): SignBytes {
     const message = createBaseSignBytes();
     message.sequence = object.sequence !== undefined && object.sequence !== null ? Long.fromValue(object.sequence) : Long.UZERO;
@@ -978,20 +1059,6 @@ export const HeaderData = {
     return message;
   },
 
-  fromJSON(object: any): HeaderData {
-    return {
-      newPubKey: isSet(object.newPubKey) ? Any.fromJSON(object.newPubKey) : undefined,
-      newDiversifier: isSet(object.newDiversifier) ? String(object.newDiversifier) : ""
-    };
-  },
-
-  toJSON(message: HeaderData): unknown {
-    const obj: any = {};
-    message.newPubKey !== undefined && (obj.newPubKey = message.newPubKey ? Any.toJSON(message.newPubKey) : undefined);
-    message.newDiversifier !== undefined && (obj.newDiversifier = message.newDiversifier);
-    return obj;
-  },
-
   fromPartial(object: Partial<HeaderData>): HeaderData {
     const message = createBaseHeaderData();
     message.newPubKey = object.newPubKey !== undefined && object.newPubKey !== null ? Any.fromPartial(object.newPubKey) : undefined;
@@ -1045,20 +1112,6 @@ export const ClientStateData = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): ClientStateData {
-    return {
-      path: isSet(object.path) ? bytesFromBase64(object.path) : new Uint8Array(),
-      clientState: isSet(object.clientState) ? Any.fromJSON(object.clientState) : undefined
-    };
-  },
-
-  toJSON(message: ClientStateData): unknown {
-    const obj: any = {};
-    message.path !== undefined && (obj.path = base64FromBytes(message.path !== undefined ? message.path : new Uint8Array()));
-    message.clientState !== undefined && (obj.clientState = message.clientState ? Any.toJSON(message.clientState) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<ClientStateData>): ClientStateData {
@@ -1116,20 +1169,6 @@ export const ConsensusStateData = {
     return message;
   },
 
-  fromJSON(object: any): ConsensusStateData {
-    return {
-      path: isSet(object.path) ? bytesFromBase64(object.path) : new Uint8Array(),
-      consensusState: isSet(object.consensusState) ? Any.fromJSON(object.consensusState) : undefined
-    };
-  },
-
-  toJSON(message: ConsensusStateData): unknown {
-    const obj: any = {};
-    message.path !== undefined && (obj.path = base64FromBytes(message.path !== undefined ? message.path : new Uint8Array()));
-    message.consensusState !== undefined && (obj.consensusState = message.consensusState ? Any.toJSON(message.consensusState) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<ConsensusStateData>): ConsensusStateData {
     const message = createBaseConsensusStateData();
     message.path = object.path ?? new Uint8Array();
@@ -1183,20 +1222,6 @@ export const ConnectionStateData = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): ConnectionStateData {
-    return {
-      path: isSet(object.path) ? bytesFromBase64(object.path) : new Uint8Array(),
-      connection: isSet(object.connection) ? ConnectionEnd.fromJSON(object.connection) : undefined
-    };
-  },
-
-  toJSON(message: ConnectionStateData): unknown {
-    const obj: any = {};
-    message.path !== undefined && (obj.path = base64FromBytes(message.path !== undefined ? message.path : new Uint8Array()));
-    message.connection !== undefined && (obj.connection = message.connection ? ConnectionEnd.toJSON(message.connection) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<ConnectionStateData>): ConnectionStateData {
@@ -1254,20 +1279,6 @@ export const ChannelStateData = {
     return message;
   },
 
-  fromJSON(object: any): ChannelStateData {
-    return {
-      path: isSet(object.path) ? bytesFromBase64(object.path) : new Uint8Array(),
-      channel: isSet(object.channel) ? Channel.fromJSON(object.channel) : undefined
-    };
-  },
-
-  toJSON(message: ChannelStateData): unknown {
-    const obj: any = {};
-    message.path !== undefined && (obj.path = base64FromBytes(message.path !== undefined ? message.path : new Uint8Array()));
-    message.channel !== undefined && (obj.channel = message.channel ? Channel.toJSON(message.channel) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<ChannelStateData>): ChannelStateData {
     const message = createBaseChannelStateData();
     message.path = object.path ?? new Uint8Array();
@@ -1321,20 +1332,6 @@ export const PacketCommitmentData = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): PacketCommitmentData {
-    return {
-      path: isSet(object.path) ? bytesFromBase64(object.path) : new Uint8Array(),
-      commitment: isSet(object.commitment) ? bytesFromBase64(object.commitment) : new Uint8Array()
-    };
-  },
-
-  toJSON(message: PacketCommitmentData): unknown {
-    const obj: any = {};
-    message.path !== undefined && (obj.path = base64FromBytes(message.path !== undefined ? message.path : new Uint8Array()));
-    message.commitment !== undefined && (obj.commitment = base64FromBytes(message.commitment !== undefined ? message.commitment : new Uint8Array()));
-    return obj;
   },
 
   fromPartial(object: Partial<PacketCommitmentData>): PacketCommitmentData {
@@ -1392,20 +1389,6 @@ export const PacketAcknowledgementData = {
     return message;
   },
 
-  fromJSON(object: any): PacketAcknowledgementData {
-    return {
-      path: isSet(object.path) ? bytesFromBase64(object.path) : new Uint8Array(),
-      acknowledgement: isSet(object.acknowledgement) ? bytesFromBase64(object.acknowledgement) : new Uint8Array()
-    };
-  },
-
-  toJSON(message: PacketAcknowledgementData): unknown {
-    const obj: any = {};
-    message.path !== undefined && (obj.path = base64FromBytes(message.path !== undefined ? message.path : new Uint8Array()));
-    message.acknowledgement !== undefined && (obj.acknowledgement = base64FromBytes(message.acknowledgement !== undefined ? message.acknowledgement : new Uint8Array()));
-    return obj;
-  },
-
   fromPartial(object: Partial<PacketAcknowledgementData>): PacketAcknowledgementData {
     const message = createBasePacketAcknowledgementData();
     message.path = object.path ?? new Uint8Array();
@@ -1450,18 +1433,6 @@ export const PacketReceiptAbsenceData = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): PacketReceiptAbsenceData {
-    return {
-      path: isSet(object.path) ? bytesFromBase64(object.path) : new Uint8Array()
-    };
-  },
-
-  toJSON(message: PacketReceiptAbsenceData): unknown {
-    const obj: any = {};
-    message.path !== undefined && (obj.path = base64FromBytes(message.path !== undefined ? message.path : new Uint8Array()));
-    return obj;
   },
 
   fromPartial(object: Partial<PacketReceiptAbsenceData>): PacketReceiptAbsenceData {
@@ -1516,20 +1487,6 @@ export const NextSequenceRecvData = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): NextSequenceRecvData {
-    return {
-      path: isSet(object.path) ? bytesFromBase64(object.path) : new Uint8Array(),
-      nextSeqRecv: isSet(object.nextSeqRecv) ? Long.fromString(object.nextSeqRecv) : Long.UZERO
-    };
-  },
-
-  toJSON(message: NextSequenceRecvData): unknown {
-    const obj: any = {};
-    message.path !== undefined && (obj.path = base64FromBytes(message.path !== undefined ? message.path : new Uint8Array()));
-    message.nextSeqRecv !== undefined && (obj.nextSeqRecv = (message.nextSeqRecv || Long.UZERO).toString());
-    return obj;
   },
 
   fromPartial(object: Partial<NextSequenceRecvData>): NextSequenceRecvData {

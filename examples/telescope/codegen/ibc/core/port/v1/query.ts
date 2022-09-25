@@ -1,31 +1,57 @@
-import { Order, Counterparty, orderFromJSON, orderToJSON } from "../../channel/v1/channel";
+import { Order, OrderSDKType, Counterparty, CounterpartySDKType } from "../../channel/v1/channel";
 import * as _m0 from "protobufjs/minimal";
-import { isSet } from "@osmonauts/helpers";
-
 /** QueryAppVersionRequest is the request type for the Query/AppVersion RPC method */
+
 export interface QueryAppVersionRequest {
   /** port unique identifier */
   portId: string;
-
   /** connection unique identifier */
+
   connectionId: string;
-
   /** whether the channel is ordered or unordered */
+
   ordering: Order;
-
   /** counterparty channel end */
-  counterparty: Counterparty | undefined;
 
+  counterparty: Counterparty | undefined;
   /** proposed version */
+
   proposedVersion: string;
 }
+/** QueryAppVersionRequest is the request type for the Query/AppVersion RPC method */
 
+export interface QueryAppVersionRequestSDKType {
+  /** port unique identifier */
+  port_id: string;
+  /** connection unique identifier */
+
+  connection_id: string;
+  /** whether the channel is ordered or unordered */
+
+  ordering: OrderSDKType;
+  /** counterparty channel end */
+
+  counterparty: CounterpartySDKType | undefined;
+  /** proposed version */
+
+  proposed_version: string;
+}
 /** QueryAppVersionResponse is the response type for the Query/AppVersion RPC method. */
+
 export interface QueryAppVersionResponse {
   /** port id associated with the request identifiers */
   portId: string;
-
   /** supported app version */
+
+  version: string;
+}
+/** QueryAppVersionResponse is the response type for the Query/AppVersion RPC method. */
+
+export interface QueryAppVersionResponseSDKType {
+  /** port id associated with the request identifiers */
+  port_id: string;
+  /** supported app version */
+
   version: string;
 }
 
@@ -102,26 +128,6 @@ export const QueryAppVersionRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryAppVersionRequest {
-    return {
-      portId: isSet(object.portId) ? String(object.portId) : "",
-      connectionId: isSet(object.connectionId) ? String(object.connectionId) : "",
-      ordering: isSet(object.ordering) ? orderFromJSON(object.ordering) : 0,
-      counterparty: isSet(object.counterparty) ? Counterparty.fromJSON(object.counterparty) : undefined,
-      proposedVersion: isSet(object.proposedVersion) ? String(object.proposedVersion) : ""
-    };
-  },
-
-  toJSON(message: QueryAppVersionRequest): unknown {
-    const obj: any = {};
-    message.portId !== undefined && (obj.portId = message.portId);
-    message.connectionId !== undefined && (obj.connectionId = message.connectionId);
-    message.ordering !== undefined && (obj.ordering = orderToJSON(message.ordering));
-    message.counterparty !== undefined && (obj.counterparty = message.counterparty ? Counterparty.toJSON(message.counterparty) : undefined);
-    message.proposedVersion !== undefined && (obj.proposedVersion = message.proposedVersion);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryAppVersionRequest>): QueryAppVersionRequest {
     const message = createBaseQueryAppVersionRequest();
     message.portId = object.portId ?? "";
@@ -154,7 +160,7 @@ export const QueryAppVersionResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryAppVersionResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryAppVersionResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryAppVersionResponse();
@@ -178,20 +184,6 @@ export const QueryAppVersionResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryAppVersionResponse {
-    return {
-      portId: isSet(object.portId) ? String(object.portId) : "",
-      version: isSet(object.version) ? String(object.version) : ""
-    };
-  },
-
-  toJSON(message: QueryAppVersionResponse): unknown {
-    const obj: any = {};
-    message.portId !== undefined && (obj.portId = message.portId);
-    message.version !== undefined && (obj.version = message.version);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryAppVersionResponse>): QueryAppVersionResponse {

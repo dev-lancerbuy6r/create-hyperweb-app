@@ -1,12 +1,12 @@
-import { BaseAccount } from "../../auth/v1beta1/auth";
-import { Coin } from "../../base/v1beta1/coin";
+import { BaseAccount, BaseAccountSDKType } from "../../auth/v1beta1/auth";
+import { Coin, CoinSDKType } from "../../base/v1beta1/coin";
 import * as _m0 from "protobufjs/minimal";
-import { Long, isSet } from "@osmonauts/helpers";
-
+import { Long } from "@osmonauts/helpers";
 /**
  * BaseVestingAccount implements the VestingAccount interface. It contains all
  * the necessary fields needed for any vesting account implementation.
  */
+
 export interface BaseVestingAccount {
   baseAccount: BaseAccount | undefined;
   originalVesting: Coin[];
@@ -14,41 +14,86 @@ export interface BaseVestingAccount {
   delegatedVesting: Coin[];
   endTime: Long;
 }
+/**
+ * BaseVestingAccount implements the VestingAccount interface. It contains all
+ * the necessary fields needed for any vesting account implementation.
+ */
 
+export interface BaseVestingAccountSDKType {
+  base_account: BaseAccountSDKType | undefined;
+  original_vesting: CoinSDKType[];
+  delegated_free: CoinSDKType[];
+  delegated_vesting: CoinSDKType[];
+  end_time: Long;
+}
 /**
  * ContinuousVestingAccount implements the VestingAccount interface. It
  * continuously vests by unlocking coins linearly with respect to time.
  */
+
 export interface ContinuousVestingAccount {
   baseVestingAccount: BaseVestingAccount | undefined;
   startTime: Long;
 }
+/**
+ * ContinuousVestingAccount implements the VestingAccount interface. It
+ * continuously vests by unlocking coins linearly with respect to time.
+ */
 
+export interface ContinuousVestingAccountSDKType {
+  base_vesting_account: BaseVestingAccountSDKType | undefined;
+  start_time: Long;
+}
 /**
  * DelayedVestingAccount implements the VestingAccount interface. It vests all
  * coins after a specific time, but non prior. In other words, it keeps them
  * locked until a specified time.
  */
+
 export interface DelayedVestingAccount {
   baseVestingAccount: BaseVestingAccount | undefined;
 }
+/**
+ * DelayedVestingAccount implements the VestingAccount interface. It vests all
+ * coins after a specific time, but non prior. In other words, it keeps them
+ * locked until a specified time.
+ */
 
+export interface DelayedVestingAccountSDKType {
+  base_vesting_account: BaseVestingAccountSDKType | undefined;
+}
 /** Period defines a length of time and amount of coins that will vest. */
+
 export interface Period {
   length: Long;
   amount: Coin[];
 }
+/** Period defines a length of time and amount of coins that will vest. */
 
+export interface PeriodSDKType {
+  length: Long;
+  amount: CoinSDKType[];
+}
 /**
  * PeriodicVestingAccount implements the VestingAccount interface. It
  * periodically vests by unlocking coins during each specified period.
  */
+
 export interface PeriodicVestingAccount {
   baseVestingAccount: BaseVestingAccount | undefined;
   startTime: Long;
   vestingPeriods: Period[];
 }
+/**
+ * PeriodicVestingAccount implements the VestingAccount interface. It
+ * periodically vests by unlocking coins during each specified period.
+ */
 
+export interface PeriodicVestingAccountSDKType {
+  base_vesting_account: BaseVestingAccountSDKType | undefined;
+  start_time: Long;
+  vesting_periods: PeriodSDKType[];
+}
 /**
  * PermanentLockedAccount implements the VestingAccount interface. It does
  * not ever release coins, locking them indefinitely. Coins in this account can
@@ -56,8 +101,20 @@ export interface PeriodicVestingAccount {
  * 
  * Since: cosmos-sdk 0.43
  */
+
 export interface PermanentLockedAccount {
   baseVestingAccount: BaseVestingAccount | undefined;
+}
+/**
+ * PermanentLockedAccount implements the VestingAccount interface. It does
+ * not ever release coins, locking them indefinitely. Coins in this account can
+ * still be used for delegating and for governance votes even while locked.
+ * 
+ * Since: cosmos-sdk 0.43
+ */
+
+export interface PermanentLockedAccountSDKType {
+  base_vesting_account: BaseVestingAccountSDKType | undefined;
 }
 
 function createBaseBaseVestingAccount(): BaseVestingAccount {
@@ -133,42 +190,6 @@ export const BaseVestingAccount = {
     return message;
   },
 
-  fromJSON(object: any): BaseVestingAccount {
-    return {
-      baseAccount: isSet(object.baseAccount) ? BaseAccount.fromJSON(object.baseAccount) : undefined,
-      originalVesting: Array.isArray(object?.originalVesting) ? object.originalVesting.map((e: any) => Coin.fromJSON(e)) : [],
-      delegatedFree: Array.isArray(object?.delegatedFree) ? object.delegatedFree.map((e: any) => Coin.fromJSON(e)) : [],
-      delegatedVesting: Array.isArray(object?.delegatedVesting) ? object.delegatedVesting.map((e: any) => Coin.fromJSON(e)) : [],
-      endTime: isSet(object.endTime) ? Long.fromString(object.endTime) : Long.ZERO
-    };
-  },
-
-  toJSON(message: BaseVestingAccount): unknown {
-    const obj: any = {};
-    message.baseAccount !== undefined && (obj.baseAccount = message.baseAccount ? BaseAccount.toJSON(message.baseAccount) : undefined);
-
-    if (message.originalVesting) {
-      obj.originalVesting = message.originalVesting.map(e => e ? Coin.toJSON(e) : undefined);
-    } else {
-      obj.originalVesting = [];
-    }
-
-    if (message.delegatedFree) {
-      obj.delegatedFree = message.delegatedFree.map(e => e ? Coin.toJSON(e) : undefined);
-    } else {
-      obj.delegatedFree = [];
-    }
-
-    if (message.delegatedVesting) {
-      obj.delegatedVesting = message.delegatedVesting.map(e => e ? Coin.toJSON(e) : undefined);
-    } else {
-      obj.delegatedVesting = [];
-    }
-
-    message.endTime !== undefined && (obj.endTime = (message.endTime || Long.ZERO).toString());
-    return obj;
-  },
-
   fromPartial(object: Partial<BaseVestingAccount>): BaseVestingAccount {
     const message = createBaseBaseVestingAccount();
     message.baseAccount = object.baseAccount !== undefined && object.baseAccount !== null ? BaseAccount.fromPartial(object.baseAccount) : undefined;
@@ -227,20 +248,6 @@ export const ContinuousVestingAccount = {
     return message;
   },
 
-  fromJSON(object: any): ContinuousVestingAccount {
-    return {
-      baseVestingAccount: isSet(object.baseVestingAccount) ? BaseVestingAccount.fromJSON(object.baseVestingAccount) : undefined,
-      startTime: isSet(object.startTime) ? Long.fromString(object.startTime) : Long.ZERO
-    };
-  },
-
-  toJSON(message: ContinuousVestingAccount): unknown {
-    const obj: any = {};
-    message.baseVestingAccount !== undefined && (obj.baseVestingAccount = message.baseVestingAccount ? BaseVestingAccount.toJSON(message.baseVestingAccount) : undefined);
-    message.startTime !== undefined && (obj.startTime = (message.startTime || Long.ZERO).toString());
-    return obj;
-  },
-
   fromPartial(object: Partial<ContinuousVestingAccount>): ContinuousVestingAccount {
     const message = createBaseContinuousVestingAccount();
     message.baseVestingAccount = object.baseVestingAccount !== undefined && object.baseVestingAccount !== null ? BaseVestingAccount.fromPartial(object.baseVestingAccount) : undefined;
@@ -285,18 +292,6 @@ export const DelayedVestingAccount = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): DelayedVestingAccount {
-    return {
-      baseVestingAccount: isSet(object.baseVestingAccount) ? BaseVestingAccount.fromJSON(object.baseVestingAccount) : undefined
-    };
-  },
-
-  toJSON(message: DelayedVestingAccount): unknown {
-    const obj: any = {};
-    message.baseVestingAccount !== undefined && (obj.baseVestingAccount = message.baseVestingAccount ? BaseVestingAccount.toJSON(message.baseVestingAccount) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<DelayedVestingAccount>): DelayedVestingAccount {
@@ -351,26 +346,6 @@ export const Period = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): Period {
-    return {
-      length: isSet(object.length) ? Long.fromString(object.length) : Long.ZERO,
-      amount: Array.isArray(object?.amount) ? object.amount.map((e: any) => Coin.fromJSON(e)) : []
-    };
-  },
-
-  toJSON(message: Period): unknown {
-    const obj: any = {};
-    message.length !== undefined && (obj.length = (message.length || Long.ZERO).toString());
-
-    if (message.amount) {
-      obj.amount = message.amount.map(e => e ? Coin.toJSON(e) : undefined);
-    } else {
-      obj.amount = [];
-    }
-
-    return obj;
   },
 
   fromPartial(object: Partial<Period>): Period {
@@ -437,28 +412,6 @@ export const PeriodicVestingAccount = {
     return message;
   },
 
-  fromJSON(object: any): PeriodicVestingAccount {
-    return {
-      baseVestingAccount: isSet(object.baseVestingAccount) ? BaseVestingAccount.fromJSON(object.baseVestingAccount) : undefined,
-      startTime: isSet(object.startTime) ? Long.fromString(object.startTime) : Long.ZERO,
-      vestingPeriods: Array.isArray(object?.vestingPeriods) ? object.vestingPeriods.map((e: any) => Period.fromJSON(e)) : []
-    };
-  },
-
-  toJSON(message: PeriodicVestingAccount): unknown {
-    const obj: any = {};
-    message.baseVestingAccount !== undefined && (obj.baseVestingAccount = message.baseVestingAccount ? BaseVestingAccount.toJSON(message.baseVestingAccount) : undefined);
-    message.startTime !== undefined && (obj.startTime = (message.startTime || Long.ZERO).toString());
-
-    if (message.vestingPeriods) {
-      obj.vestingPeriods = message.vestingPeriods.map(e => e ? Period.toJSON(e) : undefined);
-    } else {
-      obj.vestingPeriods = [];
-    }
-
-    return obj;
-  },
-
   fromPartial(object: Partial<PeriodicVestingAccount>): PeriodicVestingAccount {
     const message = createBasePeriodicVestingAccount();
     message.baseVestingAccount = object.baseVestingAccount !== undefined && object.baseVestingAccount !== null ? BaseVestingAccount.fromPartial(object.baseVestingAccount) : undefined;
@@ -504,18 +457,6 @@ export const PermanentLockedAccount = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): PermanentLockedAccount {
-    return {
-      baseVestingAccount: isSet(object.baseVestingAccount) ? BaseVestingAccount.fromJSON(object.baseVestingAccount) : undefined
-    };
-  },
-
-  toJSON(message: PermanentLockedAccount): unknown {
-    const obj: any = {};
-    message.baseVestingAccount !== undefined && (obj.baseVestingAccount = message.baseVestingAccount ? BaseVestingAccount.toJSON(message.baseVestingAccount) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<PermanentLockedAccount>): PermanentLockedAccount {

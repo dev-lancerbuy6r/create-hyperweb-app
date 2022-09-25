@@ -1,213 +1,420 @@
-import { PageRequest, PageResponse } from "../../base/query/v1beta1/pagination";
-import { GroupInfo, GroupPolicyInfo, GroupMember, Proposal, Vote, TallyResult } from "./types";
+import { PageRequest, PageRequestSDKType, PageResponse, PageResponseSDKType } from "../../base/query/v1beta1/pagination";
+import { GroupInfo, GroupInfoSDKType, GroupPolicyInfo, GroupPolicyInfoSDKType, GroupMember, GroupMemberSDKType, Proposal, ProposalSDKType, Vote, VoteSDKType, TallyResult, TallyResultSDKType } from "./types";
 import * as _m0 from "protobufjs/minimal";
-import { Long, isSet } from "@osmonauts/helpers";
-
+import { Long } from "@osmonauts/helpers";
 /** QueryGroupInfoRequest is the Query/GroupInfo request type. */
+
 export interface QueryGroupInfoRequest {
   /** group_id is the unique ID of the group. */
   groupId: Long;
 }
+/** QueryGroupInfoRequest is the Query/GroupInfo request type. */
 
+export interface QueryGroupInfoRequestSDKType {
+  /** group_id is the unique ID of the group. */
+  group_id: Long;
+}
 /** QueryGroupInfoResponse is the Query/GroupInfo response type. */
+
 export interface QueryGroupInfoResponse {
   /** info is the GroupInfo for the group. */
   info: GroupInfo | undefined;
 }
+/** QueryGroupInfoResponse is the Query/GroupInfo response type. */
 
+export interface QueryGroupInfoResponseSDKType {
+  /** info is the GroupInfo for the group. */
+  info: GroupInfoSDKType | undefined;
+}
 /** QueryGroupPolicyInfoRequest is the Query/GroupPolicyInfo request type. */
+
 export interface QueryGroupPolicyInfoRequest {
   /** address is the account address of the group policy. */
   address: string;
 }
+/** QueryGroupPolicyInfoRequest is the Query/GroupPolicyInfo request type. */
 
+export interface QueryGroupPolicyInfoRequestSDKType {
+  /** address is the account address of the group policy. */
+  address: string;
+}
 /** QueryGroupPolicyInfoResponse is the Query/GroupPolicyInfo response type. */
+
 export interface QueryGroupPolicyInfoResponse {
   /** info is the GroupPolicyInfo for the group policy. */
   info: GroupPolicyInfo | undefined;
 }
+/** QueryGroupPolicyInfoResponse is the Query/GroupPolicyInfo response type. */
 
+export interface QueryGroupPolicyInfoResponseSDKType {
+  /** info is the GroupPolicyInfo for the group policy. */
+  info: GroupPolicyInfoSDKType | undefined;
+}
 /** QueryGroupMembersRequest is the Query/GroupMembers request type. */
+
 export interface QueryGroupMembersRequest {
   /** group_id is the unique ID of the group. */
   groupId: Long;
-
   /** pagination defines an optional pagination for the request. */
+
   pagination?: PageRequest | undefined;
 }
+/** QueryGroupMembersRequest is the Query/GroupMembers request type. */
 
+export interface QueryGroupMembersRequestSDKType {
+  /** group_id is the unique ID of the group. */
+  group_id: Long;
+  /** pagination defines an optional pagination for the request. */
+
+  pagination?: PageRequestSDKType | undefined;
+}
 /** QueryGroupMembersResponse is the Query/GroupMembersResponse response type. */
+
 export interface QueryGroupMembersResponse {
   /** members are the members of the group with given group_id. */
   members: GroupMember[];
-
   /** pagination defines the pagination in the response. */
+
   pagination?: PageResponse | undefined;
 }
+/** QueryGroupMembersResponse is the Query/GroupMembersResponse response type. */
 
+export interface QueryGroupMembersResponseSDKType {
+  /** members are the members of the group with given group_id. */
+  members: GroupMemberSDKType[];
+  /** pagination defines the pagination in the response. */
+
+  pagination?: PageResponseSDKType | undefined;
+}
 /** QueryGroupsByAdminRequest is the Query/GroupsByAdmin request type. */
+
 export interface QueryGroupsByAdminRequest {
   /** admin is the account address of a group's admin. */
   admin: string;
-
   /** pagination defines an optional pagination for the request. */
+
   pagination?: PageRequest | undefined;
 }
+/** QueryGroupsByAdminRequest is the Query/GroupsByAdmin request type. */
 
+export interface QueryGroupsByAdminRequestSDKType {
+  /** admin is the account address of a group's admin. */
+  admin: string;
+  /** pagination defines an optional pagination for the request. */
+
+  pagination?: PageRequestSDKType | undefined;
+}
 /** QueryGroupsByAdminResponse is the Query/GroupsByAdminResponse response type. */
+
 export interface QueryGroupsByAdminResponse {
   /** groups are the groups info with the provided admin. */
   groups: GroupInfo[];
-
   /** pagination defines the pagination in the response. */
+
   pagination?: PageResponse | undefined;
 }
+/** QueryGroupsByAdminResponse is the Query/GroupsByAdminResponse response type. */
 
+export interface QueryGroupsByAdminResponseSDKType {
+  /** groups are the groups info with the provided admin. */
+  groups: GroupInfoSDKType[];
+  /** pagination defines the pagination in the response. */
+
+  pagination?: PageResponseSDKType | undefined;
+}
 /** QueryGroupPoliciesByGroupRequest is the Query/GroupPoliciesByGroup request type. */
+
 export interface QueryGroupPoliciesByGroupRequest {
   /** group_id is the unique ID of the group policy's group. */
   groupId: Long;
-
   /** pagination defines an optional pagination for the request. */
+
   pagination?: PageRequest | undefined;
 }
+/** QueryGroupPoliciesByGroupRequest is the Query/GroupPoliciesByGroup request type. */
 
+export interface QueryGroupPoliciesByGroupRequestSDKType {
+  /** group_id is the unique ID of the group policy's group. */
+  group_id: Long;
+  /** pagination defines an optional pagination for the request. */
+
+  pagination?: PageRequestSDKType | undefined;
+}
 /** QueryGroupPoliciesByGroupResponse is the Query/GroupPoliciesByGroup response type. */
+
 export interface QueryGroupPoliciesByGroupResponse {
   /** group_policies are the group policies info associated with the provided group. */
   groupPolicies: GroupPolicyInfo[];
-
   /** pagination defines the pagination in the response. */
+
   pagination?: PageResponse | undefined;
 }
+/** QueryGroupPoliciesByGroupResponse is the Query/GroupPoliciesByGroup response type. */
 
+export interface QueryGroupPoliciesByGroupResponseSDKType {
+  /** group_policies are the group policies info associated with the provided group. */
+  group_policies: GroupPolicyInfoSDKType[];
+  /** pagination defines the pagination in the response. */
+
+  pagination?: PageResponseSDKType | undefined;
+}
 /** QueryGroupPoliciesByAdminRequest is the Query/GroupPoliciesByAdmin request type. */
+
 export interface QueryGroupPoliciesByAdminRequest {
   /** admin is the admin address of the group policy. */
   admin: string;
-
   /** pagination defines an optional pagination for the request. */
+
   pagination?: PageRequest | undefined;
 }
+/** QueryGroupPoliciesByAdminRequest is the Query/GroupPoliciesByAdmin request type. */
 
+export interface QueryGroupPoliciesByAdminRequestSDKType {
+  /** admin is the admin address of the group policy. */
+  admin: string;
+  /** pagination defines an optional pagination for the request. */
+
+  pagination?: PageRequestSDKType | undefined;
+}
 /** QueryGroupPoliciesByAdminResponse is the Query/GroupPoliciesByAdmin response type. */
+
 export interface QueryGroupPoliciesByAdminResponse {
   /** group_policies are the group policies info with provided admin. */
   groupPolicies: GroupPolicyInfo[];
-
   /** pagination defines the pagination in the response. */
+
   pagination?: PageResponse | undefined;
 }
+/** QueryGroupPoliciesByAdminResponse is the Query/GroupPoliciesByAdmin response type. */
 
+export interface QueryGroupPoliciesByAdminResponseSDKType {
+  /** group_policies are the group policies info with provided admin. */
+  group_policies: GroupPolicyInfoSDKType[];
+  /** pagination defines the pagination in the response. */
+
+  pagination?: PageResponseSDKType | undefined;
+}
 /** QueryProposalRequest is the Query/Proposal request type. */
+
 export interface QueryProposalRequest {
   /** proposal_id is the unique ID of a proposal. */
   proposalId: Long;
 }
+/** QueryProposalRequest is the Query/Proposal request type. */
 
+export interface QueryProposalRequestSDKType {
+  /** proposal_id is the unique ID of a proposal. */
+  proposal_id: Long;
+}
 /** QueryProposalResponse is the Query/Proposal response type. */
+
 export interface QueryProposalResponse {
   /** proposal is the proposal info. */
   proposal: Proposal | undefined;
 }
+/** QueryProposalResponse is the Query/Proposal response type. */
 
+export interface QueryProposalResponseSDKType {
+  /** proposal is the proposal info. */
+  proposal: ProposalSDKType | undefined;
+}
 /** QueryProposalsByGroupPolicyRequest is the Query/ProposalByGroupPolicy request type. */
+
 export interface QueryProposalsByGroupPolicyRequest {
   /** address is the account address of the group policy related to proposals. */
   address: string;
-
   /** pagination defines an optional pagination for the request. */
+
   pagination?: PageRequest | undefined;
 }
+/** QueryProposalsByGroupPolicyRequest is the Query/ProposalByGroupPolicy request type. */
 
+export interface QueryProposalsByGroupPolicyRequestSDKType {
+  /** address is the account address of the group policy related to proposals. */
+  address: string;
+  /** pagination defines an optional pagination for the request. */
+
+  pagination?: PageRequestSDKType | undefined;
+}
 /** QueryProposalsByGroupPolicyResponse is the Query/ProposalByGroupPolicy response type. */
+
 export interface QueryProposalsByGroupPolicyResponse {
   /** proposals are the proposals with given group policy. */
   proposals: Proposal[];
-
   /** pagination defines the pagination in the response. */
+
   pagination?: PageResponse | undefined;
 }
+/** QueryProposalsByGroupPolicyResponse is the Query/ProposalByGroupPolicy response type. */
 
+export interface QueryProposalsByGroupPolicyResponseSDKType {
+  /** proposals are the proposals with given group policy. */
+  proposals: ProposalSDKType[];
+  /** pagination defines the pagination in the response. */
+
+  pagination?: PageResponseSDKType | undefined;
+}
 /** QueryVoteByProposalVoterRequest is the Query/VoteByProposalVoter request type. */
+
 export interface QueryVoteByProposalVoterRequest {
   /** proposal_id is the unique ID of a proposal. */
   proposalId: Long;
-
   /** voter is a proposal voter account address. */
+
   voter: string;
 }
+/** QueryVoteByProposalVoterRequest is the Query/VoteByProposalVoter request type. */
 
+export interface QueryVoteByProposalVoterRequestSDKType {
+  /** proposal_id is the unique ID of a proposal. */
+  proposal_id: Long;
+  /** voter is a proposal voter account address. */
+
+  voter: string;
+}
 /** QueryVoteByProposalVoterResponse is the Query/VoteByProposalVoter response type. */
+
 export interface QueryVoteByProposalVoterResponse {
   /** vote is the vote with given proposal_id and voter. */
   vote: Vote | undefined;
 }
+/** QueryVoteByProposalVoterResponse is the Query/VoteByProposalVoter response type. */
 
+export interface QueryVoteByProposalVoterResponseSDKType {
+  /** vote is the vote with given proposal_id and voter. */
+  vote: VoteSDKType | undefined;
+}
 /** QueryVotesByProposalRequest is the Query/VotesByProposal request type. */
+
 export interface QueryVotesByProposalRequest {
   /** proposal_id is the unique ID of a proposal. */
   proposalId: Long;
-
   /** pagination defines an optional pagination for the request. */
+
   pagination?: PageRequest | undefined;
 }
+/** QueryVotesByProposalRequest is the Query/VotesByProposal request type. */
 
+export interface QueryVotesByProposalRequestSDKType {
+  /** proposal_id is the unique ID of a proposal. */
+  proposal_id: Long;
+  /** pagination defines an optional pagination for the request. */
+
+  pagination?: PageRequestSDKType | undefined;
+}
 /** QueryVotesByProposalResponse is the Query/VotesByProposal response type. */
+
 export interface QueryVotesByProposalResponse {
   /** votes are the list of votes for given proposal_id. */
   votes: Vote[];
-
   /** pagination defines the pagination in the response. */
+
   pagination?: PageResponse | undefined;
 }
+/** QueryVotesByProposalResponse is the Query/VotesByProposal response type. */
 
+export interface QueryVotesByProposalResponseSDKType {
+  /** votes are the list of votes for given proposal_id. */
+  votes: VoteSDKType[];
+  /** pagination defines the pagination in the response. */
+
+  pagination?: PageResponseSDKType | undefined;
+}
 /** QueryVotesByVoterRequest is the Query/VotesByVoter request type. */
+
 export interface QueryVotesByVoterRequest {
   /** voter is a proposal voter account address. */
   voter: string;
-
   /** pagination defines an optional pagination for the request. */
+
   pagination?: PageRequest | undefined;
 }
+/** QueryVotesByVoterRequest is the Query/VotesByVoter request type. */
 
+export interface QueryVotesByVoterRequestSDKType {
+  /** voter is a proposal voter account address. */
+  voter: string;
+  /** pagination defines an optional pagination for the request. */
+
+  pagination?: PageRequestSDKType | undefined;
+}
 /** QueryVotesByVoterResponse is the Query/VotesByVoter response type. */
+
 export interface QueryVotesByVoterResponse {
   /** votes are the list of votes by given voter. */
   votes: Vote[];
-
   /** pagination defines the pagination in the response. */
+
   pagination?: PageResponse | undefined;
 }
+/** QueryVotesByVoterResponse is the Query/VotesByVoter response type. */
 
+export interface QueryVotesByVoterResponseSDKType {
+  /** votes are the list of votes by given voter. */
+  votes: VoteSDKType[];
+  /** pagination defines the pagination in the response. */
+
+  pagination?: PageResponseSDKType | undefined;
+}
 /** QueryGroupsByMemberRequest is the Query/GroupsByMember request type. */
+
 export interface QueryGroupsByMemberRequest {
   /** address is the group member address. */
   address: string;
-
   /** pagination defines an optional pagination for the request. */
+
   pagination?: PageRequest | undefined;
 }
+/** QueryGroupsByMemberRequest is the Query/GroupsByMember request type. */
 
+export interface QueryGroupsByMemberRequestSDKType {
+  /** address is the group member address. */
+  address: string;
+  /** pagination defines an optional pagination for the request. */
+
+  pagination?: PageRequestSDKType | undefined;
+}
 /** QueryGroupsByMemberResponse is the Query/GroupsByMember response type. */
+
 export interface QueryGroupsByMemberResponse {
   /** groups are the groups info with the provided group member. */
   groups: GroupInfo[];
-
   /** pagination defines the pagination in the response. */
+
   pagination?: PageResponse | undefined;
 }
+/** QueryGroupsByMemberResponse is the Query/GroupsByMember response type. */
 
+export interface QueryGroupsByMemberResponseSDKType {
+  /** groups are the groups info with the provided group member. */
+  groups: GroupInfoSDKType[];
+  /** pagination defines the pagination in the response. */
+
+  pagination?: PageResponseSDKType | undefined;
+}
 /** QueryTallyResultRequest is the Query/TallyResult request type. */
+
 export interface QueryTallyResultRequest {
   /** proposal_id is the unique id of a proposal. */
   proposalId: Long;
 }
+/** QueryTallyResultRequest is the Query/TallyResult request type. */
 
+export interface QueryTallyResultRequestSDKType {
+  /** proposal_id is the unique id of a proposal. */
+  proposal_id: Long;
+}
 /** QueryTallyResultResponse is the Query/TallyResult response type. */
+
 export interface QueryTallyResultResponse {
   /** tally defines the requested tally. */
   tally: TallyResult | undefined;
+}
+/** QueryTallyResultResponse is the Query/TallyResult response type. */
+
+export interface QueryTallyResultResponseSDKType {
+  /** tally defines the requested tally. */
+  tally: TallyResultSDKType | undefined;
 }
 
 function createBaseQueryGroupInfoRequest(): QueryGroupInfoRequest {
@@ -247,18 +454,6 @@ export const QueryGroupInfoRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryGroupInfoRequest {
-    return {
-      groupId: isSet(object.groupId) ? Long.fromString(object.groupId) : Long.UZERO
-    };
-  },
-
-  toJSON(message: QueryGroupInfoRequest): unknown {
-    const obj: any = {};
-    message.groupId !== undefined && (obj.groupId = (message.groupId || Long.UZERO).toString());
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryGroupInfoRequest>): QueryGroupInfoRequest {
     const message = createBaseQueryGroupInfoRequest();
     message.groupId = object.groupId !== undefined && object.groupId !== null ? Long.fromValue(object.groupId) : Long.UZERO;
@@ -282,7 +477,7 @@ export const QueryGroupInfoResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGroupInfoResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGroupInfoResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryGroupInfoResponse();
@@ -302,18 +497,6 @@ export const QueryGroupInfoResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryGroupInfoResponse {
-    return {
-      info: isSet(object.info) ? GroupInfo.fromJSON(object.info) : undefined
-    };
-  },
-
-  toJSON(message: QueryGroupInfoResponse): unknown {
-    const obj: any = {};
-    message.info !== undefined && (obj.info = message.info ? GroupInfo.toJSON(message.info) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryGroupInfoResponse>): QueryGroupInfoResponse {
@@ -361,18 +544,6 @@ export const QueryGroupPolicyInfoRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryGroupPolicyInfoRequest {
-    return {
-      address: isSet(object.address) ? String(object.address) : ""
-    };
-  },
-
-  toJSON(message: QueryGroupPolicyInfoRequest): unknown {
-    const obj: any = {};
-    message.address !== undefined && (obj.address = message.address);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryGroupPolicyInfoRequest>): QueryGroupPolicyInfoRequest {
     const message = createBaseQueryGroupPolicyInfoRequest();
     message.address = object.address ?? "";
@@ -396,7 +567,7 @@ export const QueryGroupPolicyInfoResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGroupPolicyInfoResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGroupPolicyInfoResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryGroupPolicyInfoResponse();
@@ -416,18 +587,6 @@ export const QueryGroupPolicyInfoResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryGroupPolicyInfoResponse {
-    return {
-      info: isSet(object.info) ? GroupPolicyInfo.fromJSON(object.info) : undefined
-    };
-  },
-
-  toJSON(message: QueryGroupPolicyInfoResponse): unknown {
-    const obj: any = {};
-    message.info !== undefined && (obj.info = message.info ? GroupPolicyInfo.toJSON(message.info) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryGroupPolicyInfoResponse>): QueryGroupPolicyInfoResponse {
@@ -484,20 +643,6 @@ export const QueryGroupMembersRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryGroupMembersRequest {
-    return {
-      groupId: isSet(object.groupId) ? Long.fromString(object.groupId) : Long.UZERO,
-      pagination: isSet(object.pagination) ? PageRequest.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryGroupMembersRequest): unknown {
-    const obj: any = {};
-    message.groupId !== undefined && (obj.groupId = (message.groupId || Long.UZERO).toString());
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageRequest.toJSON(message.pagination) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryGroupMembersRequest>): QueryGroupMembersRequest {
     const message = createBaseQueryGroupMembersRequest();
     message.groupId = object.groupId !== undefined && object.groupId !== null ? Long.fromValue(object.groupId) : Long.UZERO;
@@ -527,7 +672,7 @@ export const QueryGroupMembersResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGroupMembersResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGroupMembersResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryGroupMembersResponse();
@@ -551,26 +696,6 @@ export const QueryGroupMembersResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryGroupMembersResponse {
-    return {
-      members: Array.isArray(object?.members) ? object.members.map((e: any) => GroupMember.fromJSON(e)) : [],
-      pagination: isSet(object.pagination) ? PageResponse.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryGroupMembersResponse): unknown {
-    const obj: any = {};
-
-    if (message.members) {
-      obj.members = message.members.map(e => e ? GroupMember.toJSON(e) : undefined);
-    } else {
-      obj.members = [];
-    }
-
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageResponse.toJSON(message.pagination) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryGroupMembersResponse>): QueryGroupMembersResponse {
@@ -628,20 +753,6 @@ export const QueryGroupsByAdminRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryGroupsByAdminRequest {
-    return {
-      admin: isSet(object.admin) ? String(object.admin) : "",
-      pagination: isSet(object.pagination) ? PageRequest.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryGroupsByAdminRequest): unknown {
-    const obj: any = {};
-    message.admin !== undefined && (obj.admin = message.admin);
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageRequest.toJSON(message.pagination) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryGroupsByAdminRequest>): QueryGroupsByAdminRequest {
     const message = createBaseQueryGroupsByAdminRequest();
     message.admin = object.admin ?? "";
@@ -671,7 +782,7 @@ export const QueryGroupsByAdminResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGroupsByAdminResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGroupsByAdminResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryGroupsByAdminResponse();
@@ -695,26 +806,6 @@ export const QueryGroupsByAdminResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryGroupsByAdminResponse {
-    return {
-      groups: Array.isArray(object?.groups) ? object.groups.map((e: any) => GroupInfo.fromJSON(e)) : [],
-      pagination: isSet(object.pagination) ? PageResponse.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryGroupsByAdminResponse): unknown {
-    const obj: any = {};
-
-    if (message.groups) {
-      obj.groups = message.groups.map(e => e ? GroupInfo.toJSON(e) : undefined);
-    } else {
-      obj.groups = [];
-    }
-
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageResponse.toJSON(message.pagination) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryGroupsByAdminResponse>): QueryGroupsByAdminResponse {
@@ -772,20 +863,6 @@ export const QueryGroupPoliciesByGroupRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryGroupPoliciesByGroupRequest {
-    return {
-      groupId: isSet(object.groupId) ? Long.fromString(object.groupId) : Long.UZERO,
-      pagination: isSet(object.pagination) ? PageRequest.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryGroupPoliciesByGroupRequest): unknown {
-    const obj: any = {};
-    message.groupId !== undefined && (obj.groupId = (message.groupId || Long.UZERO).toString());
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageRequest.toJSON(message.pagination) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryGroupPoliciesByGroupRequest>): QueryGroupPoliciesByGroupRequest {
     const message = createBaseQueryGroupPoliciesByGroupRequest();
     message.groupId = object.groupId !== undefined && object.groupId !== null ? Long.fromValue(object.groupId) : Long.UZERO;
@@ -815,7 +892,7 @@ export const QueryGroupPoliciesByGroupResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGroupPoliciesByGroupResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGroupPoliciesByGroupResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryGroupPoliciesByGroupResponse();
@@ -839,26 +916,6 @@ export const QueryGroupPoliciesByGroupResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryGroupPoliciesByGroupResponse {
-    return {
-      groupPolicies: Array.isArray(object?.groupPolicies) ? object.groupPolicies.map((e: any) => GroupPolicyInfo.fromJSON(e)) : [],
-      pagination: isSet(object.pagination) ? PageResponse.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryGroupPoliciesByGroupResponse): unknown {
-    const obj: any = {};
-
-    if (message.groupPolicies) {
-      obj.groupPolicies = message.groupPolicies.map(e => e ? GroupPolicyInfo.toJSON(e) : undefined);
-    } else {
-      obj.groupPolicies = [];
-    }
-
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageResponse.toJSON(message.pagination) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryGroupPoliciesByGroupResponse>): QueryGroupPoliciesByGroupResponse {
@@ -916,20 +973,6 @@ export const QueryGroupPoliciesByAdminRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryGroupPoliciesByAdminRequest {
-    return {
-      admin: isSet(object.admin) ? String(object.admin) : "",
-      pagination: isSet(object.pagination) ? PageRequest.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryGroupPoliciesByAdminRequest): unknown {
-    const obj: any = {};
-    message.admin !== undefined && (obj.admin = message.admin);
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageRequest.toJSON(message.pagination) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryGroupPoliciesByAdminRequest>): QueryGroupPoliciesByAdminRequest {
     const message = createBaseQueryGroupPoliciesByAdminRequest();
     message.admin = object.admin ?? "";
@@ -959,7 +1002,7 @@ export const QueryGroupPoliciesByAdminResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGroupPoliciesByAdminResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGroupPoliciesByAdminResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryGroupPoliciesByAdminResponse();
@@ -983,26 +1026,6 @@ export const QueryGroupPoliciesByAdminResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryGroupPoliciesByAdminResponse {
-    return {
-      groupPolicies: Array.isArray(object?.groupPolicies) ? object.groupPolicies.map((e: any) => GroupPolicyInfo.fromJSON(e)) : [],
-      pagination: isSet(object.pagination) ? PageResponse.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryGroupPoliciesByAdminResponse): unknown {
-    const obj: any = {};
-
-    if (message.groupPolicies) {
-      obj.groupPolicies = message.groupPolicies.map(e => e ? GroupPolicyInfo.toJSON(e) : undefined);
-    } else {
-      obj.groupPolicies = [];
-    }
-
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageResponse.toJSON(message.pagination) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryGroupPoliciesByAdminResponse>): QueryGroupPoliciesByAdminResponse {
@@ -1051,18 +1074,6 @@ export const QueryProposalRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryProposalRequest {
-    return {
-      proposalId: isSet(object.proposalId) ? Long.fromString(object.proposalId) : Long.UZERO
-    };
-  },
-
-  toJSON(message: QueryProposalRequest): unknown {
-    const obj: any = {};
-    message.proposalId !== undefined && (obj.proposalId = (message.proposalId || Long.UZERO).toString());
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryProposalRequest>): QueryProposalRequest {
     const message = createBaseQueryProposalRequest();
     message.proposalId = object.proposalId !== undefined && object.proposalId !== null ? Long.fromValue(object.proposalId) : Long.UZERO;
@@ -1086,7 +1097,7 @@ export const QueryProposalResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryProposalResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryProposalResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryProposalResponse();
@@ -1106,18 +1117,6 @@ export const QueryProposalResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryProposalResponse {
-    return {
-      proposal: isSet(object.proposal) ? Proposal.fromJSON(object.proposal) : undefined
-    };
-  },
-
-  toJSON(message: QueryProposalResponse): unknown {
-    const obj: any = {};
-    message.proposal !== undefined && (obj.proposal = message.proposal ? Proposal.toJSON(message.proposal) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryProposalResponse>): QueryProposalResponse {
@@ -1174,20 +1173,6 @@ export const QueryProposalsByGroupPolicyRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryProposalsByGroupPolicyRequest {
-    return {
-      address: isSet(object.address) ? String(object.address) : "",
-      pagination: isSet(object.pagination) ? PageRequest.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryProposalsByGroupPolicyRequest): unknown {
-    const obj: any = {};
-    message.address !== undefined && (obj.address = message.address);
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageRequest.toJSON(message.pagination) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryProposalsByGroupPolicyRequest>): QueryProposalsByGroupPolicyRequest {
     const message = createBaseQueryProposalsByGroupPolicyRequest();
     message.address = object.address ?? "";
@@ -1217,7 +1202,7 @@ export const QueryProposalsByGroupPolicyResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryProposalsByGroupPolicyResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryProposalsByGroupPolicyResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryProposalsByGroupPolicyResponse();
@@ -1241,26 +1226,6 @@ export const QueryProposalsByGroupPolicyResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryProposalsByGroupPolicyResponse {
-    return {
-      proposals: Array.isArray(object?.proposals) ? object.proposals.map((e: any) => Proposal.fromJSON(e)) : [],
-      pagination: isSet(object.pagination) ? PageResponse.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryProposalsByGroupPolicyResponse): unknown {
-    const obj: any = {};
-
-    if (message.proposals) {
-      obj.proposals = message.proposals.map(e => e ? Proposal.toJSON(e) : undefined);
-    } else {
-      obj.proposals = [];
-    }
-
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageResponse.toJSON(message.pagination) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryProposalsByGroupPolicyResponse>): QueryProposalsByGroupPolicyResponse {
@@ -1318,20 +1283,6 @@ export const QueryVoteByProposalVoterRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryVoteByProposalVoterRequest {
-    return {
-      proposalId: isSet(object.proposalId) ? Long.fromString(object.proposalId) : Long.UZERO,
-      voter: isSet(object.voter) ? String(object.voter) : ""
-    };
-  },
-
-  toJSON(message: QueryVoteByProposalVoterRequest): unknown {
-    const obj: any = {};
-    message.proposalId !== undefined && (obj.proposalId = (message.proposalId || Long.UZERO).toString());
-    message.voter !== undefined && (obj.voter = message.voter);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryVoteByProposalVoterRequest>): QueryVoteByProposalVoterRequest {
     const message = createBaseQueryVoteByProposalVoterRequest();
     message.proposalId = object.proposalId !== undefined && object.proposalId !== null ? Long.fromValue(object.proposalId) : Long.UZERO;
@@ -1356,7 +1307,7 @@ export const QueryVoteByProposalVoterResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryVoteByProposalVoterResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryVoteByProposalVoterResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryVoteByProposalVoterResponse();
@@ -1376,18 +1327,6 @@ export const QueryVoteByProposalVoterResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryVoteByProposalVoterResponse {
-    return {
-      vote: isSet(object.vote) ? Vote.fromJSON(object.vote) : undefined
-    };
-  },
-
-  toJSON(message: QueryVoteByProposalVoterResponse): unknown {
-    const obj: any = {};
-    message.vote !== undefined && (obj.vote = message.vote ? Vote.toJSON(message.vote) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryVoteByProposalVoterResponse>): QueryVoteByProposalVoterResponse {
@@ -1444,20 +1383,6 @@ export const QueryVotesByProposalRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryVotesByProposalRequest {
-    return {
-      proposalId: isSet(object.proposalId) ? Long.fromString(object.proposalId) : Long.UZERO,
-      pagination: isSet(object.pagination) ? PageRequest.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryVotesByProposalRequest): unknown {
-    const obj: any = {};
-    message.proposalId !== undefined && (obj.proposalId = (message.proposalId || Long.UZERO).toString());
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageRequest.toJSON(message.pagination) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryVotesByProposalRequest>): QueryVotesByProposalRequest {
     const message = createBaseQueryVotesByProposalRequest();
     message.proposalId = object.proposalId !== undefined && object.proposalId !== null ? Long.fromValue(object.proposalId) : Long.UZERO;
@@ -1487,7 +1412,7 @@ export const QueryVotesByProposalResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryVotesByProposalResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryVotesByProposalResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryVotesByProposalResponse();
@@ -1511,26 +1436,6 @@ export const QueryVotesByProposalResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryVotesByProposalResponse {
-    return {
-      votes: Array.isArray(object?.votes) ? object.votes.map((e: any) => Vote.fromJSON(e)) : [],
-      pagination: isSet(object.pagination) ? PageResponse.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryVotesByProposalResponse): unknown {
-    const obj: any = {};
-
-    if (message.votes) {
-      obj.votes = message.votes.map(e => e ? Vote.toJSON(e) : undefined);
-    } else {
-      obj.votes = [];
-    }
-
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageResponse.toJSON(message.pagination) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryVotesByProposalResponse>): QueryVotesByProposalResponse {
@@ -1588,20 +1493,6 @@ export const QueryVotesByVoterRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryVotesByVoterRequest {
-    return {
-      voter: isSet(object.voter) ? String(object.voter) : "",
-      pagination: isSet(object.pagination) ? PageRequest.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryVotesByVoterRequest): unknown {
-    const obj: any = {};
-    message.voter !== undefined && (obj.voter = message.voter);
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageRequest.toJSON(message.pagination) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryVotesByVoterRequest>): QueryVotesByVoterRequest {
     const message = createBaseQueryVotesByVoterRequest();
     message.voter = object.voter ?? "";
@@ -1631,7 +1522,7 @@ export const QueryVotesByVoterResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryVotesByVoterResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryVotesByVoterResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryVotesByVoterResponse();
@@ -1655,26 +1546,6 @@ export const QueryVotesByVoterResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryVotesByVoterResponse {
-    return {
-      votes: Array.isArray(object?.votes) ? object.votes.map((e: any) => Vote.fromJSON(e)) : [],
-      pagination: isSet(object.pagination) ? PageResponse.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryVotesByVoterResponse): unknown {
-    const obj: any = {};
-
-    if (message.votes) {
-      obj.votes = message.votes.map(e => e ? Vote.toJSON(e) : undefined);
-    } else {
-      obj.votes = [];
-    }
-
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageResponse.toJSON(message.pagination) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryVotesByVoterResponse>): QueryVotesByVoterResponse {
@@ -1732,20 +1603,6 @@ export const QueryGroupsByMemberRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryGroupsByMemberRequest {
-    return {
-      address: isSet(object.address) ? String(object.address) : "",
-      pagination: isSet(object.pagination) ? PageRequest.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryGroupsByMemberRequest): unknown {
-    const obj: any = {};
-    message.address !== undefined && (obj.address = message.address);
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageRequest.toJSON(message.pagination) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryGroupsByMemberRequest>): QueryGroupsByMemberRequest {
     const message = createBaseQueryGroupsByMemberRequest();
     message.address = object.address ?? "";
@@ -1775,7 +1632,7 @@ export const QueryGroupsByMemberResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGroupsByMemberResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGroupsByMemberResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryGroupsByMemberResponse();
@@ -1799,26 +1656,6 @@ export const QueryGroupsByMemberResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryGroupsByMemberResponse {
-    return {
-      groups: Array.isArray(object?.groups) ? object.groups.map((e: any) => GroupInfo.fromJSON(e)) : [],
-      pagination: isSet(object.pagination) ? PageResponse.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryGroupsByMemberResponse): unknown {
-    const obj: any = {};
-
-    if (message.groups) {
-      obj.groups = message.groups.map(e => e ? GroupInfo.toJSON(e) : undefined);
-    } else {
-      obj.groups = [];
-    }
-
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageResponse.toJSON(message.pagination) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryGroupsByMemberResponse>): QueryGroupsByMemberResponse {
@@ -1867,18 +1704,6 @@ export const QueryTallyResultRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryTallyResultRequest {
-    return {
-      proposalId: isSet(object.proposalId) ? Long.fromString(object.proposalId) : Long.UZERO
-    };
-  },
-
-  toJSON(message: QueryTallyResultRequest): unknown {
-    const obj: any = {};
-    message.proposalId !== undefined && (obj.proposalId = (message.proposalId || Long.UZERO).toString());
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryTallyResultRequest>): QueryTallyResultRequest {
     const message = createBaseQueryTallyResultRequest();
     message.proposalId = object.proposalId !== undefined && object.proposalId !== null ? Long.fromValue(object.proposalId) : Long.UZERO;
@@ -1902,7 +1727,7 @@ export const QueryTallyResultResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryTallyResultResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryTallyResultResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryTallyResultResponse();
@@ -1922,18 +1747,6 @@ export const QueryTallyResultResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryTallyResultResponse {
-    return {
-      tally: isSet(object.tally) ? TallyResult.fromJSON(object.tally) : undefined
-    };
-  },
-
-  toJSON(message: QueryTallyResultResponse): unknown {
-    const obj: any = {};
-    message.tally !== undefined && (obj.tally = message.tally ? TallyResult.toJSON(message.tally) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryTallyResultResponse>): QueryTallyResultResponse {

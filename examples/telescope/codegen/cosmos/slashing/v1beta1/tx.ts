@@ -1,13 +1,20 @@
 import * as _m0 from "protobufjs/minimal";
-import { isSet } from "@osmonauts/helpers";
-
 /** MsgUnjail defines the Msg/Unjail request type */
+
 export interface MsgUnjail {
   validatorAddr: string;
 }
+/** MsgUnjail defines the Msg/Unjail request type */
 
+export interface MsgUnjailSDKType {
+  validator_addr: string;
+}
 /** MsgUnjailResponse defines the Msg/Unjail response type */
+
 export interface MsgUnjailResponse {}
+/** MsgUnjailResponse defines the Msg/Unjail response type */
+
+export interface MsgUnjailResponseSDKType {}
 
 function createBaseMsgUnjail(): MsgUnjail {
   return {
@@ -46,18 +53,6 @@ export const MsgUnjail = {
     return message;
   },
 
-  fromJSON(object: any): MsgUnjail {
-    return {
-      validatorAddr: isSet(object.validatorAddr) ? String(object.validatorAddr) : ""
-    };
-  },
-
-  toJSON(message: MsgUnjail): unknown {
-    const obj: any = {};
-    message.validatorAddr !== undefined && (obj.validatorAddr = message.validatorAddr);
-    return obj;
-  },
-
   fromPartial(object: Partial<MsgUnjail>): MsgUnjail {
     const message = createBaseMsgUnjail();
     message.validatorAddr = object.validatorAddr ?? "";
@@ -75,7 +70,7 @@ export const MsgUnjailResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): MsgUnjailResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): MsgUnjailResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseMsgUnjailResponse();
@@ -91,15 +86,6 @@ export const MsgUnjailResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(_: any): MsgUnjailResponse {
-    return {};
-  },
-
-  toJSON(_: MsgUnjailResponse): unknown {
-    const obj: any = {};
-    return obj;
   },
 
   fromPartial(_: Partial<MsgUnjailResponse>): MsgUnjailResponse {

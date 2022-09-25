@@ -1,10 +1,15 @@
-import { PublicKey } from "../crypto/keys";
+import { PublicKey, PublicKeySDKType } from "../crypto/keys";
 import * as _m0 from "protobufjs/minimal";
-import { Long, isSet, bytesFromBase64, base64FromBytes } from "@osmonauts/helpers";
+import { Long } from "@osmonauts/helpers";
 export interface ValidatorSet {
   validators: Validator[];
   proposer: Validator | undefined;
   totalVotingPower: Long;
+}
+export interface ValidatorSetSDKType {
+  validators: ValidatorSDKType[];
+  proposer: ValidatorSDKType | undefined;
+  total_voting_power: Long;
 }
 export interface Validator {
   address: Uint8Array;
@@ -12,9 +17,19 @@ export interface Validator {
   votingPower: Long;
   proposerPriority: Long;
 }
+export interface ValidatorSDKType {
+  address: Uint8Array;
+  pub_key: PublicKeySDKType | undefined;
+  voting_power: Long;
+  proposer_priority: Long;
+}
 export interface SimpleValidator {
   pubKey: PublicKey | undefined;
   votingPower: Long;
+}
+export interface SimpleValidatorSDKType {
+  pub_key: PublicKeySDKType | undefined;
+  voting_power: Long;
 }
 
 function createBaseValidatorSet(): ValidatorSet {
@@ -70,28 +85,6 @@ export const ValidatorSet = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): ValidatorSet {
-    return {
-      validators: Array.isArray(object?.validators) ? object.validators.map((e: any) => Validator.fromJSON(e)) : [],
-      proposer: isSet(object.proposer) ? Validator.fromJSON(object.proposer) : undefined,
-      totalVotingPower: isSet(object.totalVotingPower) ? Long.fromString(object.totalVotingPower) : Long.ZERO
-    };
-  },
-
-  toJSON(message: ValidatorSet): unknown {
-    const obj: any = {};
-
-    if (message.validators) {
-      obj.validators = message.validators.map(e => e ? Validator.toJSON(e) : undefined);
-    } else {
-      obj.validators = [];
-    }
-
-    message.proposer !== undefined && (obj.proposer = message.proposer ? Validator.toJSON(message.proposer) : undefined);
-    message.totalVotingPower !== undefined && (obj.totalVotingPower = (message.totalVotingPower || Long.ZERO).toString());
-    return obj;
   },
 
   fromPartial(object: Partial<ValidatorSet>): ValidatorSet {
@@ -168,24 +161,6 @@ export const Validator = {
     return message;
   },
 
-  fromJSON(object: any): Validator {
-    return {
-      address: isSet(object.address) ? bytesFromBase64(object.address) : new Uint8Array(),
-      pubKey: isSet(object.pubKey) ? PublicKey.fromJSON(object.pubKey) : undefined,
-      votingPower: isSet(object.votingPower) ? Long.fromString(object.votingPower) : Long.ZERO,
-      proposerPriority: isSet(object.proposerPriority) ? Long.fromString(object.proposerPriority) : Long.ZERO
-    };
-  },
-
-  toJSON(message: Validator): unknown {
-    const obj: any = {};
-    message.address !== undefined && (obj.address = base64FromBytes(message.address !== undefined ? message.address : new Uint8Array()));
-    message.pubKey !== undefined && (obj.pubKey = message.pubKey ? PublicKey.toJSON(message.pubKey) : undefined);
-    message.votingPower !== undefined && (obj.votingPower = (message.votingPower || Long.ZERO).toString());
-    message.proposerPriority !== undefined && (obj.proposerPriority = (message.proposerPriority || Long.ZERO).toString());
-    return obj;
-  },
-
   fromPartial(object: Partial<Validator>): Validator {
     const message = createBaseValidator();
     message.address = object.address ?? new Uint8Array();
@@ -241,20 +216,6 @@ export const SimpleValidator = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): SimpleValidator {
-    return {
-      pubKey: isSet(object.pubKey) ? PublicKey.fromJSON(object.pubKey) : undefined,
-      votingPower: isSet(object.votingPower) ? Long.fromString(object.votingPower) : Long.ZERO
-    };
-  },
-
-  toJSON(message: SimpleValidator): unknown {
-    const obj: any = {};
-    message.pubKey !== undefined && (obj.pubKey = message.pubKey ? PublicKey.toJSON(message.pubKey) : undefined);
-    message.votingPower !== undefined && (obj.votingPower = (message.votingPower || Long.ZERO).toString());
-    return obj;
   },
 
   fromPartial(object: Partial<SimpleValidator>): SimpleValidator {

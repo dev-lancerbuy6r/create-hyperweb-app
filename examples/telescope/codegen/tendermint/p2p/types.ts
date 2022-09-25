@@ -1,7 +1,12 @@
 import { Timestamp } from "../../google/protobuf/timestamp";
 import * as _m0 from "protobufjs/minimal";
-import { Long, isSet, bytesFromBase64, base64FromBytes, toTimestamp, fromTimestamp, fromJsonTimestamp } from "@osmonauts/helpers";
+import { Long, toTimestamp, fromTimestamp } from "@osmonauts/helpers";
 export interface ProtocolVersion {
+  p2p: Long;
+  block: Long;
+  app: Long;
+}
+export interface ProtocolVersionSDKType {
   p2p: Long;
   block: Long;
   app: Long;
@@ -16,20 +21,45 @@ export interface NodeInfo {
   moniker: string;
   other: NodeInfoOther | undefined;
 }
+export interface NodeInfoSDKType {
+  protocol_version: ProtocolVersionSDKType | undefined;
+  node_id: string;
+  listen_addr: string;
+  network: string;
+  version: string;
+  channels: Uint8Array;
+  moniker: string;
+  other: NodeInfoOtherSDKType | undefined;
+}
 export interface NodeInfoOther {
   txIndex: string;
   rpcAddress: string;
+}
+export interface NodeInfoOtherSDKType {
+  tx_index: string;
+  rpc_address: string;
 }
 export interface PeerInfo {
   id: string;
   addressInfo: PeerAddressInfo[];
   lastConnected: Date | undefined;
 }
+export interface PeerInfoSDKType {
+  id: string;
+  address_info: PeerAddressInfoSDKType[];
+  last_connected: Date | undefined;
+}
 export interface PeerAddressInfo {
   address: string;
   lastDialSuccess: Date | undefined;
   lastDialFailure: Date | undefined;
   dialFailures: number;
+}
+export interface PeerAddressInfoSDKType {
+  address: string;
+  last_dial_success: Date | undefined;
+  last_dial_failure: Date | undefined;
+  dial_failures: number;
 }
 
 function createBaseProtocolVersion(): ProtocolVersion {
@@ -85,22 +115,6 @@ export const ProtocolVersion = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): ProtocolVersion {
-    return {
-      p2p: isSet(object.p2p) ? Long.fromString(object.p2p) : Long.UZERO,
-      block: isSet(object.block) ? Long.fromString(object.block) : Long.UZERO,
-      app: isSet(object.app) ? Long.fromString(object.app) : Long.UZERO
-    };
-  },
-
-  toJSON(message: ProtocolVersion): unknown {
-    const obj: any = {};
-    message.p2p !== undefined && (obj.p2p = (message.p2p || Long.UZERO).toString());
-    message.block !== undefined && (obj.block = (message.block || Long.UZERO).toString());
-    message.app !== undefined && (obj.app = (message.app || Long.UZERO).toString());
-    return obj;
   },
 
   fromPartial(object: Partial<ProtocolVersion>): ProtocolVersion {
@@ -213,32 +227,6 @@ export const NodeInfo = {
     return message;
   },
 
-  fromJSON(object: any): NodeInfo {
-    return {
-      protocolVersion: isSet(object.protocolVersion) ? ProtocolVersion.fromJSON(object.protocolVersion) : undefined,
-      nodeId: isSet(object.nodeId) ? String(object.nodeId) : "",
-      listenAddr: isSet(object.listenAddr) ? String(object.listenAddr) : "",
-      network: isSet(object.network) ? String(object.network) : "",
-      version: isSet(object.version) ? String(object.version) : "",
-      channels: isSet(object.channels) ? bytesFromBase64(object.channels) : new Uint8Array(),
-      moniker: isSet(object.moniker) ? String(object.moniker) : "",
-      other: isSet(object.other) ? NodeInfoOther.fromJSON(object.other) : undefined
-    };
-  },
-
-  toJSON(message: NodeInfo): unknown {
-    const obj: any = {};
-    message.protocolVersion !== undefined && (obj.protocolVersion = message.protocolVersion ? ProtocolVersion.toJSON(message.protocolVersion) : undefined);
-    message.nodeId !== undefined && (obj.nodeId = message.nodeId);
-    message.listenAddr !== undefined && (obj.listenAddr = message.listenAddr);
-    message.network !== undefined && (obj.network = message.network);
-    message.version !== undefined && (obj.version = message.version);
-    message.channels !== undefined && (obj.channels = base64FromBytes(message.channels !== undefined ? message.channels : new Uint8Array()));
-    message.moniker !== undefined && (obj.moniker = message.moniker);
-    message.other !== undefined && (obj.other = message.other ? NodeInfoOther.toJSON(message.other) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<NodeInfo>): NodeInfo {
     const message = createBaseNodeInfo();
     message.protocolVersion = object.protocolVersion !== undefined && object.protocolVersion !== null ? ProtocolVersion.fromPartial(object.protocolVersion) : undefined;
@@ -298,20 +286,6 @@ export const NodeInfoOther = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): NodeInfoOther {
-    return {
-      txIndex: isSet(object.txIndex) ? String(object.txIndex) : "",
-      rpcAddress: isSet(object.rpcAddress) ? String(object.rpcAddress) : ""
-    };
-  },
-
-  toJSON(message: NodeInfoOther): unknown {
-    const obj: any = {};
-    message.txIndex !== undefined && (obj.txIndex = message.txIndex);
-    message.rpcAddress !== undefined && (obj.rpcAddress = message.rpcAddress);
-    return obj;
   },
 
   fromPartial(object: Partial<NodeInfoOther>): NodeInfoOther {
@@ -376,28 +350,6 @@ export const PeerInfo = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): PeerInfo {
-    return {
-      id: isSet(object.id) ? String(object.id) : "",
-      addressInfo: Array.isArray(object?.addressInfo) ? object.addressInfo.map((e: any) => PeerAddressInfo.fromJSON(e)) : [],
-      lastConnected: isSet(object.lastConnected) ? fromJsonTimestamp(object.lastConnected) : undefined
-    };
-  },
-
-  toJSON(message: PeerInfo): unknown {
-    const obj: any = {};
-    message.id !== undefined && (obj.id = message.id);
-
-    if (message.addressInfo) {
-      obj.addressInfo = message.addressInfo.map(e => e ? PeerAddressInfo.toJSON(e) : undefined);
-    } else {
-      obj.addressInfo = [];
-    }
-
-    message.lastConnected !== undefined && (obj.lastConnected = message.lastConnected.toISOString());
-    return obj;
   },
 
   fromPartial(object: Partial<PeerInfo>): PeerInfo {
@@ -472,24 +424,6 @@ export const PeerAddressInfo = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): PeerAddressInfo {
-    return {
-      address: isSet(object.address) ? String(object.address) : "",
-      lastDialSuccess: isSet(object.lastDialSuccess) ? fromJsonTimestamp(object.lastDialSuccess) : undefined,
-      lastDialFailure: isSet(object.lastDialFailure) ? fromJsonTimestamp(object.lastDialFailure) : undefined,
-      dialFailures: isSet(object.dialFailures) ? Number(object.dialFailures) : 0
-    };
-  },
-
-  toJSON(message: PeerAddressInfo): unknown {
-    const obj: any = {};
-    message.address !== undefined && (obj.address = message.address);
-    message.lastDialSuccess !== undefined && (obj.lastDialSuccess = message.lastDialSuccess.toISOString());
-    message.lastDialFailure !== undefined && (obj.lastDialFailure = message.lastDialFailure.toISOString());
-    message.dialFailures !== undefined && (obj.dialFailures = Math.round(message.dialFailures));
-    return obj;
   },
 
   fromPartial(object: Partial<PeerAddressInfo>): PeerAddressInfo {

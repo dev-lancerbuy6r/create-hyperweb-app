@@ -1,27 +1,50 @@
 import * as _m0 from "protobufjs/minimal";
-import { isSet } from "@osmonauts/helpers";
-
 /** EventGrant is emitted on Msg/Grant */
+
 export interface EventGrant {
   /** Msg type URL for which an autorization is granted */
   msgTypeUrl: string;
-
   /** Granter account address */
-  granter: string;
 
+  granter: string;
   /** Grantee account address */
+
   grantee: string;
 }
+/** EventGrant is emitted on Msg/Grant */
 
+export interface EventGrantSDKType {
+  /** Msg type URL for which an autorization is granted */
+  msg_type_url: string;
+  /** Granter account address */
+
+  granter: string;
+  /** Grantee account address */
+
+  grantee: string;
+}
 /** EventRevoke is emitted on Msg/Revoke */
+
 export interface EventRevoke {
   /** Msg type URL for which an autorization is revoked */
   msgTypeUrl: string;
-
   /** Granter account address */
-  granter: string;
 
+  granter: string;
   /** Grantee account address */
+
+  grantee: string;
+}
+/** EventRevoke is emitted on Msg/Revoke */
+
+export interface EventRevokeSDKType {
+  /** Msg type URL for which an autorization is revoked */
+  msg_type_url: string;
+  /** Granter account address */
+
+  granter: string;
+  /** Grantee account address */
+
   grantee: string;
 }
 
@@ -78,22 +101,6 @@ export const EventGrant = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): EventGrant {
-    return {
-      msgTypeUrl: isSet(object.msgTypeUrl) ? String(object.msgTypeUrl) : "",
-      granter: isSet(object.granter) ? String(object.granter) : "",
-      grantee: isSet(object.grantee) ? String(object.grantee) : ""
-    };
-  },
-
-  toJSON(message: EventGrant): unknown {
-    const obj: any = {};
-    message.msgTypeUrl !== undefined && (obj.msgTypeUrl = message.msgTypeUrl);
-    message.granter !== undefined && (obj.granter = message.granter);
-    message.grantee !== undefined && (obj.grantee = message.grantee);
-    return obj;
   },
 
   fromPartial(object: Partial<EventGrant>): EventGrant {
@@ -159,22 +166,6 @@ export const EventRevoke = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): EventRevoke {
-    return {
-      msgTypeUrl: isSet(object.msgTypeUrl) ? String(object.msgTypeUrl) : "",
-      granter: isSet(object.granter) ? String(object.granter) : "",
-      grantee: isSet(object.grantee) ? String(object.grantee) : ""
-    };
-  },
-
-  toJSON(message: EventRevoke): unknown {
-    const obj: any = {};
-    message.msgTypeUrl !== undefined && (obj.msgTypeUrl = message.msgTypeUrl);
-    message.granter !== undefined && (obj.granter = message.granter);
-    message.grantee !== undefined && (obj.grantee = message.grantee);
-    return obj;
   },
 
   fromPartial(object: Partial<EventRevoke>): EventRevoke {

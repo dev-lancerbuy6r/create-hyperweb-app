@@ -1,61 +1,115 @@
-import { PageRequest, PageResponse } from "../../base/query/v1beta1/pagination";
-import { Grant, GrantAuthorization } from "./authz";
+import { PageRequest, PageRequestSDKType, PageResponse, PageResponseSDKType } from "../../base/query/v1beta1/pagination";
+import { Grant, GrantSDKType, GrantAuthorization, GrantAuthorizationSDKType } from "./authz";
 import * as _m0 from "protobufjs/minimal";
-import { isSet } from "@osmonauts/helpers";
-
 /** QueryGrantsRequest is the request type for the Query/Grants RPC method. */
+
 export interface QueryGrantsRequest {
-  granter: string;
-  grantee: string;
-
+  granter?: string;
+  grantee?: string;
   /** Optional, msg_type_url, when set, will query only grants matching given msg type. */
-  msgTypeUrl: string;
 
+  msgTypeUrl?: string;
   /** pagination defines an pagination for the request. */
+
   pagination?: PageRequest | undefined;
 }
+/** QueryGrantsRequest is the request type for the Query/Grants RPC method. */
 
+export interface QueryGrantsRequestSDKType {
+  granter?: string;
+  grantee?: string;
+  /** Optional, msg_type_url, when set, will query only grants matching given msg type. */
+
+  msg_type_url?: string;
+  /** pagination defines an pagination for the request. */
+
+  pagination?: PageRequestSDKType | undefined;
+}
 /** QueryGrantsResponse is the response type for the Query/Authorizations RPC method. */
+
 export interface QueryGrantsResponse {
   /** authorizations is a list of grants granted for grantee by granter. */
   grants: Grant[];
-
   /** pagination defines an pagination for the response. */
+
   pagination?: PageResponse | undefined;
 }
+/** QueryGrantsResponse is the response type for the Query/Authorizations RPC method. */
 
+export interface QueryGrantsResponseSDKType {
+  /** authorizations is a list of grants granted for grantee by granter. */
+  grants: GrantSDKType[];
+  /** pagination defines an pagination for the response. */
+
+  pagination?: PageResponseSDKType | undefined;
+}
 /** QueryGranterGrantsRequest is the request type for the Query/GranterGrants RPC method. */
+
 export interface QueryGranterGrantsRequest {
   granter: string;
-
   /** pagination defines an pagination for the request. */
+
   pagination?: PageRequest | undefined;
 }
+/** QueryGranterGrantsRequest is the request type for the Query/GranterGrants RPC method. */
 
+export interface QueryGranterGrantsRequestSDKType {
+  granter: string;
+  /** pagination defines an pagination for the request. */
+
+  pagination?: PageRequestSDKType | undefined;
+}
 /** QueryGranterGrantsResponse is the response type for the Query/GranterGrants RPC method. */
+
 export interface QueryGranterGrantsResponse {
   /** grants is a list of grants granted by the granter. */
   grants: GrantAuthorization[];
-
   /** pagination defines an pagination for the response. */
+
   pagination?: PageResponse | undefined;
 }
+/** QueryGranterGrantsResponse is the response type for the Query/GranterGrants RPC method. */
 
+export interface QueryGranterGrantsResponseSDKType {
+  /** grants is a list of grants granted by the granter. */
+  grants: GrantAuthorizationSDKType[];
+  /** pagination defines an pagination for the response. */
+
+  pagination?: PageResponseSDKType | undefined;
+}
 /** QueryGranteeGrantsRequest is the request type for the Query/IssuedGrants RPC method. */
+
 export interface QueryGranteeGrantsRequest {
   grantee: string;
-
   /** pagination defines an pagination for the request. */
+
   pagination?: PageRequest | undefined;
 }
+/** QueryGranteeGrantsRequest is the request type for the Query/IssuedGrants RPC method. */
 
+export interface QueryGranteeGrantsRequestSDKType {
+  grantee: string;
+  /** pagination defines an pagination for the request. */
+
+  pagination?: PageRequestSDKType | undefined;
+}
 /** QueryGranteeGrantsResponse is the response type for the Query/GranteeGrants RPC method. */
+
 export interface QueryGranteeGrantsResponse {
   /** grants is a list of grants granted to the grantee. */
   grants: GrantAuthorization[];
-
   /** pagination defines an pagination for the response. */
+
   pagination?: PageResponse | undefined;
+}
+/** QueryGranteeGrantsResponse is the response type for the Query/GranteeGrants RPC method. */
+
+export interface QueryGranteeGrantsResponseSDKType {
+  /** grants is a list of grants granted to the grantee. */
+  grants: GrantAuthorizationSDKType[];
+  /** pagination defines an pagination for the response. */
+
+  pagination?: PageResponseSDKType | undefined;
 }
 
 function createBaseQueryGrantsRequest(): QueryGrantsRequest {
@@ -122,24 +176,6 @@ export const QueryGrantsRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryGrantsRequest {
-    return {
-      granter: isSet(object.granter) ? String(object.granter) : "",
-      grantee: isSet(object.grantee) ? String(object.grantee) : "",
-      msgTypeUrl: isSet(object.msgTypeUrl) ? String(object.msgTypeUrl) : "",
-      pagination: isSet(object.pagination) ? PageRequest.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryGrantsRequest): unknown {
-    const obj: any = {};
-    message.granter !== undefined && (obj.granter = message.granter);
-    message.grantee !== undefined && (obj.grantee = message.grantee);
-    message.msgTypeUrl !== undefined && (obj.msgTypeUrl = message.msgTypeUrl);
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageRequest.toJSON(message.pagination) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryGrantsRequest>): QueryGrantsRequest {
     const message = createBaseQueryGrantsRequest();
     message.granter = object.granter ?? "";
@@ -171,7 +207,7 @@ export const QueryGrantsResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGrantsResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGrantsResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryGrantsResponse();
@@ -195,26 +231,6 @@ export const QueryGrantsResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryGrantsResponse {
-    return {
-      grants: Array.isArray(object?.grants) ? object.grants.map((e: any) => Grant.fromJSON(e)) : [],
-      pagination: isSet(object.pagination) ? PageResponse.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryGrantsResponse): unknown {
-    const obj: any = {};
-
-    if (message.grants) {
-      obj.grants = message.grants.map(e => e ? Grant.toJSON(e) : undefined);
-    } else {
-      obj.grants = [];
-    }
-
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageResponse.toJSON(message.pagination) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryGrantsResponse>): QueryGrantsResponse {
@@ -272,20 +288,6 @@ export const QueryGranterGrantsRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryGranterGrantsRequest {
-    return {
-      granter: isSet(object.granter) ? String(object.granter) : "",
-      pagination: isSet(object.pagination) ? PageRequest.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryGranterGrantsRequest): unknown {
-    const obj: any = {};
-    message.granter !== undefined && (obj.granter = message.granter);
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageRequest.toJSON(message.pagination) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryGranterGrantsRequest>): QueryGranterGrantsRequest {
     const message = createBaseQueryGranterGrantsRequest();
     message.granter = object.granter ?? "";
@@ -315,7 +317,7 @@ export const QueryGranterGrantsResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGranterGrantsResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGranterGrantsResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryGranterGrantsResponse();
@@ -339,26 +341,6 @@ export const QueryGranterGrantsResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryGranterGrantsResponse {
-    return {
-      grants: Array.isArray(object?.grants) ? object.grants.map((e: any) => GrantAuthorization.fromJSON(e)) : [],
-      pagination: isSet(object.pagination) ? PageResponse.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryGranterGrantsResponse): unknown {
-    const obj: any = {};
-
-    if (message.grants) {
-      obj.grants = message.grants.map(e => e ? GrantAuthorization.toJSON(e) : undefined);
-    } else {
-      obj.grants = [];
-    }
-
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageResponse.toJSON(message.pagination) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryGranterGrantsResponse>): QueryGranterGrantsResponse {
@@ -416,20 +398,6 @@ export const QueryGranteeGrantsRequest = {
     return message;
   },
 
-  fromJSON(object: any): QueryGranteeGrantsRequest {
-    return {
-      grantee: isSet(object.grantee) ? String(object.grantee) : "",
-      pagination: isSet(object.pagination) ? PageRequest.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryGranteeGrantsRequest): unknown {
-    const obj: any = {};
-    message.grantee !== undefined && (obj.grantee = message.grantee);
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageRequest.toJSON(message.pagination) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<QueryGranteeGrantsRequest>): QueryGranteeGrantsRequest {
     const message = createBaseQueryGranteeGrantsRequest();
     message.grantee = object.grantee ?? "";
@@ -459,7 +427,7 @@ export const QueryGranteeGrantsResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGranteeGrantsResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGranteeGrantsResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseQueryGranteeGrantsResponse();
@@ -483,26 +451,6 @@ export const QueryGranteeGrantsResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): QueryGranteeGrantsResponse {
-    return {
-      grants: Array.isArray(object?.grants) ? object.grants.map((e: any) => GrantAuthorization.fromJSON(e)) : [],
-      pagination: isSet(object.pagination) ? PageResponse.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: QueryGranteeGrantsResponse): unknown {
-    const obj: any = {};
-
-    if (message.grants) {
-      obj.grants = message.grants.map(e => e ? GrantAuthorization.toJSON(e) : undefined);
-    } else {
-      obj.grants = [];
-    }
-
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageResponse.toJSON(message.pagination) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<QueryGranteeGrantsResponse>): QueryGranteeGrantsResponse {

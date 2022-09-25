@@ -1,11 +1,30 @@
 import { Timestamp } from "../../../google/protobuf/timestamp";
-import { Duration } from "../../../google/protobuf/duration";
-import { Any } from "../../../google/protobuf/any";
+import { Duration, DurationSDKType } from "../../../google/protobuf/duration";
+import { Any, AnySDKType } from "../../../google/protobuf/any";
 import * as _m0 from "protobufjs/minimal";
-import { toTimestamp, fromTimestamp, isSet, fromJsonTimestamp, Long } from "@osmonauts/helpers";
-
+import { toTimestamp, fromTimestamp, Long } from "@osmonauts/helpers";
 /** VoteOption enumerates the valid vote options for a given proposal. */
+
 export enum VoteOption {
+  /** VOTE_OPTION_UNSPECIFIED - VOTE_OPTION_UNSPECIFIED defines a no-op vote option. */
+  VOTE_OPTION_UNSPECIFIED = 0,
+
+  /** VOTE_OPTION_YES - VOTE_OPTION_YES defines a yes vote option. */
+  VOTE_OPTION_YES = 1,
+
+  /** VOTE_OPTION_ABSTAIN - VOTE_OPTION_ABSTAIN defines an abstain vote option. */
+  VOTE_OPTION_ABSTAIN = 2,
+
+  /** VOTE_OPTION_NO - VOTE_OPTION_NO defines a no vote option. */
+  VOTE_OPTION_NO = 3,
+
+  /** VOTE_OPTION_NO_WITH_VETO - VOTE_OPTION_NO_WITH_VETO defines a no with veto vote option. */
+  VOTE_OPTION_NO_WITH_VETO = 4,
+  UNRECOGNIZED = -1,
+}
+/** VoteOption enumerates the valid vote options for a given proposal. */
+
+export enum VoteOptionSDKType {
   /** VOTE_OPTION_UNSPECIFIED - VOTE_OPTION_UNSPECIFIED defines a no-op vote option. */
   VOTE_OPTION_UNSPECIFIED = 0,
 
@@ -71,9 +90,31 @@ export function voteOptionToJSON(object: VoteOption): string {
       return "UNKNOWN";
   }
 }
-
 /** ProposalStatus defines proposal statuses. */
+
 export enum ProposalStatus {
+  /** PROPOSAL_STATUS_UNSPECIFIED - An empty value is invalid and not allowed. */
+  PROPOSAL_STATUS_UNSPECIFIED = 0,
+
+  /** PROPOSAL_STATUS_SUBMITTED - Initial status of a proposal when persisted. */
+  PROPOSAL_STATUS_SUBMITTED = 1,
+
+  /** PROPOSAL_STATUS_CLOSED - Final status of a proposal when the final tally was executed. */
+  PROPOSAL_STATUS_CLOSED = 2,
+
+  /** PROPOSAL_STATUS_ABORTED - Final status of a proposal when the group was modified before the final tally. */
+  PROPOSAL_STATUS_ABORTED = 3,
+
+  /**
+   * PROPOSAL_STATUS_WITHDRAWN - A proposal can be deleted before the voting start time by the owner. When this happens the final status
+   * is Withdrawn.
+   */
+  PROPOSAL_STATUS_WITHDRAWN = 4,
+  UNRECOGNIZED = -1,
+}
+/** ProposalStatus defines proposal statuses. */
+
+export enum ProposalStatusSDKType {
   /** PROPOSAL_STATUS_UNSPECIFIED - An empty value is invalid and not allowed. */
   PROPOSAL_STATUS_UNSPECIFIED = 0,
 
@@ -142,9 +183,25 @@ export function proposalStatusToJSON(object: ProposalStatus): string {
       return "UNKNOWN";
   }
 }
-
 /** ProposalResult defines types of proposal results. */
+
 export enum ProposalResult {
+  /** PROPOSAL_RESULT_UNSPECIFIED - An empty value is invalid and not allowed */
+  PROPOSAL_RESULT_UNSPECIFIED = 0,
+
+  /** PROPOSAL_RESULT_UNFINALIZED - Until a final tally has happened the status is unfinalized */
+  PROPOSAL_RESULT_UNFINALIZED = 1,
+
+  /** PROPOSAL_RESULT_ACCEPTED - Final result of the tally */
+  PROPOSAL_RESULT_ACCEPTED = 2,
+
+  /** PROPOSAL_RESULT_REJECTED - Final result of the tally */
+  PROPOSAL_RESULT_REJECTED = 3,
+  UNRECOGNIZED = -1,
+}
+/** ProposalResult defines types of proposal results. */
+
+export enum ProposalResultSDKType {
   /** PROPOSAL_RESULT_UNSPECIFIED - An empty value is invalid and not allowed */
   PROPOSAL_RESULT_UNSPECIFIED = 0,
 
@@ -200,9 +257,25 @@ export function proposalResultToJSON(object: ProposalResult): string {
       return "UNKNOWN";
   }
 }
-
 /** ProposalExecutorResult defines types of proposal executor results. */
+
 export enum ProposalExecutorResult {
+  /** PROPOSAL_EXECUTOR_RESULT_UNSPECIFIED - An empty value is not allowed. */
+  PROPOSAL_EXECUTOR_RESULT_UNSPECIFIED = 0,
+
+  /** PROPOSAL_EXECUTOR_RESULT_NOT_RUN - We have not yet run the executor. */
+  PROPOSAL_EXECUTOR_RESULT_NOT_RUN = 1,
+
+  /** PROPOSAL_EXECUTOR_RESULT_SUCCESS - The executor was successful and proposed action updated state. */
+  PROPOSAL_EXECUTOR_RESULT_SUCCESS = 2,
+
+  /** PROPOSAL_EXECUTOR_RESULT_FAILURE - The executor returned an error and proposed action didn't update state. */
+  PROPOSAL_EXECUTOR_RESULT_FAILURE = 3,
+  UNRECOGNIZED = -1,
+}
+/** ProposalExecutorResult defines types of proposal executor results. */
+
+export enum ProposalExecutorResultSDKType {
   /** PROPOSAL_EXECUTOR_RESULT_UNSPECIFIED - An empty value is not allowed. */
   PROPOSAL_EXECUTOR_RESULT_UNSPECIFIED = 0,
 
@@ -258,57 +331,98 @@ export function proposalExecutorResultToJSON(object: ProposalExecutorResult): st
       return "UNKNOWN";
   }
 }
-
 /**
  * Member represents a group member with an account address,
  * non-zero weight and metadata.
  */
+
 export interface Member {
   /** address is the member's account address. */
   address: string;
-
   /** weight is the member's voting weight that should be greater than 0. */
+
   weight: string;
-
   /** metadata is any arbitrary metadata to attached to the member. */
-  metadata: string;
 
+  metadata: string;
   /** added_at is a timestamp specifying when a member was added. */
+
   addedAt: Date | undefined;
 }
+/**
+ * Member represents a group member with an account address,
+ * non-zero weight and metadata.
+ */
 
+export interface MemberSDKType {
+  /** address is the member's account address. */
+  address: string;
+  /** weight is the member's voting weight that should be greater than 0. */
+
+  weight: string;
+  /** metadata is any arbitrary metadata to attached to the member. */
+
+  metadata: string;
+  /** added_at is a timestamp specifying when a member was added. */
+
+  added_at: Date | undefined;
+}
 /** Members defines a repeated slice of Member objects. */
+
 export interface Members {
   /** members is the list of members. */
   members: Member[];
 }
+/** Members defines a repeated slice of Member objects. */
 
+export interface MembersSDKType {
+  /** members is the list of members. */
+  members: MemberSDKType[];
+}
 /** ThresholdDecisionPolicy implements the DecisionPolicy interface */
+
 export interface ThresholdDecisionPolicy {
   /** threshold is the minimum weighted sum of yes votes that must be met or exceeded for a proposal to succeed. */
   threshold: string;
-
   /** windows defines the different windows for voting and execution. */
+
   windows: DecisionPolicyWindows | undefined;
 }
+/** ThresholdDecisionPolicy implements the DecisionPolicy interface */
 
+export interface ThresholdDecisionPolicySDKType {
+  /** threshold is the minimum weighted sum of yes votes that must be met or exceeded for a proposal to succeed. */
+  threshold: string;
+  /** windows defines the different windows for voting and execution. */
+
+  windows: DecisionPolicyWindowsSDKType | undefined;
+}
 /** PercentageDecisionPolicy implements the DecisionPolicy interface */
+
 export interface PercentageDecisionPolicy {
   /** percentage is the minimum percentage the weighted sum of yes votes must meet for a proposal to succeed. */
   percentage: string;
-
   /** windows defines the different windows for voting and execution. */
+
   windows: DecisionPolicyWindows | undefined;
 }
+/** PercentageDecisionPolicy implements the DecisionPolicy interface */
 
+export interface PercentageDecisionPolicySDKType {
+  /** percentage is the minimum percentage the weighted sum of yes votes must meet for a proposal to succeed. */
+  percentage: string;
+  /** windows defines the different windows for voting and execution. */
+
+  windows: DecisionPolicyWindowsSDKType | undefined;
+}
 /** DecisionPolicyWindows defines the different windows for voting and execution. */
+
 export interface DecisionPolicyWindows {
   /**
    * voting_period is the duration from submission of a proposal to the end of voting period
    * Within this times votes can be submitted with MsgVote.
    */
   votingPeriod: Duration | undefined;
-
   /**
    * min_execution_period is the minimum duration after the proposal submission
    * where members can start sending MsgExec. This means that the window for
@@ -322,122 +436,208 @@ export interface DecisionPolicyWindows {
    * is empty, meaning that all proposals created with this decision policy
    * won't be able to be executed.
    */
+
   minExecutionPeriod: Duration | undefined;
 }
+/** DecisionPolicyWindows defines the different windows for voting and execution. */
 
+export interface DecisionPolicyWindowsSDKType {
+  /**
+   * voting_period is the duration from submission of a proposal to the end of voting period
+   * Within this times votes can be submitted with MsgVote.
+   */
+  voting_period: DurationSDKType | undefined;
+  /**
+   * min_execution_period is the minimum duration after the proposal submission
+   * where members can start sending MsgExec. This means that the window for
+   * sending a MsgExec transaction is:
+   * `[ submission + min_execution_period ; submission + voting_period + max_execution_period]`
+   * where max_execution_period is a app-specific config, defined in the keeper.
+   * If not set, min_execution_period will default to 0.
+   * 
+   * Please make sure to set a `min_execution_period` that is smaller than
+   * `voting_period + max_execution_period`, or else the above execution window
+   * is empty, meaning that all proposals created with this decision policy
+   * won't be able to be executed.
+   */
+
+  min_execution_period: DurationSDKType | undefined;
+}
 /** GroupInfo represents the high-level on-chain information for a group. */
+
 export interface GroupInfo {
   /** id is the unique ID of the group. */
   id: Long;
-
   /** admin is the account address of the group's admin. */
+
   admin: string;
-
   /** metadata is any arbitrary metadata to attached to the group. */
-  metadata: string;
 
+  metadata: string;
   /**
    * version is used to track changes to a group's membership structure that
    * would break existing proposals. Whenever any members weight is changed,
    * or any member is added or removed this version is incremented and will
    * cause proposals based on older versions of this group to fail
    */
+
   version: Long;
-
   /** total_weight is the sum of the group members' weights. */
-  totalWeight: string;
 
+  totalWeight: string;
   /** created_at is a timestamp specifying when a group was created. */
+
   createdAt: Date | undefined;
 }
+/** GroupInfo represents the high-level on-chain information for a group. */
 
+export interface GroupInfoSDKType {
+  /** id is the unique ID of the group. */
+  id: Long;
+  /** admin is the account address of the group's admin. */
+
+  admin: string;
+  /** metadata is any arbitrary metadata to attached to the group. */
+
+  metadata: string;
+  /**
+   * version is used to track changes to a group's membership structure that
+   * would break existing proposals. Whenever any members weight is changed,
+   * or any member is added or removed this version is incremented and will
+   * cause proposals based on older versions of this group to fail
+   */
+
+  version: Long;
+  /** total_weight is the sum of the group members' weights. */
+
+  total_weight: string;
+  /** created_at is a timestamp specifying when a group was created. */
+
+  created_at: Date | undefined;
+}
 /** GroupMember represents the relationship between a group and a member. */
+
 export interface GroupMember {
   /** group_id is the unique ID of the group. */
   groupId: Long;
-
   /** member is the member data. */
+
   member: Member | undefined;
 }
+/** GroupMember represents the relationship between a group and a member. */
 
+export interface GroupMemberSDKType {
+  /** group_id is the unique ID of the group. */
+  group_id: Long;
+  /** member is the member data. */
+
+  member: MemberSDKType | undefined;
+}
 /** GroupPolicyInfo represents the high-level on-chain information for a group policy. */
+
 export interface GroupPolicyInfo {
   /** address is the account address of group policy. */
   address: string;
-
   /** group_id is the unique ID of the group. */
+
   groupId: Long;
-
   /** admin is the account address of the group admin. */
+
   admin: string;
-
   /** metadata is any arbitrary metadata to attached to the group policy. */
-  metadata: string;
 
+  metadata: string;
   /**
    * version is used to track changes to a group's GroupPolicyInfo structure that
    * would create a different result on a running proposal.
    */
+
   version: Long;
-
   /** decision_policy specifies the group policy's decision policy. */
-  decisionPolicy: Any | undefined;
 
+  decisionPolicy: Any | undefined;
   /** created_at is a timestamp specifying when a group policy was created. */
+
   createdAt: Date | undefined;
 }
+/** GroupPolicyInfo represents the high-level on-chain information for a group policy. */
 
+export interface GroupPolicyInfoSDKType {
+  /** address is the account address of group policy. */
+  address: string;
+  /** group_id is the unique ID of the group. */
+
+  group_id: Long;
+  /** admin is the account address of the group admin. */
+
+  admin: string;
+  /** metadata is any arbitrary metadata to attached to the group policy. */
+
+  metadata: string;
+  /**
+   * version is used to track changes to a group's GroupPolicyInfo structure that
+   * would create a different result on a running proposal.
+   */
+
+  version: Long;
+  /** decision_policy specifies the group policy's decision policy. */
+
+  decision_policy: AnySDKType | undefined;
+  /** created_at is a timestamp specifying when a group policy was created. */
+
+  created_at: Date | undefined;
+}
 /**
  * Proposal defines a group proposal. Any member of a group can submit a proposal
  * for a group policy to decide upon.
  * A proposal consists of a set of `sdk.Msg`s that will be executed if the proposal
  * passes as well as some optional metadata associated with the proposal.
  */
+
 export interface Proposal {
   /** id is the unique id of the proposal. */
   id: Long;
-
   /** address is the account address of group policy. */
+
   address: string;
-
   /** metadata is any arbitrary metadata to attached to the proposal. */
+
   metadata: string;
-
   /** proposers are the account addresses of the proposers. */
+
   proposers: string[];
-
   /** submit_time is a timestamp specifying when a proposal was submitted. */
-  submitTime: Date | undefined;
 
+  submitTime: Date | undefined;
   /**
    * group_version tracks the version of the group that this proposal corresponds to.
    * When group membership is changed, existing proposals from previous group versions will become invalid.
    */
-  groupVersion: Long;
 
+  groupVersion: Long;
   /**
    * group_policy_version tracks the version of the group policy that this proposal corresponds to.
    * When a decision policy is changed, existing proposals from previous policy versions will become invalid.
    */
+
   groupPolicyVersion: Long;
-
   /** status represents the high level position in the life cycle of the proposal. Initial value is Submitted. */
-  status: ProposalStatus;
 
+  status: ProposalStatus;
   /**
    * result is the final result based on the votes and election rule. Initial value is unfinalized.
    * The result is persisted so that clients can always rely on this state and not have to replicate the logic.
    */
-  result: ProposalResult;
 
+  result: ProposalResult;
   /**
    * final_tally_result contains the sums of all weighted votes for this
    * proposal for each vote option, after tallying. When querying a proposal
    * via gRPC, this field is not populated until the proposal's voting period
    * has ended.
    */
-  finalTallyResult: TallyResult | undefined;
 
+  finalTallyResult: TallyResult | undefined;
   /**
    * voting_period_end is the timestamp before which voting must be done.
    * Unless a successfull MsgExec is called before (to execute a proposal whose
@@ -445,46 +645,147 @@ export interface Proposal {
    * at this point, and the `final_tally_result`, as well
    * as `status` and `result` fields will be accordingly updated.
    */
+
   votingPeriodEnd: Date | undefined;
-
   /** executor_result is the final result based on the votes and election rule. Initial value is NotRun. */
-  executorResult: ProposalExecutorResult;
 
+  executorResult: ProposalExecutorResult;
   /** messages is a list of Msgs that will be executed if the proposal passes. */
+
   messages: Any[];
 }
+/**
+ * Proposal defines a group proposal. Any member of a group can submit a proposal
+ * for a group policy to decide upon.
+ * A proposal consists of a set of `sdk.Msg`s that will be executed if the proposal
+ * passes as well as some optional metadata associated with the proposal.
+ */
 
+export interface ProposalSDKType {
+  /** id is the unique id of the proposal. */
+  id: Long;
+  /** address is the account address of group policy. */
+
+  address: string;
+  /** metadata is any arbitrary metadata to attached to the proposal. */
+
+  metadata: string;
+  /** proposers are the account addresses of the proposers. */
+
+  proposers: string[];
+  /** submit_time is a timestamp specifying when a proposal was submitted. */
+
+  submit_time: Date | undefined;
+  /**
+   * group_version tracks the version of the group that this proposal corresponds to.
+   * When group membership is changed, existing proposals from previous group versions will become invalid.
+   */
+
+  group_version: Long;
+  /**
+   * group_policy_version tracks the version of the group policy that this proposal corresponds to.
+   * When a decision policy is changed, existing proposals from previous policy versions will become invalid.
+   */
+
+  group_policy_version: Long;
+  /** status represents the high level position in the life cycle of the proposal. Initial value is Submitted. */
+
+  status: ProposalStatusSDKType;
+  /**
+   * result is the final result based on the votes and election rule. Initial value is unfinalized.
+   * The result is persisted so that clients can always rely on this state and not have to replicate the logic.
+   */
+
+  result: ProposalResultSDKType;
+  /**
+   * final_tally_result contains the sums of all weighted votes for this
+   * proposal for each vote option, after tallying. When querying a proposal
+   * via gRPC, this field is not populated until the proposal's voting period
+   * has ended.
+   */
+
+  final_tally_result: TallyResultSDKType | undefined;
+  /**
+   * voting_period_end is the timestamp before which voting must be done.
+   * Unless a successfull MsgExec is called before (to execute a proposal whose
+   * tally is successful before the voting period ends), tallying will be done
+   * at this point, and the `final_tally_result`, as well
+   * as `status` and `result` fields will be accordingly updated.
+   */
+
+  voting_period_end: Date | undefined;
+  /** executor_result is the final result based on the votes and election rule. Initial value is NotRun. */
+
+  executor_result: ProposalExecutorResultSDKType;
+  /** messages is a list of Msgs that will be executed if the proposal passes. */
+
+  messages: AnySDKType[];
+}
 /** TallyResult represents the sum of weighted votes for each vote option. */
+
 export interface TallyResult {
   /** yes_count is the weighted sum of yes votes. */
   yesCount: string;
-
   /** abstain_count is the weighted sum of abstainers. */
+
   abstainCount: string;
-
   /** no is the weighted sum of no votes. */
-  noCount: string;
 
+  noCount: string;
   /** no_with_veto_count is the weighted sum of veto. */
+
   noWithVetoCount: string;
 }
+/** TallyResult represents the sum of weighted votes for each vote option. */
 
+export interface TallyResultSDKType {
+  /** yes_count is the weighted sum of yes votes. */
+  yes_count: string;
+  /** abstain_count is the weighted sum of abstainers. */
+
+  abstain_count: string;
+  /** no is the weighted sum of no votes. */
+
+  no_count: string;
+  /** no_with_veto_count is the weighted sum of veto. */
+
+  no_with_veto_count: string;
+}
 /** Vote represents a vote for a proposal. */
+
 export interface Vote {
   /** proposal is the unique ID of the proposal. */
   proposalId: Long;
-
   /** voter is the account address of the voter. */
+
   voter: string;
-
   /** option is the voter's choice on the proposal. */
+
   option: VoteOption;
-
   /** metadata is any arbitrary metadata to attached to the vote. */
-  metadata: string;
 
+  metadata: string;
   /** submit_time is the timestamp when the vote was submitted. */
+
   submitTime: Date | undefined;
+}
+/** Vote represents a vote for a proposal. */
+
+export interface VoteSDKType {
+  /** proposal is the unique ID of the proposal. */
+  proposal_id: Long;
+  /** voter is the account address of the voter. */
+
+  voter: string;
+  /** option is the voter's choice on the proposal. */
+
+  option: VoteOptionSDKType;
+  /** metadata is any arbitrary metadata to attached to the vote. */
+
+  metadata: string;
+  /** submit_time is the timestamp when the vote was submitted. */
+
+  submit_time: Date | undefined;
 }
 
 function createBaseMember(): Member {
@@ -551,24 +852,6 @@ export const Member = {
     return message;
   },
 
-  fromJSON(object: any): Member {
-    return {
-      address: isSet(object.address) ? String(object.address) : "",
-      weight: isSet(object.weight) ? String(object.weight) : "",
-      metadata: isSet(object.metadata) ? String(object.metadata) : "",
-      addedAt: isSet(object.addedAt) ? fromJsonTimestamp(object.addedAt) : undefined
-    };
-  },
-
-  toJSON(message: Member): unknown {
-    const obj: any = {};
-    message.address !== undefined && (obj.address = message.address);
-    message.weight !== undefined && (obj.weight = message.weight);
-    message.metadata !== undefined && (obj.metadata = message.metadata);
-    message.addedAt !== undefined && (obj.addedAt = message.addedAt.toISOString());
-    return obj;
-  },
-
   fromPartial(object: Partial<Member>): Member {
     const message = createBaseMember();
     message.address = object.address ?? "";
@@ -615,24 +898,6 @@ export const Members = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): Members {
-    return {
-      members: Array.isArray(object?.members) ? object.members.map((e: any) => Member.fromJSON(e)) : []
-    };
-  },
-
-  toJSON(message: Members): unknown {
-    const obj: any = {};
-
-    if (message.members) {
-      obj.members = message.members.map(e => e ? Member.toJSON(e) : undefined);
-    } else {
-      obj.members = [];
-    }
-
-    return obj;
   },
 
   fromPartial(object: Partial<Members>): Members {
@@ -687,20 +952,6 @@ export const ThresholdDecisionPolicy = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): ThresholdDecisionPolicy {
-    return {
-      threshold: isSet(object.threshold) ? String(object.threshold) : "",
-      windows: isSet(object.windows) ? DecisionPolicyWindows.fromJSON(object.windows) : undefined
-    };
-  },
-
-  toJSON(message: ThresholdDecisionPolicy): unknown {
-    const obj: any = {};
-    message.threshold !== undefined && (obj.threshold = message.threshold);
-    message.windows !== undefined && (obj.windows = message.windows ? DecisionPolicyWindows.toJSON(message.windows) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<ThresholdDecisionPolicy>): ThresholdDecisionPolicy {
@@ -758,20 +1009,6 @@ export const PercentageDecisionPolicy = {
     return message;
   },
 
-  fromJSON(object: any): PercentageDecisionPolicy {
-    return {
-      percentage: isSet(object.percentage) ? String(object.percentage) : "",
-      windows: isSet(object.windows) ? DecisionPolicyWindows.fromJSON(object.windows) : undefined
-    };
-  },
-
-  toJSON(message: PercentageDecisionPolicy): unknown {
-    const obj: any = {};
-    message.percentage !== undefined && (obj.percentage = message.percentage);
-    message.windows !== undefined && (obj.windows = message.windows ? DecisionPolicyWindows.toJSON(message.windows) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<PercentageDecisionPolicy>): PercentageDecisionPolicy {
     const message = createBasePercentageDecisionPolicy();
     message.percentage = object.percentage ?? "";
@@ -825,20 +1062,6 @@ export const DecisionPolicyWindows = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): DecisionPolicyWindows {
-    return {
-      votingPeriod: isSet(object.votingPeriod) ? Duration.fromJSON(object.votingPeriod) : undefined,
-      minExecutionPeriod: isSet(object.minExecutionPeriod) ? Duration.fromJSON(object.minExecutionPeriod) : undefined
-    };
-  },
-
-  toJSON(message: DecisionPolicyWindows): unknown {
-    const obj: any = {};
-    message.votingPeriod !== undefined && (obj.votingPeriod = message.votingPeriod);
-    message.minExecutionPeriod !== undefined && (obj.minExecutionPeriod = message.minExecutionPeriod);
-    return obj;
   },
 
   fromPartial(object: Partial<DecisionPolicyWindows>): DecisionPolicyWindows {
@@ -932,28 +1155,6 @@ export const GroupInfo = {
     return message;
   },
 
-  fromJSON(object: any): GroupInfo {
-    return {
-      id: isSet(object.id) ? Long.fromString(object.id) : Long.UZERO,
-      admin: isSet(object.admin) ? String(object.admin) : "",
-      metadata: isSet(object.metadata) ? String(object.metadata) : "",
-      version: isSet(object.version) ? Long.fromString(object.version) : Long.UZERO,
-      totalWeight: isSet(object.totalWeight) ? String(object.totalWeight) : "",
-      createdAt: isSet(object.createdAt) ? fromJsonTimestamp(object.createdAt) : undefined
-    };
-  },
-
-  toJSON(message: GroupInfo): unknown {
-    const obj: any = {};
-    message.id !== undefined && (obj.id = (message.id || Long.UZERO).toString());
-    message.admin !== undefined && (obj.admin = message.admin);
-    message.metadata !== undefined && (obj.metadata = message.metadata);
-    message.version !== undefined && (obj.version = (message.version || Long.UZERO).toString());
-    message.totalWeight !== undefined && (obj.totalWeight = message.totalWeight);
-    message.createdAt !== undefined && (obj.createdAt = message.createdAt.toISOString());
-    return obj;
-  },
-
   fromPartial(object: Partial<GroupInfo>): GroupInfo {
     const message = createBaseGroupInfo();
     message.id = object.id !== undefined && object.id !== null ? Long.fromValue(object.id) : Long.UZERO;
@@ -1011,20 +1212,6 @@ export const GroupMember = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): GroupMember {
-    return {
-      groupId: isSet(object.groupId) ? Long.fromString(object.groupId) : Long.UZERO,
-      member: isSet(object.member) ? Member.fromJSON(object.member) : undefined
-    };
-  },
-
-  toJSON(message: GroupMember): unknown {
-    const obj: any = {};
-    message.groupId !== undefined && (obj.groupId = (message.groupId || Long.UZERO).toString());
-    message.member !== undefined && (obj.member = message.member ? Member.toJSON(message.member) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<GroupMember>): GroupMember {
@@ -1125,30 +1312,6 @@ export const GroupPolicyInfo = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): GroupPolicyInfo {
-    return {
-      address: isSet(object.address) ? String(object.address) : "",
-      groupId: isSet(object.groupId) ? Long.fromString(object.groupId) : Long.UZERO,
-      admin: isSet(object.admin) ? String(object.admin) : "",
-      metadata: isSet(object.metadata) ? String(object.metadata) : "",
-      version: isSet(object.version) ? Long.fromString(object.version) : Long.UZERO,
-      decisionPolicy: isSet(object.decisionPolicy) ? Any.fromJSON(object.decisionPolicy) : undefined,
-      createdAt: isSet(object.createdAt) ? fromJsonTimestamp(object.createdAt) : undefined
-    };
-  },
-
-  toJSON(message: GroupPolicyInfo): unknown {
-    const obj: any = {};
-    message.address !== undefined && (obj.address = message.address);
-    message.groupId !== undefined && (obj.groupId = (message.groupId || Long.UZERO).toString());
-    message.admin !== undefined && (obj.admin = message.admin);
-    message.metadata !== undefined && (obj.metadata = message.metadata);
-    message.version !== undefined && (obj.version = (message.version || Long.UZERO).toString());
-    message.decisionPolicy !== undefined && (obj.decisionPolicy = message.decisionPolicy ? Any.toJSON(message.decisionPolicy) : undefined);
-    message.createdAt !== undefined && (obj.createdAt = message.createdAt.toISOString());
-    return obj;
   },
 
   fromPartial(object: Partial<GroupPolicyInfo>): GroupPolicyInfo {
@@ -1310,54 +1473,6 @@ export const Proposal = {
     return message;
   },
 
-  fromJSON(object: any): Proposal {
-    return {
-      id: isSet(object.id) ? Long.fromString(object.id) : Long.UZERO,
-      address: isSet(object.address) ? String(object.address) : "",
-      metadata: isSet(object.metadata) ? String(object.metadata) : "",
-      proposers: Array.isArray(object?.proposers) ? object.proposers.map((e: any) => String(e)) : [],
-      submitTime: isSet(object.submitTime) ? fromJsonTimestamp(object.submitTime) : undefined,
-      groupVersion: isSet(object.groupVersion) ? Long.fromString(object.groupVersion) : Long.UZERO,
-      groupPolicyVersion: isSet(object.groupPolicyVersion) ? Long.fromString(object.groupPolicyVersion) : Long.UZERO,
-      status: isSet(object.status) ? proposalStatusFromJSON(object.status) : 0,
-      result: isSet(object.result) ? proposalResultFromJSON(object.result) : 0,
-      finalTallyResult: isSet(object.finalTallyResult) ? TallyResult.fromJSON(object.finalTallyResult) : undefined,
-      votingPeriodEnd: isSet(object.votingPeriodEnd) ? fromJsonTimestamp(object.votingPeriodEnd) : undefined,
-      executorResult: isSet(object.executorResult) ? proposalExecutorResultFromJSON(object.executorResult) : 0,
-      messages: Array.isArray(object?.messages) ? object.messages.map((e: any) => Any.fromJSON(e)) : []
-    };
-  },
-
-  toJSON(message: Proposal): unknown {
-    const obj: any = {};
-    message.id !== undefined && (obj.id = (message.id || Long.UZERO).toString());
-    message.address !== undefined && (obj.address = message.address);
-    message.metadata !== undefined && (obj.metadata = message.metadata);
-
-    if (message.proposers) {
-      obj.proposers = message.proposers.map(e => e);
-    } else {
-      obj.proposers = [];
-    }
-
-    message.submitTime !== undefined && (obj.submitTime = message.submitTime.toISOString());
-    message.groupVersion !== undefined && (obj.groupVersion = (message.groupVersion || Long.UZERO).toString());
-    message.groupPolicyVersion !== undefined && (obj.groupPolicyVersion = (message.groupPolicyVersion || Long.UZERO).toString());
-    message.status !== undefined && (obj.status = proposalStatusToJSON(message.status));
-    message.result !== undefined && (obj.result = proposalResultToJSON(message.result));
-    message.finalTallyResult !== undefined && (obj.finalTallyResult = message.finalTallyResult ? TallyResult.toJSON(message.finalTallyResult) : undefined);
-    message.votingPeriodEnd !== undefined && (obj.votingPeriodEnd = message.votingPeriodEnd.toISOString());
-    message.executorResult !== undefined && (obj.executorResult = proposalExecutorResultToJSON(message.executorResult));
-
-    if (message.messages) {
-      obj.messages = message.messages.map(e => e ? Any.toJSON(e) : undefined);
-    } else {
-      obj.messages = [];
-    }
-
-    return obj;
-  },
-
   fromPartial(object: Partial<Proposal>): Proposal {
     const message = createBaseProposal();
     message.id = object.id !== undefined && object.id !== null ? Long.fromValue(object.id) : Long.UZERO;
@@ -1442,24 +1557,6 @@ export const TallyResult = {
     return message;
   },
 
-  fromJSON(object: any): TallyResult {
-    return {
-      yesCount: isSet(object.yesCount) ? String(object.yesCount) : "",
-      abstainCount: isSet(object.abstainCount) ? String(object.abstainCount) : "",
-      noCount: isSet(object.noCount) ? String(object.noCount) : "",
-      noWithVetoCount: isSet(object.noWithVetoCount) ? String(object.noWithVetoCount) : ""
-    };
-  },
-
-  toJSON(message: TallyResult): unknown {
-    const obj: any = {};
-    message.yesCount !== undefined && (obj.yesCount = message.yesCount);
-    message.abstainCount !== undefined && (obj.abstainCount = message.abstainCount);
-    message.noCount !== undefined && (obj.noCount = message.noCount);
-    message.noWithVetoCount !== undefined && (obj.noWithVetoCount = message.noWithVetoCount);
-    return obj;
-  },
-
   fromPartial(object: Partial<TallyResult>): TallyResult {
     const message = createBaseTallyResult();
     message.yesCount = object.yesCount ?? "";
@@ -1542,26 +1639,6 @@ export const Vote = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): Vote {
-    return {
-      proposalId: isSet(object.proposalId) ? Long.fromString(object.proposalId) : Long.UZERO,
-      voter: isSet(object.voter) ? String(object.voter) : "",
-      option: isSet(object.option) ? voteOptionFromJSON(object.option) : 0,
-      metadata: isSet(object.metadata) ? String(object.metadata) : "",
-      submitTime: isSet(object.submitTime) ? fromJsonTimestamp(object.submitTime) : undefined
-    };
-  },
-
-  toJSON(message: Vote): unknown {
-    const obj: any = {};
-    message.proposalId !== undefined && (obj.proposalId = (message.proposalId || Long.UZERO).toString());
-    message.voter !== undefined && (obj.voter = message.voter);
-    message.option !== undefined && (obj.option = voteOptionToJSON(message.option));
-    message.metadata !== undefined && (obj.metadata = message.metadata);
-    message.submitTime !== undefined && (obj.submitTime = message.submitTime.toISOString());
-    return obj;
   },
 
   fromPartial(object: Partial<Vote>): Vote {

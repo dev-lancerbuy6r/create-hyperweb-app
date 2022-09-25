@@ -1,89 +1,166 @@
-import { PageRequest, PageResponse } from "../../query/v1beta1/pagination";
-import { Any } from "../../../../google/protobuf/any";
-import { BlockID } from "../../../../tendermint/types/types";
-import { Block } from "../../../../tendermint/types/block";
-import { NodeInfo } from "../../../../tendermint/p2p/types";
+import { PageRequest, PageRequestSDKType, PageResponse, PageResponseSDKType } from "../../query/v1beta1/pagination";
+import { Any, AnySDKType } from "../../../../google/protobuf/any";
+import { BlockID, BlockIDSDKType } from "../../../../tendermint/types/types";
+import { Block, BlockSDKType } from "../../../../tendermint/types/block";
+import { NodeInfo, NodeInfoSDKType } from "../../../../tendermint/p2p/types";
 import * as _m0 from "protobufjs/minimal";
-import { Long, isSet } from "@osmonauts/helpers";
-
+import { Long } from "@osmonauts/helpers";
 /** GetValidatorSetByHeightRequest is the request type for the Query/GetValidatorSetByHeight RPC method. */
+
 export interface GetValidatorSetByHeightRequest {
   height: Long;
-
   /** pagination defines an pagination for the request. */
+
   pagination?: PageRequest | undefined;
 }
+/** GetValidatorSetByHeightRequest is the request type for the Query/GetValidatorSetByHeight RPC method. */
 
+export interface GetValidatorSetByHeightRequestSDKType {
+  height: Long;
+  /** pagination defines an pagination for the request. */
+
+  pagination?: PageRequestSDKType | undefined;
+}
 /** GetValidatorSetByHeightResponse is the response type for the Query/GetValidatorSetByHeight RPC method. */
+
 export interface GetValidatorSetByHeightResponse {
   blockHeight: Long;
   validators: Validator[];
-
   /** pagination defines an pagination for the response. */
+
   pagination?: PageResponse | undefined;
 }
+/** GetValidatorSetByHeightResponse is the response type for the Query/GetValidatorSetByHeight RPC method. */
 
+export interface GetValidatorSetByHeightResponseSDKType {
+  block_height: Long;
+  validators: ValidatorSDKType[];
+  /** pagination defines an pagination for the response. */
+
+  pagination?: PageResponseSDKType | undefined;
+}
 /** GetLatestValidatorSetRequest is the request type for the Query/GetValidatorSetByHeight RPC method. */
+
 export interface GetLatestValidatorSetRequest {
   /** pagination defines an pagination for the request. */
   pagination?: PageRequest | undefined;
 }
+/** GetLatestValidatorSetRequest is the request type for the Query/GetValidatorSetByHeight RPC method. */
 
+export interface GetLatestValidatorSetRequestSDKType {
+  /** pagination defines an pagination for the request. */
+  pagination?: PageRequestSDKType | undefined;
+}
 /** GetLatestValidatorSetResponse is the response type for the Query/GetValidatorSetByHeight RPC method. */
+
 export interface GetLatestValidatorSetResponse {
   blockHeight: Long;
   validators: Validator[];
-
   /** pagination defines an pagination for the response. */
+
   pagination?: PageResponse | undefined;
 }
+/** GetLatestValidatorSetResponse is the response type for the Query/GetValidatorSetByHeight RPC method. */
 
+export interface GetLatestValidatorSetResponseSDKType {
+  block_height: Long;
+  validators: ValidatorSDKType[];
+  /** pagination defines an pagination for the response. */
+
+  pagination?: PageResponseSDKType | undefined;
+}
 /** Validator is the type for the validator-set. */
+
 export interface Validator {
   address: string;
   pubKey: Any | undefined;
   votingPower: Long;
   proposerPriority: Long;
 }
+/** Validator is the type for the validator-set. */
 
+export interface ValidatorSDKType {
+  address: string;
+  pub_key: AnySDKType | undefined;
+  voting_power: Long;
+  proposer_priority: Long;
+}
 /** GetBlockByHeightRequest is the request type for the Query/GetBlockByHeight RPC method. */
+
 export interface GetBlockByHeightRequest {
   height: Long;
 }
+/** GetBlockByHeightRequest is the request type for the Query/GetBlockByHeight RPC method. */
 
+export interface GetBlockByHeightRequestSDKType {
+  height: Long;
+}
 /** GetBlockByHeightResponse is the response type for the Query/GetBlockByHeight RPC method. */
+
 export interface GetBlockByHeightResponse {
   blockId: BlockID | undefined;
   block: Block | undefined;
 }
+/** GetBlockByHeightResponse is the response type for the Query/GetBlockByHeight RPC method. */
 
+export interface GetBlockByHeightResponseSDKType {
+  block_id: BlockIDSDKType | undefined;
+  block: BlockSDKType | undefined;
+}
 /** GetLatestBlockRequest is the request type for the Query/GetLatestBlock RPC method. */
-export interface GetLatestBlockRequest {}
 
+export interface GetLatestBlockRequest {}
+/** GetLatestBlockRequest is the request type for the Query/GetLatestBlock RPC method. */
+
+export interface GetLatestBlockRequestSDKType {}
 /** GetLatestBlockResponse is the response type for the Query/GetLatestBlock RPC method. */
+
 export interface GetLatestBlockResponse {
   blockId: BlockID | undefined;
   block: Block | undefined;
 }
+/** GetLatestBlockResponse is the response type for the Query/GetLatestBlock RPC method. */
 
+export interface GetLatestBlockResponseSDKType {
+  block_id: BlockIDSDKType | undefined;
+  block: BlockSDKType | undefined;
+}
 /** GetSyncingRequest is the request type for the Query/GetSyncing RPC method. */
-export interface GetSyncingRequest {}
 
+export interface GetSyncingRequest {}
+/** GetSyncingRequest is the request type for the Query/GetSyncing RPC method. */
+
+export interface GetSyncingRequestSDKType {}
 /** GetSyncingResponse is the response type for the Query/GetSyncing RPC method. */
+
 export interface GetSyncingResponse {
   syncing: boolean;
 }
+/** GetSyncingResponse is the response type for the Query/GetSyncing RPC method. */
 
+export interface GetSyncingResponseSDKType {
+  syncing: boolean;
+}
 /** GetNodeInfoRequest is the request type for the Query/GetNodeInfo RPC method. */
-export interface GetNodeInfoRequest {}
 
+export interface GetNodeInfoRequest {}
+/** GetNodeInfoRequest is the request type for the Query/GetNodeInfo RPC method. */
+
+export interface GetNodeInfoRequestSDKType {}
 /** GetNodeInfoResponse is the response type for the Query/GetNodeInfo RPC method. */
+
 export interface GetNodeInfoResponse {
   nodeInfo: NodeInfo | undefined;
   applicationVersion: VersionInfo | undefined;
 }
+/** GetNodeInfoResponse is the response type for the Query/GetNodeInfo RPC method. */
 
+export interface GetNodeInfoResponseSDKType {
+  node_info: NodeInfoSDKType | undefined;
+  application_version: VersionInfoSDKType | undefined;
+}
 /** VersionInfo is the type for the GetNodeInfoResponse message. */
+
 export interface VersionInfo {
   name: string;
   appName: string;
@@ -92,20 +169,46 @@ export interface VersionInfo {
   buildTags: string;
   goVersion: string;
   buildDeps: Module[];
-
   /** Since: cosmos-sdk 0.43 */
+
   cosmosSdkVersion: string;
 }
+/** VersionInfo is the type for the GetNodeInfoResponse message. */
 
+export interface VersionInfoSDKType {
+  name: string;
+  app_name: string;
+  version: string;
+  git_commit: string;
+  build_tags: string;
+  go_version: string;
+  build_deps: ModuleSDKType[];
+  /** Since: cosmos-sdk 0.43 */
+
+  cosmos_sdk_version: string;
+}
 /** Module is the type for VersionInfo */
+
 export interface Module {
   /** module path */
   path: string;
-
   /** module version */
-  version: string;
 
+  version: string;
   /** checksum */
+
+  sum: string;
+}
+/** Module is the type for VersionInfo */
+
+export interface ModuleSDKType {
+  /** module path */
+  path: string;
+  /** module version */
+
+  version: string;
+  /** checksum */
+
   sum: string;
 }
 
@@ -155,20 +258,6 @@ export const GetValidatorSetByHeightRequest = {
     return message;
   },
 
-  fromJSON(object: any): GetValidatorSetByHeightRequest {
-    return {
-      height: isSet(object.height) ? Long.fromString(object.height) : Long.ZERO,
-      pagination: isSet(object.pagination) ? PageRequest.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: GetValidatorSetByHeightRequest): unknown {
-    const obj: any = {};
-    message.height !== undefined && (obj.height = (message.height || Long.ZERO).toString());
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageRequest.toJSON(message.pagination) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<GetValidatorSetByHeightRequest>): GetValidatorSetByHeightRequest {
     const message = createBaseGetValidatorSetByHeightRequest();
     message.height = object.height !== undefined && object.height !== null ? Long.fromValue(object.height) : Long.ZERO;
@@ -203,7 +292,7 @@ export const GetValidatorSetByHeightResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): GetValidatorSetByHeightResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): GetValidatorSetByHeightResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseGetValidatorSetByHeightResponse();
@@ -231,28 +320,6 @@ export const GetValidatorSetByHeightResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): GetValidatorSetByHeightResponse {
-    return {
-      blockHeight: isSet(object.blockHeight) ? Long.fromString(object.blockHeight) : Long.ZERO,
-      validators: Array.isArray(object?.validators) ? object.validators.map((e: any) => Validator.fromJSON(e)) : [],
-      pagination: isSet(object.pagination) ? PageResponse.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: GetValidatorSetByHeightResponse): unknown {
-    const obj: any = {};
-    message.blockHeight !== undefined && (obj.blockHeight = (message.blockHeight || Long.ZERO).toString());
-
-    if (message.validators) {
-      obj.validators = message.validators.map(e => e ? Validator.toJSON(e) : undefined);
-    } else {
-      obj.validators = [];
-    }
-
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageResponse.toJSON(message.pagination) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<GetValidatorSetByHeightResponse>): GetValidatorSetByHeightResponse {
@@ -302,18 +369,6 @@ export const GetLatestValidatorSetRequest = {
     return message;
   },
 
-  fromJSON(object: any): GetLatestValidatorSetRequest {
-    return {
-      pagination: isSet(object.pagination) ? PageRequest.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: GetLatestValidatorSetRequest): unknown {
-    const obj: any = {};
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageRequest.toJSON(message.pagination) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<GetLatestValidatorSetRequest>): GetLatestValidatorSetRequest {
     const message = createBaseGetLatestValidatorSetRequest();
     message.pagination = object.pagination !== undefined && object.pagination !== null ? PageRequest.fromPartial(object.pagination) : undefined;
@@ -347,7 +402,7 @@ export const GetLatestValidatorSetResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): GetLatestValidatorSetResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): GetLatestValidatorSetResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseGetLatestValidatorSetResponse();
@@ -375,28 +430,6 @@ export const GetLatestValidatorSetResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): GetLatestValidatorSetResponse {
-    return {
-      blockHeight: isSet(object.blockHeight) ? Long.fromString(object.blockHeight) : Long.ZERO,
-      validators: Array.isArray(object?.validators) ? object.validators.map((e: any) => Validator.fromJSON(e)) : [],
-      pagination: isSet(object.pagination) ? PageResponse.fromJSON(object.pagination) : undefined
-    };
-  },
-
-  toJSON(message: GetLatestValidatorSetResponse): unknown {
-    const obj: any = {};
-    message.blockHeight !== undefined && (obj.blockHeight = (message.blockHeight || Long.ZERO).toString());
-
-    if (message.validators) {
-      obj.validators = message.validators.map(e => e ? Validator.toJSON(e) : undefined);
-    } else {
-      obj.validators = [];
-    }
-
-    message.pagination !== undefined && (obj.pagination = message.pagination ? PageResponse.toJSON(message.pagination) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<GetLatestValidatorSetResponse>): GetLatestValidatorSetResponse {
@@ -473,24 +506,6 @@ export const Validator = {
     return message;
   },
 
-  fromJSON(object: any): Validator {
-    return {
-      address: isSet(object.address) ? String(object.address) : "",
-      pubKey: isSet(object.pubKey) ? Any.fromJSON(object.pubKey) : undefined,
-      votingPower: isSet(object.votingPower) ? Long.fromString(object.votingPower) : Long.ZERO,
-      proposerPriority: isSet(object.proposerPriority) ? Long.fromString(object.proposerPriority) : Long.ZERO
-    };
-  },
-
-  toJSON(message: Validator): unknown {
-    const obj: any = {};
-    message.address !== undefined && (obj.address = message.address);
-    message.pubKey !== undefined && (obj.pubKey = message.pubKey ? Any.toJSON(message.pubKey) : undefined);
-    message.votingPower !== undefined && (obj.votingPower = (message.votingPower || Long.ZERO).toString());
-    message.proposerPriority !== undefined && (obj.proposerPriority = (message.proposerPriority || Long.ZERO).toString());
-    return obj;
-  },
-
   fromPartial(object: Partial<Validator>): Validator {
     const message = createBaseValidator();
     message.address = object.address ?? "";
@@ -539,18 +554,6 @@ export const GetBlockByHeightRequest = {
     return message;
   },
 
-  fromJSON(object: any): GetBlockByHeightRequest {
-    return {
-      height: isSet(object.height) ? Long.fromString(object.height) : Long.ZERO
-    };
-  },
-
-  toJSON(message: GetBlockByHeightRequest): unknown {
-    const obj: any = {};
-    message.height !== undefined && (obj.height = (message.height || Long.ZERO).toString());
-    return obj;
-  },
-
   fromPartial(object: Partial<GetBlockByHeightRequest>): GetBlockByHeightRequest {
     const message = createBaseGetBlockByHeightRequest();
     message.height = object.height !== undefined && object.height !== null ? Long.fromValue(object.height) : Long.ZERO;
@@ -579,7 +582,7 @@ export const GetBlockByHeightResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): GetBlockByHeightResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): GetBlockByHeightResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseGetBlockByHeightResponse();
@@ -603,20 +606,6 @@ export const GetBlockByHeightResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): GetBlockByHeightResponse {
-    return {
-      blockId: isSet(object.blockId) ? BlockID.fromJSON(object.blockId) : undefined,
-      block: isSet(object.block) ? Block.fromJSON(object.block) : undefined
-    };
-  },
-
-  toJSON(message: GetBlockByHeightResponse): unknown {
-    const obj: any = {};
-    message.blockId !== undefined && (obj.blockId = message.blockId ? BlockID.toJSON(message.blockId) : undefined);
-    message.block !== undefined && (obj.block = message.block ? Block.toJSON(message.block) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<GetBlockByHeightResponse>): GetBlockByHeightResponse {
@@ -655,15 +644,6 @@ export const GetLatestBlockRequest = {
     return message;
   },
 
-  fromJSON(_: any): GetLatestBlockRequest {
-    return {};
-  },
-
-  toJSON(_: GetLatestBlockRequest): unknown {
-    const obj: any = {};
-    return obj;
-  },
-
   fromPartial(_: Partial<GetLatestBlockRequest>): GetLatestBlockRequest {
     const message = createBaseGetLatestBlockRequest();
     return message;
@@ -691,7 +671,7 @@ export const GetLatestBlockResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): GetLatestBlockResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): GetLatestBlockResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseGetLatestBlockResponse();
@@ -715,20 +695,6 @@ export const GetLatestBlockResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): GetLatestBlockResponse {
-    return {
-      blockId: isSet(object.blockId) ? BlockID.fromJSON(object.blockId) : undefined,
-      block: isSet(object.block) ? Block.fromJSON(object.block) : undefined
-    };
-  },
-
-  toJSON(message: GetLatestBlockResponse): unknown {
-    const obj: any = {};
-    message.blockId !== undefined && (obj.blockId = message.blockId ? BlockID.toJSON(message.blockId) : undefined);
-    message.block !== undefined && (obj.block = message.block ? Block.toJSON(message.block) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<GetLatestBlockResponse>): GetLatestBlockResponse {
@@ -767,15 +733,6 @@ export const GetSyncingRequest = {
     return message;
   },
 
-  fromJSON(_: any): GetSyncingRequest {
-    return {};
-  },
-
-  toJSON(_: GetSyncingRequest): unknown {
-    const obj: any = {};
-    return obj;
-  },
-
   fromPartial(_: Partial<GetSyncingRequest>): GetSyncingRequest {
     const message = createBaseGetSyncingRequest();
     return message;
@@ -798,7 +755,7 @@ export const GetSyncingResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): GetSyncingResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): GetSyncingResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseGetSyncingResponse();
@@ -818,18 +775,6 @@ export const GetSyncingResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): GetSyncingResponse {
-    return {
-      syncing: isSet(object.syncing) ? Boolean(object.syncing) : false
-    };
-  },
-
-  toJSON(message: GetSyncingResponse): unknown {
-    const obj: any = {};
-    message.syncing !== undefined && (obj.syncing = message.syncing);
-    return obj;
   },
 
   fromPartial(object: Partial<GetSyncingResponse>): GetSyncingResponse {
@@ -867,15 +812,6 @@ export const GetNodeInfoRequest = {
     return message;
   },
 
-  fromJSON(_: any): GetNodeInfoRequest {
-    return {};
-  },
-
-  toJSON(_: GetNodeInfoRequest): unknown {
-    const obj: any = {};
-    return obj;
-  },
-
   fromPartial(_: Partial<GetNodeInfoRequest>): GetNodeInfoRequest {
     const message = createBaseGetNodeInfoRequest();
     return message;
@@ -903,7 +839,7 @@ export const GetNodeInfoResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): GetNodeInfoResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): GetNodeInfoResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseGetNodeInfoResponse();
@@ -927,20 +863,6 @@ export const GetNodeInfoResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): GetNodeInfoResponse {
-    return {
-      nodeInfo: isSet(object.nodeInfo) ? NodeInfo.fromJSON(object.nodeInfo) : undefined,
-      applicationVersion: isSet(object.applicationVersion) ? VersionInfo.fromJSON(object.applicationVersion) : undefined
-    };
-  },
-
-  toJSON(message: GetNodeInfoResponse): unknown {
-    const obj: any = {};
-    message.nodeInfo !== undefined && (obj.nodeInfo = message.nodeInfo ? NodeInfo.toJSON(message.nodeInfo) : undefined);
-    message.applicationVersion !== undefined && (obj.applicationVersion = message.applicationVersion ? VersionInfo.toJSON(message.applicationVersion) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<GetNodeInfoResponse>): GetNodeInfoResponse {
@@ -1052,38 +974,6 @@ export const VersionInfo = {
     return message;
   },
 
-  fromJSON(object: any): VersionInfo {
-    return {
-      name: isSet(object.name) ? String(object.name) : "",
-      appName: isSet(object.appName) ? String(object.appName) : "",
-      version: isSet(object.version) ? String(object.version) : "",
-      gitCommit: isSet(object.gitCommit) ? String(object.gitCommit) : "",
-      buildTags: isSet(object.buildTags) ? String(object.buildTags) : "",
-      goVersion: isSet(object.goVersion) ? String(object.goVersion) : "",
-      buildDeps: Array.isArray(object?.buildDeps) ? object.buildDeps.map((e: any) => Module.fromJSON(e)) : [],
-      cosmosSdkVersion: isSet(object.cosmosSdkVersion) ? String(object.cosmosSdkVersion) : ""
-    };
-  },
-
-  toJSON(message: VersionInfo): unknown {
-    const obj: any = {};
-    message.name !== undefined && (obj.name = message.name);
-    message.appName !== undefined && (obj.appName = message.appName);
-    message.version !== undefined && (obj.version = message.version);
-    message.gitCommit !== undefined && (obj.gitCommit = message.gitCommit);
-    message.buildTags !== undefined && (obj.buildTags = message.buildTags);
-    message.goVersion !== undefined && (obj.goVersion = message.goVersion);
-
-    if (message.buildDeps) {
-      obj.buildDeps = message.buildDeps.map(e => e ? Module.toJSON(e) : undefined);
-    } else {
-      obj.buildDeps = [];
-    }
-
-    message.cosmosSdkVersion !== undefined && (obj.cosmosSdkVersion = message.cosmosSdkVersion);
-    return obj;
-  },
-
   fromPartial(object: Partial<VersionInfo>): VersionInfo {
     const message = createBaseVersionInfo();
     message.name = object.name ?? "";
@@ -1152,22 +1042,6 @@ export const Module = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): Module {
-    return {
-      path: isSet(object.path) ? String(object.path) : "",
-      version: isSet(object.version) ? String(object.version) : "",
-      sum: isSet(object.sum) ? String(object.sum) : ""
-    };
-  },
-
-  toJSON(message: Module): unknown {
-    const obj: any = {};
-    message.path !== undefined && (obj.path = message.path);
-    message.version !== undefined && (obj.version = message.version);
-    message.sum !== undefined && (obj.sum = message.sum);
-    return obj;
   },
 
   fromPartial(object: Partial<Module>): Module {

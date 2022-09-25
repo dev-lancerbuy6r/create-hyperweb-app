@@ -1,9 +1,9 @@
-import { MsgStoreCode, MsgInstantiateContract, MsgExecuteContract } from "./tx";
-import { Params, CodeInfo, ContractInfo, Model } from "./types";
+import { MsgStoreCode, MsgStoreCodeSDKType, MsgInstantiateContract, MsgInstantiateContractSDKType, MsgExecuteContract, MsgExecuteContractSDKType } from "./tx";
+import { Params, ParamsSDKType, CodeInfo, CodeInfoSDKType, ContractInfo, ContractInfoSDKType, Model, ModelSDKType } from "./types";
 import * as _m0 from "protobufjs/minimal";
-import { isSet, Long, bytesFromBase64, base64FromBytes } from "@osmonauts/helpers";
-
+import { Long } from "@osmonauts/helpers";
 /** GenesisState - genesis state of x/wasm */
+
 export interface GenesisState {
   params: Params | undefined;
   codes: Code[];
@@ -11,37 +11,79 @@ export interface GenesisState {
   sequences: Sequence[];
   genMsgs: GenesisState_GenMsgs[];
 }
+/** GenesisState - genesis state of x/wasm */
 
+export interface GenesisStateSDKType {
+  params: ParamsSDKType | undefined;
+  codes: CodeSDKType[];
+  contracts: ContractSDKType[];
+  sequences: SequenceSDKType[];
+  gen_msgs: GenesisState_GenMsgsSDKType[];
+}
 /**
  * GenMsgs define the messages that can be executed during genesis phase in
  * order. The intention is to have more human readable data that is auditable.
  */
+
 export interface GenesisState_GenMsgs {
   storeCode?: MsgStoreCode | undefined;
   instantiateContract?: MsgInstantiateContract | undefined;
   executeContract?: MsgExecuteContract | undefined;
 }
+/**
+ * GenMsgs define the messages that can be executed during genesis phase in
+ * order. The intention is to have more human readable data that is auditable.
+ */
 
+export interface GenesisState_GenMsgsSDKType {
+  store_code?: MsgStoreCodeSDKType | undefined;
+  instantiate_contract?: MsgInstantiateContractSDKType | undefined;
+  execute_contract?: MsgExecuteContractSDKType | undefined;
+}
 /** Code struct encompasses CodeInfo and CodeBytes */
+
 export interface Code {
   codeId: Long;
   codeInfo: CodeInfo | undefined;
   codeBytes: Uint8Array;
-
   /** Pinned to wasmvm cache */
+
   pinned: boolean;
 }
+/** Code struct encompasses CodeInfo and CodeBytes */
 
+export interface CodeSDKType {
+  code_id: Long;
+  code_info: CodeInfoSDKType | undefined;
+  code_bytes: Uint8Array;
+  /** Pinned to wasmvm cache */
+
+  pinned: boolean;
+}
 /** Contract struct encompasses ContractAddress, ContractInfo, and ContractState */
+
 export interface Contract {
   contractAddress: string;
   contractInfo: ContractInfo | undefined;
   contractState: Model[];
 }
+/** Contract struct encompasses ContractAddress, ContractInfo, and ContractState */
 
+export interface ContractSDKType {
+  contract_address: string;
+  contract_info: ContractInfoSDKType | undefined;
+  contract_state: ModelSDKType[];
+}
 /** Sequence key and value of an id generation counter */
+
 export interface Sequence {
   idKey: Uint8Array;
+  value: Long;
+}
+/** Sequence key and value of an id generation counter */
+
+export interface SequenceSDKType {
+  id_key: Uint8Array;
   value: Long;
 }
 
@@ -118,47 +160,6 @@ export const GenesisState = {
     return message;
   },
 
-  fromJSON(object: any): GenesisState {
-    return {
-      params: isSet(object.params) ? Params.fromJSON(object.params) : undefined,
-      codes: Array.isArray(object?.codes) ? object.codes.map((e: any) => Code.fromJSON(e)) : [],
-      contracts: Array.isArray(object?.contracts) ? object.contracts.map((e: any) => Contract.fromJSON(e)) : [],
-      sequences: Array.isArray(object?.sequences) ? object.sequences.map((e: any) => Sequence.fromJSON(e)) : [],
-      genMsgs: Array.isArray(object?.genMsgs) ? object.genMsgs.map((e: any) => GenesisState_GenMsgs.fromJSON(e)) : []
-    };
-  },
-
-  toJSON(message: GenesisState): unknown {
-    const obj: any = {};
-    message.params !== undefined && (obj.params = message.params ? Params.toJSON(message.params) : undefined);
-
-    if (message.codes) {
-      obj.codes = message.codes.map(e => e ? Code.toJSON(e) : undefined);
-    } else {
-      obj.codes = [];
-    }
-
-    if (message.contracts) {
-      obj.contracts = message.contracts.map(e => e ? Contract.toJSON(e) : undefined);
-    } else {
-      obj.contracts = [];
-    }
-
-    if (message.sequences) {
-      obj.sequences = message.sequences.map(e => e ? Sequence.toJSON(e) : undefined);
-    } else {
-      obj.sequences = [];
-    }
-
-    if (message.genMsgs) {
-      obj.genMsgs = message.genMsgs.map(e => e ? GenesisState_GenMsgs.toJSON(e) : undefined);
-    } else {
-      obj.genMsgs = [];
-    }
-
-    return obj;
-  },
-
   fromPartial(object: Partial<GenesisState>): GenesisState {
     const message = createBaseGenesisState();
     message.params = object.params !== undefined && object.params !== null ? Params.fromPartial(object.params) : undefined;
@@ -224,22 +225,6 @@ export const GenesisState_GenMsgs = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): GenesisState_GenMsgs {
-    return {
-      storeCode: isSet(object.storeCode) ? MsgStoreCode.fromJSON(object.storeCode) : undefined,
-      instantiateContract: isSet(object.instantiateContract) ? MsgInstantiateContract.fromJSON(object.instantiateContract) : undefined,
-      executeContract: isSet(object.executeContract) ? MsgExecuteContract.fromJSON(object.executeContract) : undefined
-    };
-  },
-
-  toJSON(message: GenesisState_GenMsgs): unknown {
-    const obj: any = {};
-    message.storeCode !== undefined && (obj.storeCode = message.storeCode ? MsgStoreCode.toJSON(message.storeCode) : undefined);
-    message.instantiateContract !== undefined && (obj.instantiateContract = message.instantiateContract ? MsgInstantiateContract.toJSON(message.instantiateContract) : undefined);
-    message.executeContract !== undefined && (obj.executeContract = message.executeContract ? MsgExecuteContract.toJSON(message.executeContract) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<GenesisState_GenMsgs>): GenesisState_GenMsgs {
@@ -316,24 +301,6 @@ export const Code = {
     return message;
   },
 
-  fromJSON(object: any): Code {
-    return {
-      codeId: isSet(object.codeId) ? Long.fromString(object.codeId) : Long.UZERO,
-      codeInfo: isSet(object.codeInfo) ? CodeInfo.fromJSON(object.codeInfo) : undefined,
-      codeBytes: isSet(object.codeBytes) ? bytesFromBase64(object.codeBytes) : new Uint8Array(),
-      pinned: isSet(object.pinned) ? Boolean(object.pinned) : false
-    };
-  },
-
-  toJSON(message: Code): unknown {
-    const obj: any = {};
-    message.codeId !== undefined && (obj.codeId = (message.codeId || Long.UZERO).toString());
-    message.codeInfo !== undefined && (obj.codeInfo = message.codeInfo ? CodeInfo.toJSON(message.codeInfo) : undefined);
-    message.codeBytes !== undefined && (obj.codeBytes = base64FromBytes(message.codeBytes !== undefined ? message.codeBytes : new Uint8Array()));
-    message.pinned !== undefined && (obj.pinned = message.pinned);
-    return obj;
-  },
-
   fromPartial(object: Partial<Code>): Code {
     const message = createBaseCode();
     message.codeId = object.codeId !== undefined && object.codeId !== null ? Long.fromValue(object.codeId) : Long.UZERO;
@@ -400,28 +367,6 @@ export const Contract = {
     return message;
   },
 
-  fromJSON(object: any): Contract {
-    return {
-      contractAddress: isSet(object.contractAddress) ? String(object.contractAddress) : "",
-      contractInfo: isSet(object.contractInfo) ? ContractInfo.fromJSON(object.contractInfo) : undefined,
-      contractState: Array.isArray(object?.contractState) ? object.contractState.map((e: any) => Model.fromJSON(e)) : []
-    };
-  },
-
-  toJSON(message: Contract): unknown {
-    const obj: any = {};
-    message.contractAddress !== undefined && (obj.contractAddress = message.contractAddress);
-    message.contractInfo !== undefined && (obj.contractInfo = message.contractInfo ? ContractInfo.toJSON(message.contractInfo) : undefined);
-
-    if (message.contractState) {
-      obj.contractState = message.contractState.map(e => e ? Model.toJSON(e) : undefined);
-    } else {
-      obj.contractState = [];
-    }
-
-    return obj;
-  },
-
   fromPartial(object: Partial<Contract>): Contract {
     const message = createBaseContract();
     message.contractAddress = object.contractAddress ?? "";
@@ -476,20 +421,6 @@ export const Sequence = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): Sequence {
-    return {
-      idKey: isSet(object.idKey) ? bytesFromBase64(object.idKey) : new Uint8Array(),
-      value: isSet(object.value) ? Long.fromString(object.value) : Long.UZERO
-    };
-  },
-
-  toJSON(message: Sequence): unknown {
-    const obj: any = {};
-    message.idKey !== undefined && (obj.idKey = base64FromBytes(message.idKey !== undefined ? message.idKey : new Uint8Array()));
-    message.value !== undefined && (obj.value = (message.value || Long.UZERO).toString());
-    return obj;
   },
 
   fromPartial(object: Partial<Sequence>): Sequence {

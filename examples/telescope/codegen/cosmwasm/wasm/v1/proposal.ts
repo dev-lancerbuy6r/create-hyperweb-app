@@ -1,171 +1,336 @@
-import { AccessConfig } from "./types";
-import { Coin } from "../../../cosmos/base/v1beta1/coin";
+import { AccessConfig, AccessConfigSDKType } from "./types";
+import { Coin, CoinSDKType } from "../../../cosmos/base/v1beta1/coin";
 import * as _m0 from "protobufjs/minimal";
-import { isSet, bytesFromBase64, base64FromBytes, Long } from "@osmonauts/helpers";
-
+import { Long } from "@osmonauts/helpers";
 /** StoreCodeProposal gov proposal content type to submit WASM code to the system */
+
 export interface StoreCodeProposal {
   /** Title is a short summary */
   title: string;
-
   /** Description is a human readable text */
+
   description: string;
-
   /** RunAs is the address that is passed to the contract's environment as sender */
+
   runAs: string;
-
   /** WASMByteCode can be raw or gzip compressed */
-  wasmByteCode: Uint8Array;
 
+  wasmByteCode: Uint8Array;
   /** InstantiatePermission to apply on contract creation, optional */
+
   instantiatePermission: AccessConfig | undefined;
 }
+/** StoreCodeProposal gov proposal content type to submit WASM code to the system */
 
+export interface StoreCodeProposalSDKType {
+  /** Title is a short summary */
+  title: string;
+  /** Description is a human readable text */
+
+  description: string;
+  /** RunAs is the address that is passed to the contract's environment as sender */
+
+  run_as: string;
+  /** WASMByteCode can be raw or gzip compressed */
+
+  wasm_byte_code: Uint8Array;
+  /** InstantiatePermission to apply on contract creation, optional */
+
+  instantiate_permission: AccessConfigSDKType | undefined;
+}
 /**
  * InstantiateContractProposal gov proposal content type to instantiate a
  * contract.
  */
+
 export interface InstantiateContractProposal {
   /** Title is a short summary */
   title: string;
-
   /** Description is a human readable text */
+
   description: string;
-
   /** RunAs is the address that is passed to the contract's environment as sender */
+
   runAs: string;
-
   /** Admin is an optional address that can execute migrations */
+
   admin: string;
-
   /** CodeID is the reference to the stored WASM code */
+
   codeId: Long;
-
   /** Label is optional metadata to be stored with a constract instance. */
+
   label: string;
-
   /** Msg json encoded message to be passed to the contract on instantiation */
-  msg: Uint8Array;
 
+  msg: Uint8Array;
   /** Funds coins that are transferred to the contract on instantiation */
+
   funds: Coin[];
 }
+/**
+ * InstantiateContractProposal gov proposal content type to instantiate a
+ * contract.
+ */
 
+export interface InstantiateContractProposalSDKType {
+  /** Title is a short summary */
+  title: string;
+  /** Description is a human readable text */
+
+  description: string;
+  /** RunAs is the address that is passed to the contract's environment as sender */
+
+  run_as: string;
+  /** Admin is an optional address that can execute migrations */
+
+  admin: string;
+  /** CodeID is the reference to the stored WASM code */
+
+  code_id: Long;
+  /** Label is optional metadata to be stored with a constract instance. */
+
+  label: string;
+  /** Msg json encoded message to be passed to the contract on instantiation */
+
+  msg: Uint8Array;
+  /** Funds coins that are transferred to the contract on instantiation */
+
+  funds: CoinSDKType[];
+}
 /** MigrateContractProposal gov proposal content type to migrate a contract. */
+
 export interface MigrateContractProposal {
   /** Title is a short summary */
   title: string;
-
   /** Description is a human readable text */
+
   description: string;
-
   /** Contract is the address of the smart contract */
+
   contract: string;
-
   /** CodeID references the new WASM codesudo */
-  codeId: Long;
 
+  codeId: Long;
   /** Msg json encoded message to be passed to the contract on migration */
+
   msg: Uint8Array;
 }
+/** MigrateContractProposal gov proposal content type to migrate a contract. */
 
+export interface MigrateContractProposalSDKType {
+  /** Title is a short summary */
+  title: string;
+  /** Description is a human readable text */
+
+  description: string;
+  /** Contract is the address of the smart contract */
+
+  contract: string;
+  /** CodeID references the new WASM codesudo */
+
+  code_id: Long;
+  /** Msg json encoded message to be passed to the contract on migration */
+
+  msg: Uint8Array;
+}
 /** SudoContractProposal gov proposal content type to call sudo on a contract. */
+
 export interface SudoContractProposal {
   /** Title is a short summary */
   title: string;
-
   /** Description is a human readable text */
+
   description: string;
-
   /** Contract is the address of the smart contract */
-  contract: string;
 
+  contract: string;
   /** Msg json encoded message to be passed to the contract as sudo */
+
   msg: Uint8Array;
 }
+/** SudoContractProposal gov proposal content type to call sudo on a contract. */
 
+export interface SudoContractProposalSDKType {
+  /** Title is a short summary */
+  title: string;
+  /** Description is a human readable text */
+
+  description: string;
+  /** Contract is the address of the smart contract */
+
+  contract: string;
+  /** Msg json encoded message to be passed to the contract as sudo */
+
+  msg: Uint8Array;
+}
 /**
  * ExecuteContractProposal gov proposal content type to call execute on a
  * contract.
  */
+
 export interface ExecuteContractProposal {
   /** Title is a short summary */
   title: string;
-
   /** Description is a human readable text */
+
   description: string;
-
   /** RunAs is the address that is passed to the contract's environment as sender */
+
   runAs: string;
-
   /** Contract is the address of the smart contract */
+
   contract: string;
-
   /** Msg json encoded message to be passed to the contract as execute */
-  msg: Uint8Array;
 
+  msg: Uint8Array;
   /** Funds coins that are transferred to the contract on instantiation */
+
   funds: Coin[];
 }
+/**
+ * ExecuteContractProposal gov proposal content type to call execute on a
+ * contract.
+ */
 
+export interface ExecuteContractProposalSDKType {
+  /** Title is a short summary */
+  title: string;
+  /** Description is a human readable text */
+
+  description: string;
+  /** RunAs is the address that is passed to the contract's environment as sender */
+
+  run_as: string;
+  /** Contract is the address of the smart contract */
+
+  contract: string;
+  /** Msg json encoded message to be passed to the contract as execute */
+
+  msg: Uint8Array;
+  /** Funds coins that are transferred to the contract on instantiation */
+
+  funds: CoinSDKType[];
+}
 /** UpdateAdminProposal gov proposal content type to set an admin for a contract. */
+
 export interface UpdateAdminProposal {
   /** Title is a short summary */
   title: string;
-
   /** Description is a human readable text */
+
   description: string;
-
   /** NewAdmin address to be set */
-  newAdmin: string;
 
+  newAdmin: string;
   /** Contract is the address of the smart contract */
+
   contract: string;
 }
+/** UpdateAdminProposal gov proposal content type to set an admin for a contract. */
 
+export interface UpdateAdminProposalSDKType {
+  /** Title is a short summary */
+  title: string;
+  /** Description is a human readable text */
+
+  description: string;
+  /** NewAdmin address to be set */
+
+  new_admin: string;
+  /** Contract is the address of the smart contract */
+
+  contract: string;
+}
 /**
  * ClearAdminProposal gov proposal content type to clear the admin of a
  * contract.
  */
+
 export interface ClearAdminProposal {
   /** Title is a short summary */
   title: string;
-
   /** Description is a human readable text */
-  description: string;
 
+  description: string;
   /** Contract is the address of the smart contract */
+
   contract: string;
 }
+/**
+ * ClearAdminProposal gov proposal content type to clear the admin of a
+ * contract.
+ */
 
+export interface ClearAdminProposalSDKType {
+  /** Title is a short summary */
+  title: string;
+  /** Description is a human readable text */
+
+  description: string;
+  /** Contract is the address of the smart contract */
+
+  contract: string;
+}
 /**
  * PinCodesProposal gov proposal content type to pin a set of code ids in the
  * wasmvm cache.
  */
+
 export interface PinCodesProposal {
   /** Title is a short summary */
   title: string;
-
   /** Description is a human readable text */
-  description: string;
 
+  description: string;
   /** CodeIDs references the new WASM codes */
+
   codeIds: Long[];
 }
+/**
+ * PinCodesProposal gov proposal content type to pin a set of code ids in the
+ * wasmvm cache.
+ */
 
+export interface PinCodesProposalSDKType {
+  /** Title is a short summary */
+  title: string;
+  /** Description is a human readable text */
+
+  description: string;
+  /** CodeIDs references the new WASM codes */
+
+  code_ids: Long[];
+}
 /**
  * UnpinCodesProposal gov proposal content type to unpin a set of code ids in
  * the wasmvm cache.
  */
+
 export interface UnpinCodesProposal {
   /** Title is a short summary */
   title: string;
-
   /** Description is a human readable text */
-  description: string;
 
+  description: string;
   /** CodeIDs references the WASM codes */
+
   codeIds: Long[];
+}
+/**
+ * UnpinCodesProposal gov proposal content type to unpin a set of code ids in
+ * the wasmvm cache.
+ */
+
+export interface UnpinCodesProposalSDKType {
+  /** Title is a short summary */
+  title: string;
+  /** Description is a human readable text */
+
+  description: string;
+  /** CodeIDs references the WASM codes */
+
+  code_ids: Long[];
 }
 
 function createBaseStoreCodeProposal(): StoreCodeProposal {
@@ -239,26 +404,6 @@ export const StoreCodeProposal = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): StoreCodeProposal {
-    return {
-      title: isSet(object.title) ? String(object.title) : "",
-      description: isSet(object.description) ? String(object.description) : "",
-      runAs: isSet(object.runAs) ? String(object.runAs) : "",
-      wasmByteCode: isSet(object.wasmByteCode) ? bytesFromBase64(object.wasmByteCode) : new Uint8Array(),
-      instantiatePermission: isSet(object.instantiatePermission) ? AccessConfig.fromJSON(object.instantiatePermission) : undefined
-    };
-  },
-
-  toJSON(message: StoreCodeProposal): unknown {
-    const obj: any = {};
-    message.title !== undefined && (obj.title = message.title);
-    message.description !== undefined && (obj.description = message.description);
-    message.runAs !== undefined && (obj.runAs = message.runAs);
-    message.wasmByteCode !== undefined && (obj.wasmByteCode = base64FromBytes(message.wasmByteCode !== undefined ? message.wasmByteCode : new Uint8Array()));
-    message.instantiatePermission !== undefined && (obj.instantiatePermission = message.instantiatePermission ? AccessConfig.toJSON(message.instantiatePermission) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<StoreCodeProposal>): StoreCodeProposal {
@@ -373,38 +518,6 @@ export const InstantiateContractProposal = {
     return message;
   },
 
-  fromJSON(object: any): InstantiateContractProposal {
-    return {
-      title: isSet(object.title) ? String(object.title) : "",
-      description: isSet(object.description) ? String(object.description) : "",
-      runAs: isSet(object.runAs) ? String(object.runAs) : "",
-      admin: isSet(object.admin) ? String(object.admin) : "",
-      codeId: isSet(object.codeId) ? Long.fromString(object.codeId) : Long.UZERO,
-      label: isSet(object.label) ? String(object.label) : "",
-      msg: isSet(object.msg) ? bytesFromBase64(object.msg) : new Uint8Array(),
-      funds: Array.isArray(object?.funds) ? object.funds.map((e: any) => Coin.fromJSON(e)) : []
-    };
-  },
-
-  toJSON(message: InstantiateContractProposal): unknown {
-    const obj: any = {};
-    message.title !== undefined && (obj.title = message.title);
-    message.description !== undefined && (obj.description = message.description);
-    message.runAs !== undefined && (obj.runAs = message.runAs);
-    message.admin !== undefined && (obj.admin = message.admin);
-    message.codeId !== undefined && (obj.codeId = (message.codeId || Long.UZERO).toString());
-    message.label !== undefined && (obj.label = message.label);
-    message.msg !== undefined && (obj.msg = base64FromBytes(message.msg !== undefined ? message.msg : new Uint8Array()));
-
-    if (message.funds) {
-      obj.funds = message.funds.map(e => e ? Coin.toJSON(e) : undefined);
-    } else {
-      obj.funds = [];
-    }
-
-    return obj;
-  },
-
   fromPartial(object: Partial<InstantiateContractProposal>): InstantiateContractProposal {
     const message = createBaseInstantiateContractProposal();
     message.title = object.title ?? "";
@@ -493,26 +606,6 @@ export const MigrateContractProposal = {
     return message;
   },
 
-  fromJSON(object: any): MigrateContractProposal {
-    return {
-      title: isSet(object.title) ? String(object.title) : "",
-      description: isSet(object.description) ? String(object.description) : "",
-      contract: isSet(object.contract) ? String(object.contract) : "",
-      codeId: isSet(object.codeId) ? Long.fromString(object.codeId) : Long.UZERO,
-      msg: isSet(object.msg) ? bytesFromBase64(object.msg) : new Uint8Array()
-    };
-  },
-
-  toJSON(message: MigrateContractProposal): unknown {
-    const obj: any = {};
-    message.title !== undefined && (obj.title = message.title);
-    message.description !== undefined && (obj.description = message.description);
-    message.contract !== undefined && (obj.contract = message.contract);
-    message.codeId !== undefined && (obj.codeId = (message.codeId || Long.UZERO).toString());
-    message.msg !== undefined && (obj.msg = base64FromBytes(message.msg !== undefined ? message.msg : new Uint8Array()));
-    return obj;
-  },
-
   fromPartial(object: Partial<MigrateContractProposal>): MigrateContractProposal {
     const message = createBaseMigrateContractProposal();
     message.title = object.title ?? "";
@@ -587,24 +680,6 @@ export const SudoContractProposal = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): SudoContractProposal {
-    return {
-      title: isSet(object.title) ? String(object.title) : "",
-      description: isSet(object.description) ? String(object.description) : "",
-      contract: isSet(object.contract) ? String(object.contract) : "",
-      msg: isSet(object.msg) ? bytesFromBase64(object.msg) : new Uint8Array()
-    };
-  },
-
-  toJSON(message: SudoContractProposal): unknown {
-    const obj: any = {};
-    message.title !== undefined && (obj.title = message.title);
-    message.description !== undefined && (obj.description = message.description);
-    message.contract !== undefined && (obj.contract = message.contract);
-    message.msg !== undefined && (obj.msg = base64FromBytes(message.msg !== undefined ? message.msg : new Uint8Array()));
-    return obj;
   },
 
   fromPartial(object: Partial<SudoContractProposal>): SudoContractProposal {
@@ -700,34 +775,6 @@ export const ExecuteContractProposal = {
     return message;
   },
 
-  fromJSON(object: any): ExecuteContractProposal {
-    return {
-      title: isSet(object.title) ? String(object.title) : "",
-      description: isSet(object.description) ? String(object.description) : "",
-      runAs: isSet(object.runAs) ? String(object.runAs) : "",
-      contract: isSet(object.contract) ? String(object.contract) : "",
-      msg: isSet(object.msg) ? bytesFromBase64(object.msg) : new Uint8Array(),
-      funds: Array.isArray(object?.funds) ? object.funds.map((e: any) => Coin.fromJSON(e)) : []
-    };
-  },
-
-  toJSON(message: ExecuteContractProposal): unknown {
-    const obj: any = {};
-    message.title !== undefined && (obj.title = message.title);
-    message.description !== undefined && (obj.description = message.description);
-    message.runAs !== undefined && (obj.runAs = message.runAs);
-    message.contract !== undefined && (obj.contract = message.contract);
-    message.msg !== undefined && (obj.msg = base64FromBytes(message.msg !== undefined ? message.msg : new Uint8Array()));
-
-    if (message.funds) {
-      obj.funds = message.funds.map(e => e ? Coin.toJSON(e) : undefined);
-    } else {
-      obj.funds = [];
-    }
-
-    return obj;
-  },
-
   fromPartial(object: Partial<ExecuteContractProposal>): ExecuteContractProposal {
     const message = createBaseExecuteContractProposal();
     message.title = object.title ?? "";
@@ -805,24 +852,6 @@ export const UpdateAdminProposal = {
     return message;
   },
 
-  fromJSON(object: any): UpdateAdminProposal {
-    return {
-      title: isSet(object.title) ? String(object.title) : "",
-      description: isSet(object.description) ? String(object.description) : "",
-      newAdmin: isSet(object.newAdmin) ? String(object.newAdmin) : "",
-      contract: isSet(object.contract) ? String(object.contract) : ""
-    };
-  },
-
-  toJSON(message: UpdateAdminProposal): unknown {
-    const obj: any = {};
-    message.title !== undefined && (obj.title = message.title);
-    message.description !== undefined && (obj.description = message.description);
-    message.newAdmin !== undefined && (obj.newAdmin = message.newAdmin);
-    message.contract !== undefined && (obj.contract = message.contract);
-    return obj;
-  },
-
   fromPartial(object: Partial<UpdateAdminProposal>): UpdateAdminProposal {
     const message = createBaseUpdateAdminProposal();
     message.title = object.title ?? "";
@@ -887,22 +916,6 @@ export const ClearAdminProposal = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): ClearAdminProposal {
-    return {
-      title: isSet(object.title) ? String(object.title) : "",
-      description: isSet(object.description) ? String(object.description) : "",
-      contract: isSet(object.contract) ? String(object.contract) : ""
-    };
-  },
-
-  toJSON(message: ClearAdminProposal): unknown {
-    const obj: any = {};
-    message.title !== undefined && (obj.title = message.title);
-    message.description !== undefined && (obj.description = message.description);
-    message.contract !== undefined && (obj.contract = message.contract);
-    return obj;
   },
 
   fromPartial(object: Partial<ClearAdminProposal>): ClearAdminProposal {
@@ -982,28 +995,6 @@ export const PinCodesProposal = {
     return message;
   },
 
-  fromJSON(object: any): PinCodesProposal {
-    return {
-      title: isSet(object.title) ? String(object.title) : "",
-      description: isSet(object.description) ? String(object.description) : "",
-      codeIds: Array.isArray(object?.codeIds) ? object.codeIds.map((e: any) => Long.fromString(e)) : []
-    };
-  },
-
-  toJSON(message: PinCodesProposal): unknown {
-    const obj: any = {};
-    message.title !== undefined && (obj.title = message.title);
-    message.description !== undefined && (obj.description = message.description);
-
-    if (message.codeIds) {
-      obj.codeIds = message.codeIds.map(e => (e || Long.UZERO).toString());
-    } else {
-      obj.codeIds = [];
-    }
-
-    return obj;
-  },
-
   fromPartial(object: Partial<PinCodesProposal>): PinCodesProposal {
     const message = createBasePinCodesProposal();
     message.title = object.title ?? "";
@@ -1079,28 +1070,6 @@ export const UnpinCodesProposal = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): UnpinCodesProposal {
-    return {
-      title: isSet(object.title) ? String(object.title) : "",
-      description: isSet(object.description) ? String(object.description) : "",
-      codeIds: Array.isArray(object?.codeIds) ? object.codeIds.map((e: any) => Long.fromString(e)) : []
-    };
-  },
-
-  toJSON(message: UnpinCodesProposal): unknown {
-    const obj: any = {};
-    message.title !== undefined && (obj.title = message.title);
-    message.description !== undefined && (obj.description = message.description);
-
-    if (message.codeIds) {
-      obj.codeIds = message.codeIds.map(e => (e || Long.UZERO).toString());
-    } else {
-      obj.codeIds = [];
-    }
-
-    return obj;
   },
 
   fromPartial(object: Partial<UnpinCodesProposal>): UnpinCodesProposal {

@@ -1,41 +1,77 @@
-import { GroupInfo, GroupMember, GroupPolicyInfo, Proposal, Vote } from "./types";
+import { GroupInfo, GroupInfoSDKType, GroupMember, GroupMemberSDKType, GroupPolicyInfo, GroupPolicyInfoSDKType, Proposal, ProposalSDKType, Vote, VoteSDKType } from "./types";
 import * as _m0 from "protobufjs/minimal";
-import { Long, isSet } from "@osmonauts/helpers";
-
+import { Long } from "@osmonauts/helpers";
 /** GenesisState defines the group module's genesis state. */
+
 export interface GenesisState {
   /**
    * group_seq is the group table orm.Sequence,
    * it is used to get the next group ID.
    */
   groupSeq: Long;
-
   /** groups is the list of groups info. */
+
   groups: GroupInfo[];
-
   /** group_members is the list of groups members. */
-  groupMembers: GroupMember[];
 
+  groupMembers: GroupMember[];
   /**
    * group_policy_seq is the group policy table orm.Sequence,
    * it is used to generate the next group policy account address.
    */
+
   groupPolicySeq: Long;
-
   /** group_policies is the list of group policies info. */
-  groupPolicies: GroupPolicyInfo[];
 
+  groupPolicies: GroupPolicyInfo[];
   /**
    * proposal_seq is the proposal table orm.Sequence,
    * it is used to get the next proposal ID.
    */
+
   proposalSeq: Long;
-
   /** proposals is the list of proposals. */
-  proposals: Proposal[];
 
+  proposals: Proposal[];
   /** votes is the list of votes. */
+
   votes: Vote[];
+}
+/** GenesisState defines the group module's genesis state. */
+
+export interface GenesisStateSDKType {
+  /**
+   * group_seq is the group table orm.Sequence,
+   * it is used to get the next group ID.
+   */
+  group_seq: Long;
+  /** groups is the list of groups info. */
+
+  groups: GroupInfoSDKType[];
+  /** group_members is the list of groups members. */
+
+  group_members: GroupMemberSDKType[];
+  /**
+   * group_policy_seq is the group policy table orm.Sequence,
+   * it is used to generate the next group policy account address.
+   */
+
+  group_policy_seq: Long;
+  /** group_policies is the list of group policies info. */
+
+  group_policies: GroupPolicyInfoSDKType[];
+  /**
+   * proposal_seq is the proposal table orm.Sequence,
+   * it is used to get the next proposal ID.
+   */
+
+  proposal_seq: Long;
+  /** proposals is the list of proposals. */
+
+  proposals: ProposalSDKType[];
+  /** votes is the list of votes. */
+
+  votes: VoteSDKType[];
 }
 
 function createBaseGenesisState(): GenesisState {
@@ -136,60 +172,6 @@ export const GenesisState = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): GenesisState {
-    return {
-      groupSeq: isSet(object.groupSeq) ? Long.fromString(object.groupSeq) : Long.UZERO,
-      groups: Array.isArray(object?.groups) ? object.groups.map((e: any) => GroupInfo.fromJSON(e)) : [],
-      groupMembers: Array.isArray(object?.groupMembers) ? object.groupMembers.map((e: any) => GroupMember.fromJSON(e)) : [],
-      groupPolicySeq: isSet(object.groupPolicySeq) ? Long.fromString(object.groupPolicySeq) : Long.UZERO,
-      groupPolicies: Array.isArray(object?.groupPolicies) ? object.groupPolicies.map((e: any) => GroupPolicyInfo.fromJSON(e)) : [],
-      proposalSeq: isSet(object.proposalSeq) ? Long.fromString(object.proposalSeq) : Long.UZERO,
-      proposals: Array.isArray(object?.proposals) ? object.proposals.map((e: any) => Proposal.fromJSON(e)) : [],
-      votes: Array.isArray(object?.votes) ? object.votes.map((e: any) => Vote.fromJSON(e)) : []
-    };
-  },
-
-  toJSON(message: GenesisState): unknown {
-    const obj: any = {};
-    message.groupSeq !== undefined && (obj.groupSeq = (message.groupSeq || Long.UZERO).toString());
-
-    if (message.groups) {
-      obj.groups = message.groups.map(e => e ? GroupInfo.toJSON(e) : undefined);
-    } else {
-      obj.groups = [];
-    }
-
-    if (message.groupMembers) {
-      obj.groupMembers = message.groupMembers.map(e => e ? GroupMember.toJSON(e) : undefined);
-    } else {
-      obj.groupMembers = [];
-    }
-
-    message.groupPolicySeq !== undefined && (obj.groupPolicySeq = (message.groupPolicySeq || Long.UZERO).toString());
-
-    if (message.groupPolicies) {
-      obj.groupPolicies = message.groupPolicies.map(e => e ? GroupPolicyInfo.toJSON(e) : undefined);
-    } else {
-      obj.groupPolicies = [];
-    }
-
-    message.proposalSeq !== undefined && (obj.proposalSeq = (message.proposalSeq || Long.UZERO).toString());
-
-    if (message.proposals) {
-      obj.proposals = message.proposals.map(e => e ? Proposal.toJSON(e) : undefined);
-    } else {
-      obj.proposals = [];
-    }
-
-    if (message.votes) {
-      obj.votes = message.votes.map(e => e ? Vote.toJSON(e) : undefined);
-    } else {
-      obj.votes = [];
-    }
-
-    return obj;
   },
 
   fromPartial(object: Partial<GenesisState>): GenesisState {

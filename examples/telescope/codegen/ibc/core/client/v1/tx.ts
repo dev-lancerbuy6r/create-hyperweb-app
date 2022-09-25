@@ -1,93 +1,179 @@
-import { Any } from "../../../../google/protobuf/any";
+import { Any, AnySDKType } from "../../../../google/protobuf/any";
 import * as _m0 from "protobufjs/minimal";
-import { isSet, bytesFromBase64, base64FromBytes } from "@osmonauts/helpers";
-
 /** MsgCreateClient defines a message to create an IBC client */
+
 export interface MsgCreateClient {
   /** light client state */
   clientState: Any | undefined;
-
   /**
    * consensus state associated with the client that corresponds to a given
    * height.
    */
-  consensusState: Any | undefined;
 
+  consensusState: Any | undefined;
   /** signer address */
+
   signer: string;
 }
+/** MsgCreateClient defines a message to create an IBC client */
 
+export interface MsgCreateClientSDKType {
+  /** light client state */
+  client_state: AnySDKType | undefined;
+  /**
+   * consensus state associated with the client that corresponds to a given
+   * height.
+   */
+
+  consensus_state: AnySDKType | undefined;
+  /** signer address */
+
+  signer: string;
+}
 /** MsgCreateClientResponse defines the Msg/CreateClient response type. */
-export interface MsgCreateClientResponse {}
 
+export interface MsgCreateClientResponse {}
+/** MsgCreateClientResponse defines the Msg/CreateClient response type. */
+
+export interface MsgCreateClientResponseSDKType {}
 /**
  * MsgUpdateClient defines an sdk.Msg to update a IBC client state using
  * the given header.
  */
+
 export interface MsgUpdateClient {
   /** client unique identifier */
   clientId: string;
-
   /** header to update the light client */
-  header: Any | undefined;
 
+  header: Any | undefined;
   /** signer address */
+
   signer: string;
 }
+/**
+ * MsgUpdateClient defines an sdk.Msg to update a IBC client state using
+ * the given header.
+ */
 
+export interface MsgUpdateClientSDKType {
+  /** client unique identifier */
+  client_id: string;
+  /** header to update the light client */
+
+  header: AnySDKType | undefined;
+  /** signer address */
+
+  signer: string;
+}
 /** MsgUpdateClientResponse defines the Msg/UpdateClient response type. */
-export interface MsgUpdateClientResponse {}
 
+export interface MsgUpdateClientResponse {}
+/** MsgUpdateClientResponse defines the Msg/UpdateClient response type. */
+
+export interface MsgUpdateClientResponseSDKType {}
 /**
  * MsgUpgradeClient defines an sdk.Msg to upgrade an IBC client to a new client
  * state
  */
+
 export interface MsgUpgradeClient {
   /** client unique identifier */
   clientId: string;
-
   /** upgraded client state */
-  clientState: Any | undefined;
 
+  clientState: Any | undefined;
   /**
    * upgraded consensus state, only contains enough information to serve as a
    * basis of trust in update logic
    */
+
   consensusState: Any | undefined;
-
   /** proof that old chain committed to new client */
+
   proofUpgradeClient: Uint8Array;
-
   /** proof that old chain committed to new consensus state */
-  proofUpgradeConsensusState: Uint8Array;
 
+  proofUpgradeConsensusState: Uint8Array;
   /** signer address */
+
   signer: string;
 }
+/**
+ * MsgUpgradeClient defines an sdk.Msg to upgrade an IBC client to a new client
+ * state
+ */
 
+export interface MsgUpgradeClientSDKType {
+  /** client unique identifier */
+  client_id: string;
+  /** upgraded client state */
+
+  client_state: AnySDKType | undefined;
+  /**
+   * upgraded consensus state, only contains enough information to serve as a
+   * basis of trust in update logic
+   */
+
+  consensus_state: AnySDKType | undefined;
+  /** proof that old chain committed to new client */
+
+  proof_upgrade_client: Uint8Array;
+  /** proof that old chain committed to new consensus state */
+
+  proof_upgrade_consensus_state: Uint8Array;
+  /** signer address */
+
+  signer: string;
+}
 /** MsgUpgradeClientResponse defines the Msg/UpgradeClient response type. */
-export interface MsgUpgradeClientResponse {}
 
+export interface MsgUpgradeClientResponse {}
+/** MsgUpgradeClientResponse defines the Msg/UpgradeClient response type. */
+
+export interface MsgUpgradeClientResponseSDKType {}
 /**
  * MsgSubmitMisbehaviour defines an sdk.Msg type that submits Evidence for
  * light client misbehaviour.
  */
+
 export interface MsgSubmitMisbehaviour {
   /** client unique identifier */
   clientId: string;
-
   /** misbehaviour used for freezing the light client */
-  misbehaviour: Any | undefined;
 
+  misbehaviour: Any | undefined;
   /** signer address */
+
   signer: string;
 }
+/**
+ * MsgSubmitMisbehaviour defines an sdk.Msg type that submits Evidence for
+ * light client misbehaviour.
+ */
 
+export interface MsgSubmitMisbehaviourSDKType {
+  /** client unique identifier */
+  client_id: string;
+  /** misbehaviour used for freezing the light client */
+
+  misbehaviour: AnySDKType | undefined;
+  /** signer address */
+
+  signer: string;
+}
 /**
  * MsgSubmitMisbehaviourResponse defines the Msg/SubmitMisbehaviour response
  * type.
  */
+
 export interface MsgSubmitMisbehaviourResponse {}
+/**
+ * MsgSubmitMisbehaviourResponse defines the Msg/SubmitMisbehaviour response
+ * type.
+ */
+
+export interface MsgSubmitMisbehaviourResponseSDKType {}
 
 function createBaseMsgCreateClient(): MsgCreateClient {
   return {
@@ -144,22 +230,6 @@ export const MsgCreateClient = {
     return message;
   },
 
-  fromJSON(object: any): MsgCreateClient {
-    return {
-      clientState: isSet(object.clientState) ? Any.fromJSON(object.clientState) : undefined,
-      consensusState: isSet(object.consensusState) ? Any.fromJSON(object.consensusState) : undefined,
-      signer: isSet(object.signer) ? String(object.signer) : ""
-    };
-  },
-
-  toJSON(message: MsgCreateClient): unknown {
-    const obj: any = {};
-    message.clientState !== undefined && (obj.clientState = message.clientState ? Any.toJSON(message.clientState) : undefined);
-    message.consensusState !== undefined && (obj.consensusState = message.consensusState ? Any.toJSON(message.consensusState) : undefined);
-    message.signer !== undefined && (obj.signer = message.signer);
-    return obj;
-  },
-
   fromPartial(object: Partial<MsgCreateClient>): MsgCreateClient {
     const message = createBaseMsgCreateClient();
     message.clientState = object.clientState !== undefined && object.clientState !== null ? Any.fromPartial(object.clientState) : undefined;
@@ -179,7 +249,7 @@ export const MsgCreateClientResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): MsgCreateClientResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): MsgCreateClientResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseMsgCreateClientResponse();
@@ -195,15 +265,6 @@ export const MsgCreateClientResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(_: any): MsgCreateClientResponse {
-    return {};
-  },
-
-  toJSON(_: MsgCreateClientResponse): unknown {
-    const obj: any = {};
-    return obj;
   },
 
   fromPartial(_: Partial<MsgCreateClientResponse>): MsgCreateClientResponse {
@@ -268,22 +329,6 @@ export const MsgUpdateClient = {
     return message;
   },
 
-  fromJSON(object: any): MsgUpdateClient {
-    return {
-      clientId: isSet(object.clientId) ? String(object.clientId) : "",
-      header: isSet(object.header) ? Any.fromJSON(object.header) : undefined,
-      signer: isSet(object.signer) ? String(object.signer) : ""
-    };
-  },
-
-  toJSON(message: MsgUpdateClient): unknown {
-    const obj: any = {};
-    message.clientId !== undefined && (obj.clientId = message.clientId);
-    message.header !== undefined && (obj.header = message.header ? Any.toJSON(message.header) : undefined);
-    message.signer !== undefined && (obj.signer = message.signer);
-    return obj;
-  },
-
   fromPartial(object: Partial<MsgUpdateClient>): MsgUpdateClient {
     const message = createBaseMsgUpdateClient();
     message.clientId = object.clientId ?? "";
@@ -303,7 +348,7 @@ export const MsgUpdateClientResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): MsgUpdateClientResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): MsgUpdateClientResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseMsgUpdateClientResponse();
@@ -319,15 +364,6 @@ export const MsgUpdateClientResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(_: any): MsgUpdateClientResponse {
-    return {};
-  },
-
-  toJSON(_: MsgUpdateClientResponse): unknown {
-    const obj: any = {};
-    return obj;
   },
 
   fromPartial(_: Partial<MsgUpdateClientResponse>): MsgUpdateClientResponse {
@@ -419,28 +455,6 @@ export const MsgUpgradeClient = {
     return message;
   },
 
-  fromJSON(object: any): MsgUpgradeClient {
-    return {
-      clientId: isSet(object.clientId) ? String(object.clientId) : "",
-      clientState: isSet(object.clientState) ? Any.fromJSON(object.clientState) : undefined,
-      consensusState: isSet(object.consensusState) ? Any.fromJSON(object.consensusState) : undefined,
-      proofUpgradeClient: isSet(object.proofUpgradeClient) ? bytesFromBase64(object.proofUpgradeClient) : new Uint8Array(),
-      proofUpgradeConsensusState: isSet(object.proofUpgradeConsensusState) ? bytesFromBase64(object.proofUpgradeConsensusState) : new Uint8Array(),
-      signer: isSet(object.signer) ? String(object.signer) : ""
-    };
-  },
-
-  toJSON(message: MsgUpgradeClient): unknown {
-    const obj: any = {};
-    message.clientId !== undefined && (obj.clientId = message.clientId);
-    message.clientState !== undefined && (obj.clientState = message.clientState ? Any.toJSON(message.clientState) : undefined);
-    message.consensusState !== undefined && (obj.consensusState = message.consensusState ? Any.toJSON(message.consensusState) : undefined);
-    message.proofUpgradeClient !== undefined && (obj.proofUpgradeClient = base64FromBytes(message.proofUpgradeClient !== undefined ? message.proofUpgradeClient : new Uint8Array()));
-    message.proofUpgradeConsensusState !== undefined && (obj.proofUpgradeConsensusState = base64FromBytes(message.proofUpgradeConsensusState !== undefined ? message.proofUpgradeConsensusState : new Uint8Array()));
-    message.signer !== undefined && (obj.signer = message.signer);
-    return obj;
-  },
-
   fromPartial(object: Partial<MsgUpgradeClient>): MsgUpgradeClient {
     const message = createBaseMsgUpgradeClient();
     message.clientId = object.clientId ?? "";
@@ -463,7 +477,7 @@ export const MsgUpgradeClientResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): MsgUpgradeClientResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): MsgUpgradeClientResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseMsgUpgradeClientResponse();
@@ -479,15 +493,6 @@ export const MsgUpgradeClientResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(_: any): MsgUpgradeClientResponse {
-    return {};
-  },
-
-  toJSON(_: MsgUpgradeClientResponse): unknown {
-    const obj: any = {};
-    return obj;
   },
 
   fromPartial(_: Partial<MsgUpgradeClientResponse>): MsgUpgradeClientResponse {
@@ -552,22 +557,6 @@ export const MsgSubmitMisbehaviour = {
     return message;
   },
 
-  fromJSON(object: any): MsgSubmitMisbehaviour {
-    return {
-      clientId: isSet(object.clientId) ? String(object.clientId) : "",
-      misbehaviour: isSet(object.misbehaviour) ? Any.fromJSON(object.misbehaviour) : undefined,
-      signer: isSet(object.signer) ? String(object.signer) : ""
-    };
-  },
-
-  toJSON(message: MsgSubmitMisbehaviour): unknown {
-    const obj: any = {};
-    message.clientId !== undefined && (obj.clientId = message.clientId);
-    message.misbehaviour !== undefined && (obj.misbehaviour = message.misbehaviour ? Any.toJSON(message.misbehaviour) : undefined);
-    message.signer !== undefined && (obj.signer = message.signer);
-    return obj;
-  },
-
   fromPartial(object: Partial<MsgSubmitMisbehaviour>): MsgSubmitMisbehaviour {
     const message = createBaseMsgSubmitMisbehaviour();
     message.clientId = object.clientId ?? "";
@@ -587,7 +576,7 @@ export const MsgSubmitMisbehaviourResponse = {
     return writer;
   },
 
-  decode(input: _m0.Reader | Uint8Array, length?: number): MsgSubmitMisbehaviourResponse {
+  decode(input: _m0.Reader | Uint8Array, length?: number): MsgSubmitMisbehaviourResponseSDKType {
     const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
     let end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseMsgSubmitMisbehaviourResponse();
@@ -603,15 +592,6 @@ export const MsgSubmitMisbehaviourResponse = {
     }
 
     return message;
-  },
-
-  fromJSON(_: any): MsgSubmitMisbehaviourResponse {
-    return {};
-  },
-
-  toJSON(_: MsgSubmitMisbehaviourResponse): unknown {
-    const obj: any = {};
-    return obj;
   },
 
   fromPartial(_: Partial<MsgSubmitMisbehaviourResponse>): MsgSubmitMisbehaviourResponse {

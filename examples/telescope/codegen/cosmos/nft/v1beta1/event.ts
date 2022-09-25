@@ -1,24 +1,45 @@
 import * as _m0 from "protobufjs/minimal";
-import { isSet } from "@osmonauts/helpers";
-
 /** EventSend is emitted on Msg/Send */
+
 export interface EventSend {
   classId: string;
   id: string;
   sender: string;
   receiver: string;
 }
+/** EventSend is emitted on Msg/Send */
 
+export interface EventSendSDKType {
+  class_id: string;
+  id: string;
+  sender: string;
+  receiver: string;
+}
 /** EventMint is emitted on Mint */
+
 export interface EventMint {
   classId: string;
   id: string;
   owner: string;
 }
+/** EventMint is emitted on Mint */
 
+export interface EventMintSDKType {
+  class_id: string;
+  id: string;
+  owner: string;
+}
 /** EventBurn is emitted on Burn */
+
 export interface EventBurn {
   classId: string;
+  id: string;
+  owner: string;
+}
+/** EventBurn is emitted on Burn */
+
+export interface EventBurnSDKType {
+  class_id: string;
   id: string;
   owner: string;
 }
@@ -87,24 +108,6 @@ export const EventSend = {
     return message;
   },
 
-  fromJSON(object: any): EventSend {
-    return {
-      classId: isSet(object.classId) ? String(object.classId) : "",
-      id: isSet(object.id) ? String(object.id) : "",
-      sender: isSet(object.sender) ? String(object.sender) : "",
-      receiver: isSet(object.receiver) ? String(object.receiver) : ""
-    };
-  },
-
-  toJSON(message: EventSend): unknown {
-    const obj: any = {};
-    message.classId !== undefined && (obj.classId = message.classId);
-    message.id !== undefined && (obj.id = message.id);
-    message.sender !== undefined && (obj.sender = message.sender);
-    message.receiver !== undefined && (obj.receiver = message.receiver);
-    return obj;
-  },
-
   fromPartial(object: Partial<EventSend>): EventSend {
     const message = createBaseEventSend();
     message.classId = object.classId ?? "";
@@ -171,22 +174,6 @@ export const EventMint = {
     return message;
   },
 
-  fromJSON(object: any): EventMint {
-    return {
-      classId: isSet(object.classId) ? String(object.classId) : "",
-      id: isSet(object.id) ? String(object.id) : "",
-      owner: isSet(object.owner) ? String(object.owner) : ""
-    };
-  },
-
-  toJSON(message: EventMint): unknown {
-    const obj: any = {};
-    message.classId !== undefined && (obj.classId = message.classId);
-    message.id !== undefined && (obj.id = message.id);
-    message.owner !== undefined && (obj.owner = message.owner);
-    return obj;
-  },
-
   fromPartial(object: Partial<EventMint>): EventMint {
     const message = createBaseEventMint();
     message.classId = object.classId ?? "";
@@ -250,22 +237,6 @@ export const EventBurn = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): EventBurn {
-    return {
-      classId: isSet(object.classId) ? String(object.classId) : "",
-      id: isSet(object.id) ? String(object.id) : "",
-      owner: isSet(object.owner) ? String(object.owner) : ""
-    };
-  },
-
-  toJSON(message: EventBurn): unknown {
-    const obj: any = {};
-    message.classId !== undefined && (obj.classId = message.classId);
-    message.id !== undefined && (obj.id = message.id);
-    message.owner !== undefined && (obj.owner = message.owner);
-    return obj;
   },
 
   fromPartial(object: Partial<EventBurn>): EventBurn {

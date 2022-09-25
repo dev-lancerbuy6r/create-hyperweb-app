@@ -1,41 +1,45 @@
 import '../styles/globals.css';
 import type { AppProps } from 'next/app';
-import { GasPrice } from '@cosmjs/stargate';
+import { WalletProvider } from '@cosmos-kit/react';
 import { ChakraProvider } from '@chakra-ui/react';
 import { defaultTheme } from '../config';
-import { ChainInfoID } from '@cosmos-kit/types';
-import { WalletManagerProvider } from '@cosmos-kit/react';
+import { wallets } from '@cosmos-kit/config';
+import { chains } from 'chain-registry';
+import { getSigningCosmosClientOptions } from '../codegen';
 
-const LOCAL_STORAGE_KEY = 'connectedWalletId';
+import { SignerOptions } from '@cosmos-kit/core';
+import { Chain } from '@chain-registry/types';
+import { GasPrice } from '@cosmjs/stargate';
 
 function MyApp({ Component, pageProps }: AppProps) {
+  const signerOptions: SignerOptions = {
+    stargate: (_chain: Chain) => {
+      return getSigningCosmosClientOptions();
+    },
+    cosmwasm: (chain: Chain) => {
+      switch (chain.chain_name) {
+        case 'osmosis':
+          return {
+            gasPrice: GasPrice.fromString('0.0025uosmo')
+          };
+        case 'juno':
+          return {
+            gasPrice: GasPrice.fromString('0.0025ujuno')
+          };
+      }
+    }
+  };
+
   return (
-    <WalletManagerProvider
-      walletConnectClientMeta={{
-        name: 'CosmosWalletDApp',
-        description: 'A dApp using the @cosmos-kit/react library.',
-        url: 'https://github.com/cosmology-tech/cosmos-wallet/tree/main/packages/react',
-        // @cosmology-tech's GitHub avatar
-        icons: ['https://avatars.githubusercontent.com/u/101243801?s=200&v=4']
-      }}
-      renderLoader={() => <p>Loading...</p>}
-      localStorageKey={LOCAL_STORAGE_KEY}
-      defaultChainId={ChainInfoID.Cosmoshub4}
-      getSigningCosmWasmClientOptions={(chainInfo) => ({
-        gasPrice: GasPrice.fromString(
-          '0.0025' + chainInfo.feeCurrencies[0].coinMinimalDenom
-        )
-      })}
-      getSigningStargateClientOptions={(chainInfo) => ({
-        gasPrice: GasPrice.fromString(
-          '0.0025' + chainInfo.feeCurrencies[0].coinMinimalDenom
-        )
-      })}
-    >
-      <ChakraProvider theme={defaultTheme}>
+    <ChakraProvider theme={defaultTheme}>
+      <WalletProvider
+        chains={chains}
+        wallets={wallets}
+        signerOptions={signerOptions}
+      >
         <Component {...pageProps} />
-      </ChakraProvider>
-    </WalletManagerProvider>
+      </WalletProvider>
+    </ChakraProvider>
   );
 }
 

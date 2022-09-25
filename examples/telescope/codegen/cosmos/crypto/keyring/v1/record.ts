@@ -1,48 +1,88 @@
-import { Any } from "../../../../google/protobuf/any";
-import { BIP44Params } from "../../hd/v1/hd";
+import { Any, AnySDKType } from "../../../../google/protobuf/any";
+import { BIP44Params, BIP44ParamsSDKType } from "../../hd/v1/hd";
 import * as _m0 from "protobufjs/minimal";
-import { isSet } from "@osmonauts/helpers";
-
 /** Record is used for representing a key in the keyring. */
+
 export interface Record {
   /** name represents a name of Record */
   name: string;
-
   /** pub_key represents a public key in any format */
+
   pubKey: Any | undefined;
-
   /** local stores the public information about a locally stored key */
+
   local?: Record_Local | undefined;
-
   /** ledger stores the public information about a Ledger key */
+
   ledger?: Record_Ledger | undefined;
-
   /** Multi does not store any information. */
-  multi?: Record_Multi | undefined;
 
+  multi?: Record_Multi | undefined;
   /** Offline does not store any information. */
+
   offline?: Record_Offline | undefined;
 }
+/** Record is used for representing a key in the keyring. */
 
+export interface RecordSDKType {
+  /** name represents a name of Record */
+  name: string;
+  /** pub_key represents a public key in any format */
+
+  pub_key: AnySDKType | undefined;
+  /** local stores the public information about a locally stored key */
+
+  local?: Record_LocalSDKType | undefined;
+  /** ledger stores the public information about a Ledger key */
+
+  ledger?: Record_LedgerSDKType | undefined;
+  /** Multi does not store any information. */
+
+  multi?: Record_MultiSDKType | undefined;
+  /** Offline does not store any information. */
+
+  offline?: Record_OfflineSDKType | undefined;
+}
 /**
  * Item is a keyring item stored in a keyring backend.
  * Local item
  */
+
 export interface Record_Local {
   privKey: Any | undefined;
   privKeyType: string;
 }
+/**
+ * Item is a keyring item stored in a keyring backend.
+ * Local item
+ */
 
+export interface Record_LocalSDKType {
+  priv_key: AnySDKType | undefined;
+  priv_key_type: string;
+}
 /** Ledger item */
+
 export interface Record_Ledger {
   path: BIP44Params | undefined;
 }
+/** Ledger item */
 
+export interface Record_LedgerSDKType {
+  path: BIP44ParamsSDKType | undefined;
+}
 /** Multi item */
-export interface Record_Multi {}
 
+export interface Record_Multi {}
+/** Multi item */
+
+export interface Record_MultiSDKType {}
 /** Offline item */
+
 export interface Record_Offline {}
+/** Offline item */
+
+export interface Record_OfflineSDKType {}
 
 function createBaseRecord(): Record {
   return {
@@ -126,28 +166,6 @@ export const Record = {
     return message;
   },
 
-  fromJSON(object: any): Record {
-    return {
-      name: isSet(object.name) ? String(object.name) : "",
-      pubKey: isSet(object.pubKey) ? Any.fromJSON(object.pubKey) : undefined,
-      local: isSet(object.local) ? Record_Local.fromJSON(object.local) : undefined,
-      ledger: isSet(object.ledger) ? Record_Ledger.fromJSON(object.ledger) : undefined,
-      multi: isSet(object.multi) ? Record_Multi.fromJSON(object.multi) : undefined,
-      offline: isSet(object.offline) ? Record_Offline.fromJSON(object.offline) : undefined
-    };
-  },
-
-  toJSON(message: Record): unknown {
-    const obj: any = {};
-    message.name !== undefined && (obj.name = message.name);
-    message.pubKey !== undefined && (obj.pubKey = message.pubKey ? Any.toJSON(message.pubKey) : undefined);
-    message.local !== undefined && (obj.local = message.local ? Record_Local.toJSON(message.local) : undefined);
-    message.ledger !== undefined && (obj.ledger = message.ledger ? Record_Ledger.toJSON(message.ledger) : undefined);
-    message.multi !== undefined && (obj.multi = message.multi ? Record_Multi.toJSON(message.multi) : undefined);
-    message.offline !== undefined && (obj.offline = message.offline ? Record_Offline.toJSON(message.offline) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<Record>): Record {
     const message = createBaseRecord();
     message.name = object.name ?? "";
@@ -207,20 +225,6 @@ export const Record_Local = {
     return message;
   },
 
-  fromJSON(object: any): Record_Local {
-    return {
-      privKey: isSet(object.privKey) ? Any.fromJSON(object.privKey) : undefined,
-      privKeyType: isSet(object.privKeyType) ? String(object.privKeyType) : ""
-    };
-  },
-
-  toJSON(message: Record_Local): unknown {
-    const obj: any = {};
-    message.privKey !== undefined && (obj.privKey = message.privKey ? Any.toJSON(message.privKey) : undefined);
-    message.privKeyType !== undefined && (obj.privKeyType = message.privKeyType);
-    return obj;
-  },
-
   fromPartial(object: Partial<Record_Local>): Record_Local {
     const message = createBaseRecord_Local();
     message.privKey = object.privKey !== undefined && object.privKey !== null ? Any.fromPartial(object.privKey) : undefined;
@@ -267,18 +271,6 @@ export const Record_Ledger = {
     return message;
   },
 
-  fromJSON(object: any): Record_Ledger {
-    return {
-      path: isSet(object.path) ? BIP44Params.fromJSON(object.path) : undefined
-    };
-  },
-
-  toJSON(message: Record_Ledger): unknown {
-    const obj: any = {};
-    message.path !== undefined && (obj.path = message.path ? BIP44Params.toJSON(message.path) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<Record_Ledger>): Record_Ledger {
     const message = createBaseRecord_Ledger();
     message.path = object.path !== undefined && object.path !== null ? BIP44Params.fromPartial(object.path) : undefined;
@@ -314,15 +306,6 @@ export const Record_Multi = {
     return message;
   },
 
-  fromJSON(_: any): Record_Multi {
-    return {};
-  },
-
-  toJSON(_: Record_Multi): unknown {
-    const obj: any = {};
-    return obj;
-  },
-
   fromPartial(_: Partial<Record_Multi>): Record_Multi {
     const message = createBaseRecord_Multi();
     return message;
@@ -355,15 +338,6 @@ export const Record_Offline = {
     }
 
     return message;
-  },
-
-  fromJSON(_: any): Record_Offline {
-    return {};
-  },
-
-  toJSON(_: Record_Offline): unknown {
-    const obj: any = {};
-    return obj;
   },
 
   fromPartial(_: Partial<Record_Offline>): Record_Offline {

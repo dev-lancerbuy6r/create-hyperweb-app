@@ -1,16 +1,27 @@
 import { Timestamp } from "../../../google/protobuf/timestamp";
 import * as _m0 from "protobufjs/minimal";
-import { toTimestamp, Long, fromTimestamp, isSet, fromJsonTimestamp } from "@osmonauts/helpers";
-
+import { toTimestamp, Long, fromTimestamp } from "@osmonauts/helpers";
 /**
  * Equivocation implements the Evidence interface and defines evidence of double
  * signing misbehavior.
  */
+
 export interface Equivocation {
   height: Long;
   time: Date | undefined;
   power: Long;
   consensusAddress: string;
+}
+/**
+ * Equivocation implements the Evidence interface and defines evidence of double
+ * signing misbehavior.
+ */
+
+export interface EquivocationSDKType {
+  height: Long;
+  time: Date | undefined;
+  power: Long;
+  consensus_address: string;
 }
 
 function createBaseEquivocation(): Equivocation {
@@ -75,24 +86,6 @@ export const Equivocation = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): Equivocation {
-    return {
-      height: isSet(object.height) ? Long.fromString(object.height) : Long.ZERO,
-      time: isSet(object.time) ? fromJsonTimestamp(object.time) : undefined,
-      power: isSet(object.power) ? Long.fromString(object.power) : Long.ZERO,
-      consensusAddress: isSet(object.consensusAddress) ? String(object.consensusAddress) : ""
-    };
-  },
-
-  toJSON(message: Equivocation): unknown {
-    const obj: any = {};
-    message.height !== undefined && (obj.height = (message.height || Long.ZERO).toString());
-    message.time !== undefined && (obj.time = message.time.toISOString());
-    message.power !== undefined && (obj.power = (message.power || Long.ZERO).toString());
-    message.consensusAddress !== undefined && (obj.consensusAddress = message.consensusAddress);
-    return obj;
   },
 
   fromPartial(object: Partial<Equivocation>): Equivocation {

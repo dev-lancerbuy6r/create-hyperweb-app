@@ -1,76 +1,134 @@
-import { Any } from "../../../../google/protobuf/any";
-import { Plan } from "../../../../cosmos/upgrade/v1beta1/upgrade";
+import { Any, AnySDKType } from "../../../../google/protobuf/any";
+import { Plan, PlanSDKType } from "../../../../cosmos/upgrade/v1beta1/upgrade";
 import * as _m0 from "protobufjs/minimal";
-import { isSet, Long } from "@osmonauts/helpers";
-
+import { Long } from "@osmonauts/helpers";
 /**
  * IdentifiedClientState defines a client state with an additional client
  * identifier field.
  */
+
 export interface IdentifiedClientState {
   /** client identifier */
   clientId: string;
-
   /** client state */
+
   clientState: Any | undefined;
 }
+/**
+ * IdentifiedClientState defines a client state with an additional client
+ * identifier field.
+ */
 
+export interface IdentifiedClientStateSDKType {
+  /** client identifier */
+  client_id: string;
+  /** client state */
+
+  client_state: AnySDKType | undefined;
+}
 /**
  * ConsensusStateWithHeight defines a consensus state with an additional height
  * field.
  */
+
 export interface ConsensusStateWithHeight {
   /** consensus state height */
   height: Height | undefined;
-
   /** consensus state */
+
   consensusState: Any | undefined;
 }
+/**
+ * ConsensusStateWithHeight defines a consensus state with an additional height
+ * field.
+ */
 
+export interface ConsensusStateWithHeightSDKType {
+  /** consensus state height */
+  height: HeightSDKType | undefined;
+  /** consensus state */
+
+  consensus_state: AnySDKType | undefined;
+}
 /**
  * ClientConsensusStates defines all the stored consensus states for a given
  * client.
  */
+
 export interface ClientConsensusStates {
   /** client identifier */
   clientId: string;
-
   /** consensus states and their heights associated with the client */
+
   consensusStates: ConsensusStateWithHeight[];
 }
+/**
+ * ClientConsensusStates defines all the stored consensus states for a given
+ * client.
+ */
 
+export interface ClientConsensusStatesSDKType {
+  /** client identifier */
+  client_id: string;
+  /** consensus states and their heights associated with the client */
+
+  consensus_states: ConsensusStateWithHeightSDKType[];
+}
 /**
  * ClientUpdateProposal is a governance proposal. If it passes, the substitute
  * client's latest consensus state is copied over to the subject client. The proposal
  * handler may fail if the subject and the substitute do not match in client and
  * chain parameters (with exception to latest height, frozen height, and chain-id).
  */
+
 export interface ClientUpdateProposal {
   /** the title of the update proposal */
   title: string;
-
   /** the description of the proposal */
+
   description: string;
-
   /** the client identifier for the client to be updated if the proposal passes */
-  subjectClientId: string;
 
+  subjectClientId: string;
   /**
    * the substitute client identifier for the client standing in for the subject
    * client
    */
+
   substituteClientId: string;
 }
+/**
+ * ClientUpdateProposal is a governance proposal. If it passes, the substitute
+ * client's latest consensus state is copied over to the subject client. The proposal
+ * handler may fail if the subject and the substitute do not match in client and
+ * chain parameters (with exception to latest height, frozen height, and chain-id).
+ */
 
+export interface ClientUpdateProposalSDKType {
+  /** the title of the update proposal */
+  title: string;
+  /** the description of the proposal */
+
+  description: string;
+  /** the client identifier for the client to be updated if the proposal passes */
+
+  subject_client_id: string;
+  /**
+   * the substitute client identifier for the client standing in for the subject
+   * client
+   */
+
+  substitute_client_id: string;
+}
 /**
  * UpgradeProposal is a gov Content type for initiating an IBC breaking
  * upgrade.
  */
+
 export interface UpgradeProposal {
   title: string;
   description: string;
   plan: Plan | undefined;
-
   /**
    * An UpgradedClientState must be provided to perform an IBC breaking upgrade.
    * This will make the chain commit to the correct upgraded (self) client state
@@ -79,9 +137,29 @@ export interface UpgradeProposal {
    * of the chain. This will allow IBC connections to persist smoothly across
    * planned chain upgrades
    */
+
   upgradedClientState: Any | undefined;
 }
+/**
+ * UpgradeProposal is a gov Content type for initiating an IBC breaking
+ * upgrade.
+ */
 
+export interface UpgradeProposalSDKType {
+  title: string;
+  description: string;
+  plan: PlanSDKType | undefined;
+  /**
+   * An UpgradedClientState must be provided to perform an IBC breaking upgrade.
+   * This will make the chain commit to the correct upgraded (self) client state
+   * before the upgrade occurs, so that connecting chains can verify that the
+   * new upgraded client is valid by verifying a proof on the previous version
+   * of the chain. This will allow IBC connections to persist smoothly across
+   * planned chain upgrades
+   */
+
+  upgraded_client_state: AnySDKType | undefined;
+}
 /**
  * Height is a monotonically increasing data type
  * that can be compared against another Height for the purposes of updating and
@@ -94,18 +172,45 @@ export interface UpgradeProposal {
  * height continues to be monitonically increasing even as the RevisionHeight
  * gets reset
  */
+
 export interface Height {
   /** the revision that the client is currently on */
   revisionNumber: Long;
-
   /** the height within the given revision */
+
   revisionHeight: Long;
 }
+/**
+ * Height is a monotonically increasing data type
+ * that can be compared against another Height for the purposes of updating and
+ * freezing clients
+ * 
+ * Normally the RevisionHeight is incremented at each height while keeping
+ * RevisionNumber the same. However some consensus algorithms may choose to
+ * reset the height in certain conditions e.g. hard forks, state-machine
+ * breaking changes In these cases, the RevisionNumber is incremented so that
+ * height continues to be monitonically increasing even as the RevisionHeight
+ * gets reset
+ */
 
+export interface HeightSDKType {
+  /** the revision that the client is currently on */
+  revision_number: Long;
+  /** the height within the given revision */
+
+  revision_height: Long;
+}
 /** Params defines the set of IBC light client parameters. */
+
 export interface Params {
   /** allowed_clients defines the list of allowed client state types. */
   allowedClients: string[];
+}
+/** Params defines the set of IBC light client parameters. */
+
+export interface ParamsSDKType {
+  /** allowed_clients defines the list of allowed client state types. */
+  allowed_clients: string[];
 }
 
 function createBaseIdentifiedClientState(): IdentifiedClientState {
@@ -152,20 +257,6 @@ export const IdentifiedClientState = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): IdentifiedClientState {
-    return {
-      clientId: isSet(object.clientId) ? String(object.clientId) : "",
-      clientState: isSet(object.clientState) ? Any.fromJSON(object.clientState) : undefined
-    };
-  },
-
-  toJSON(message: IdentifiedClientState): unknown {
-    const obj: any = {};
-    message.clientId !== undefined && (obj.clientId = message.clientId);
-    message.clientState !== undefined && (obj.clientState = message.clientState ? Any.toJSON(message.clientState) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<IdentifiedClientState>): IdentifiedClientState {
@@ -223,20 +314,6 @@ export const ConsensusStateWithHeight = {
     return message;
   },
 
-  fromJSON(object: any): ConsensusStateWithHeight {
-    return {
-      height: isSet(object.height) ? Height.fromJSON(object.height) : undefined,
-      consensusState: isSet(object.consensusState) ? Any.fromJSON(object.consensusState) : undefined
-    };
-  },
-
-  toJSON(message: ConsensusStateWithHeight): unknown {
-    const obj: any = {};
-    message.height !== undefined && (obj.height = message.height ? Height.toJSON(message.height) : undefined);
-    message.consensusState !== undefined && (obj.consensusState = message.consensusState ? Any.toJSON(message.consensusState) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<ConsensusStateWithHeight>): ConsensusStateWithHeight {
     const message = createBaseConsensusStateWithHeight();
     message.height = object.height !== undefined && object.height !== null ? Height.fromPartial(object.height) : undefined;
@@ -290,26 +367,6 @@ export const ClientConsensusStates = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): ClientConsensusStates {
-    return {
-      clientId: isSet(object.clientId) ? String(object.clientId) : "",
-      consensusStates: Array.isArray(object?.consensusStates) ? object.consensusStates.map((e: any) => ConsensusStateWithHeight.fromJSON(e)) : []
-    };
-  },
-
-  toJSON(message: ClientConsensusStates): unknown {
-    const obj: any = {};
-    message.clientId !== undefined && (obj.clientId = message.clientId);
-
-    if (message.consensusStates) {
-      obj.consensusStates = message.consensusStates.map(e => e ? ConsensusStateWithHeight.toJSON(e) : undefined);
-    } else {
-      obj.consensusStates = [];
-    }
-
-    return obj;
   },
 
   fromPartial(object: Partial<ClientConsensusStates>): ClientConsensusStates {
@@ -383,24 +440,6 @@ export const ClientUpdateProposal = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): ClientUpdateProposal {
-    return {
-      title: isSet(object.title) ? String(object.title) : "",
-      description: isSet(object.description) ? String(object.description) : "",
-      subjectClientId: isSet(object.subjectClientId) ? String(object.subjectClientId) : "",
-      substituteClientId: isSet(object.substituteClientId) ? String(object.substituteClientId) : ""
-    };
-  },
-
-  toJSON(message: ClientUpdateProposal): unknown {
-    const obj: any = {};
-    message.title !== undefined && (obj.title = message.title);
-    message.description !== undefined && (obj.description = message.description);
-    message.subjectClientId !== undefined && (obj.subjectClientId = message.subjectClientId);
-    message.substituteClientId !== undefined && (obj.substituteClientId = message.substituteClientId);
-    return obj;
   },
 
   fromPartial(object: Partial<ClientUpdateProposal>): ClientUpdateProposal {
@@ -478,24 +517,6 @@ export const UpgradeProposal = {
     return message;
   },
 
-  fromJSON(object: any): UpgradeProposal {
-    return {
-      title: isSet(object.title) ? String(object.title) : "",
-      description: isSet(object.description) ? String(object.description) : "",
-      plan: isSet(object.plan) ? Plan.fromJSON(object.plan) : undefined,
-      upgradedClientState: isSet(object.upgradedClientState) ? Any.fromJSON(object.upgradedClientState) : undefined
-    };
-  },
-
-  toJSON(message: UpgradeProposal): unknown {
-    const obj: any = {};
-    message.title !== undefined && (obj.title = message.title);
-    message.description !== undefined && (obj.description = message.description);
-    message.plan !== undefined && (obj.plan = message.plan ? Plan.toJSON(message.plan) : undefined);
-    message.upgradedClientState !== undefined && (obj.upgradedClientState = message.upgradedClientState ? Any.toJSON(message.upgradedClientState) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<UpgradeProposal>): UpgradeProposal {
     const message = createBaseUpgradeProposal();
     message.title = object.title ?? "";
@@ -553,20 +574,6 @@ export const Height = {
     return message;
   },
 
-  fromJSON(object: any): Height {
-    return {
-      revisionNumber: isSet(object.revisionNumber) ? Long.fromString(object.revisionNumber) : Long.UZERO,
-      revisionHeight: isSet(object.revisionHeight) ? Long.fromString(object.revisionHeight) : Long.UZERO
-    };
-  },
-
-  toJSON(message: Height): unknown {
-    const obj: any = {};
-    message.revisionNumber !== undefined && (obj.revisionNumber = (message.revisionNumber || Long.UZERO).toString());
-    message.revisionHeight !== undefined && (obj.revisionHeight = (message.revisionHeight || Long.UZERO).toString());
-    return obj;
-  },
-
   fromPartial(object: Partial<Height>): Height {
     const message = createBaseHeight();
     message.revisionNumber = object.revisionNumber !== undefined && object.revisionNumber !== null ? Long.fromValue(object.revisionNumber) : Long.UZERO;
@@ -611,24 +618,6 @@ export const Params = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): Params {
-    return {
-      allowedClients: Array.isArray(object?.allowedClients) ? object.allowedClients.map((e: any) => String(e)) : []
-    };
-  },
-
-  toJSON(message: Params): unknown {
-    const obj: any = {};
-
-    if (message.allowedClients) {
-      obj.allowedClients = message.allowedClients.map(e => e);
-    } else {
-      obj.allowedClients = [];
-    }
-
-    return obj;
   },
 
   fromPartial(object: Partial<Params>): Params {

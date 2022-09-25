@@ -1,8 +1,6 @@
-import { Member, VoteOption, voteOptionFromJSON } from "./types";
-import { Any } from "../../../google/protobuf/any";
+import { voteOptionFromJSON } from "./types";
 import { AminoMsg } from "@cosmjs/amino";
 import { Long } from "@osmonauts/helpers";
-import { Timestamp } from "../../../google/protobuf/timestamp";
 import { execFromJSON, MsgCreateGroup, MsgUpdateGroupMembers, MsgUpdateGroupAdmin, MsgUpdateGroupMetadata, MsgCreateGroupPolicy, MsgCreateGroupWithPolicy, MsgUpdateGroupPolicyAdmin, MsgUpdateGroupPolicyDecisionPolicy, MsgUpdateGroupPolicyMetadata, MsgSubmitProposal, MsgWithdrawProposal, MsgVote, MsgExec, MsgLeaveGroup } from "./tx";
 export interface AminoMsgCreateGroup extends AminoMsg {
   type: "cosmos-sdk/MsgCreateGroup";
@@ -114,7 +112,7 @@ export interface AminoMsgUpdateGroupPolicyMetadata extends AminoMsg {
   };
 }
 export interface AminoMsgSubmitProposal extends AminoMsg {
-  type: "cosmos-sdk/MsgSubmitProposal";
+  type: "cosmos-sdk/group/MsgSubmitProposal";
   value: {
     address: string;
     proposers: string[];
@@ -127,14 +125,14 @@ export interface AminoMsgSubmitProposal extends AminoMsg {
   };
 }
 export interface AminoMsgWithdrawProposal extends AminoMsg {
-  type: "cosmos-sdk/MsgWithdrawProposal";
+  type: "cosmos-sdk/group/MsgWithdrawProposal";
   value: {
     proposal_id: string;
     address: string;
   };
 }
 export interface AminoMsgVote extends AminoMsg {
-  type: "cosmos-sdk/MsgVote";
+  type: "cosmos-sdk/group/MsgVote";
   value: {
     proposal_id: string;
     voter: string;
@@ -144,14 +142,14 @@ export interface AminoMsgVote extends AminoMsg {
   };
 }
 export interface AminoMsgExec extends AminoMsg {
-  type: "cosmos-sdk/MsgExec";
+  type: "cosmos-sdk/group/MsgExec";
   value: {
     proposal_id: string;
     signer: string;
   };
 }
 export interface AminoMsgLeaveGroup extends AminoMsg {
-  type: "cosmos-sdk/MsgLeaveGroup";
+  type: "cosmos-sdk/group/MsgLeaveGroup";
   value: {
     address: string;
     group_id: string;
@@ -448,7 +446,7 @@ export const AminoConverter = {
     }
   },
   "/cosmos.group.v1.MsgSubmitProposal": {
-    aminoType: "cosmos-sdk/MsgSubmitProposal",
+    aminoType: "cosmos-sdk/group/MsgSubmitProposal",
     toAmino: ({
       address,
       proposers,
@@ -487,7 +485,7 @@ export const AminoConverter = {
     }
   },
   "/cosmos.group.v1.MsgWithdrawProposal": {
-    aminoType: "cosmos-sdk/MsgWithdrawProposal",
+    aminoType: "cosmos-sdk/group/MsgWithdrawProposal",
     toAmino: ({
       proposalId,
       address
@@ -508,7 +506,7 @@ export const AminoConverter = {
     }
   },
   "/cosmos.group.v1.MsgVote": {
-    aminoType: "cosmos-sdk/MsgVote",
+    aminoType: "cosmos-sdk/group/MsgVote",
     toAmino: ({
       proposalId,
       voter,
@@ -541,7 +539,7 @@ export const AminoConverter = {
     }
   },
   "/cosmos.group.v1.MsgExec": {
-    aminoType: "cosmos-sdk/MsgExec",
+    aminoType: "cosmos-sdk/group/MsgExec",
     toAmino: ({
       proposalId,
       signer
@@ -562,7 +560,7 @@ export const AminoConverter = {
     }
   },
   "/cosmos.group.v1.MsgLeaveGroup": {
-    aminoType: "cosmos-sdk/MsgLeaveGroup",
+    aminoType: "cosmos-sdk/group/MsgLeaveGroup",
     toAmino: ({
       address,
       groupId

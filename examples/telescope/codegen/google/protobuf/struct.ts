@@ -1,14 +1,25 @@
 //@ts-nocheck
 import * as _m0 from "protobufjs/minimal";
-import { isSet, isObject } from "@osmonauts/helpers";
-
 /**
  * `NullValue` is a singleton enumeration to represent the null value for the
  * `Value` type union.
  * 
  * The JSON representation for `NullValue` is JSON `null`.
  */
+
 export enum NullValue {
+  /** NULL_VALUE - Null value. */
+  NULL_VALUE = 0,
+  UNRECOGNIZED = -1,
+}
+/**
+ * `NullValue` is a singleton enumeration to represent the null value for the
+ * `Value` type union.
+ * 
+ * The JSON representation for `NullValue` is JSON `null`.
+ */
+
+export enum NullValueSDKType {
   /** NULL_VALUE - Null value. */
   NULL_VALUE = 0,
   UNRECOGNIZED = -1,
@@ -38,7 +49,10 @@ export interface Struct_FieldsEntry {
   key: string;
   value: Value | undefined;
 }
-
+export interface Struct_FieldsEntrySDKType {
+  key: string;
+  value: ValueSDKType | undefined;
+}
 /**
  * `Struct` represents a structured data value, consisting of fields
  * which map to dynamically typed values. In some languages, `Struct`
@@ -49,13 +63,30 @@ export interface Struct_FieldsEntry {
  * 
  * The JSON representation for `Struct` is JSON object.
  */
+
 export interface Struct {
   /** Unordered map of dynamically typed values. */
   fields: {
     [key: string]: Value | undefined;
   };
 }
+/**
+ * `Struct` represents a structured data value, consisting of fields
+ * which map to dynamically typed values. In some languages, `Struct`
+ * might be supported by a native representation. For example, in
+ * scripting languages like JS a struct is represented as an
+ * object. The details of that representation are described together
+ * with the proto support for the language.
+ * 
+ * The JSON representation for `Struct` is JSON object.
+ */
 
+export interface StructSDKType {
+  /** Unordered map of dynamically typed values. */
+  fields: {
+    [key: string]: ValueSDKType | undefined;
+  };
+}
 /**
  * `Value` represents a dynamically typed value which can be either
  * null, a number, a string, a boolean, a recursive struct value, or a
@@ -64,34 +95,73 @@ export interface Struct {
  * 
  * The JSON representation for `Value` is JSON value.
  */
+
 export interface Value {
   /** Represents a null value. */
   nullValue?: NullValue;
-
   /** Represents a double value. */
+
   numberValue?: number;
-
   /** Represents a string value. */
+
   stringValue?: string;
-
   /** Represents a boolean value. */
+
   boolValue?: boolean;
-
   /** Represents a structured value. */
-  structValue?: Struct | undefined;
 
+  structValue?: Struct | undefined;
   /** Represents a repeated `Value`. */
+
   listValue?: ListValue | undefined;
 }
+/**
+ * `Value` represents a dynamically typed value which can be either
+ * null, a number, a string, a boolean, a recursive struct value, or a
+ * list of values. A producer of value is expected to set one of that
+ * variants, absence of any variant indicates an error.
+ * 
+ * The JSON representation for `Value` is JSON value.
+ */
 
+export interface ValueSDKType {
+  /** Represents a null value. */
+  null_value?: NullValueSDKType;
+  /** Represents a double value. */
+
+  number_value?: number;
+  /** Represents a string value. */
+
+  string_value?: string;
+  /** Represents a boolean value. */
+
+  bool_value?: boolean;
+  /** Represents a structured value. */
+
+  struct_value?: StructSDKType | undefined;
+  /** Represents a repeated `Value`. */
+
+  list_value?: ListValueSDKType | undefined;
+}
 /**
  * `ListValue` is a wrapper around a repeated field of values.
  * 
  * The JSON representation for `ListValue` is JSON array.
  */
+
 export interface ListValue {
   /** Repeated field of dynamically typed values. */
   values: Value[];
+}
+/**
+ * `ListValue` is a wrapper around a repeated field of values.
+ * 
+ * The JSON representation for `ListValue` is JSON array.
+ */
+
+export interface ListValueSDKType {
+  /** Repeated field of dynamically typed values. */
+  values: ValueSDKType[];
 }
 
 function createBaseStruct_FieldsEntry(): Struct_FieldsEntry {
@@ -138,20 +208,6 @@ export const Struct_FieldsEntry = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): Struct_FieldsEntry {
-    return {
-      key: isSet(object.key) ? String(object.key) : "",
-      value: isSet(object.value) ? Value.fromJSON(object.value) : undefined
-    };
-  },
-
-  toJSON(message: Struct_FieldsEntry): unknown {
-    const obj: any = {};
-    message.key !== undefined && (obj.key = message.key);
-    message.value !== undefined && (obj.value = message.value ? Value.toJSON(message.value) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<Struct_FieldsEntry>): Struct_FieldsEntry {
@@ -205,30 +261,6 @@ export const Struct = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): Struct {
-    return {
-      fields: isObject(object.fields) ? Object.entries(object.fields).reduce<{
-        [key: string]: Value;
-      }>((acc, [key, value]) => {
-        acc[key] = Value.fromJSON(value);
-        return acc;
-      }, {}) : {}
-    };
-  },
-
-  toJSON(message: Struct): unknown {
-    const obj: any = {};
-    obj.fields = {};
-
-    if (message.fields) {
-      Object.entries(message.fields).forEach(([k, v]) => {
-        obj.fields[k] = Value.toJSON(v);
-      });
-    }
-
-    return obj;
   },
 
   fromPartial(object: Partial<Struct>): Struct {
@@ -329,28 +361,6 @@ export const Value = {
     return message;
   },
 
-  fromJSON(object: any): Value {
-    return {
-      nullValue: isSet(object.nullValue) ? nullValueFromJSON(object.nullValue) : undefined,
-      numberValue: isSet(object.numberValue) ? Number(object.numberValue) : undefined,
-      stringValue: isSet(object.stringValue) ? String(object.stringValue) : undefined,
-      boolValue: isSet(object.boolValue) ? Boolean(object.boolValue) : undefined,
-      structValue: isSet(object.structValue) ? Struct.fromJSON(object.structValue) : undefined,
-      listValue: isSet(object.listValue) ? ListValue.fromJSON(object.listValue) : undefined
-    };
-  },
-
-  toJSON(message: Value): unknown {
-    const obj: any = {};
-    message.nullValue !== undefined && (obj.nullValue = nullValueToJSON(message.nullValue));
-    message.numberValue !== undefined && (obj.numberValue = message.numberValue);
-    message.stringValue !== undefined && (obj.stringValue = message.stringValue);
-    message.boolValue !== undefined && (obj.boolValue = message.boolValue);
-    message.structValue !== undefined && (obj.structValue = message.structValue ? Struct.toJSON(message.structValue) : undefined);
-    message.listValue !== undefined && (obj.listValue = message.listValue ? ListValue.toJSON(message.listValue) : undefined);
-    return obj;
-  },
-
   fromPartial(object: Partial<Value>): Value {
     const message = createBaseValue();
     message.nullValue = object.nullValue ?? undefined;
@@ -399,24 +409,6 @@ export const ListValue = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): ListValue {
-    return {
-      values: Array.isArray(object?.values) ? object.values.map((e: any) => Value.fromJSON(e)) : []
-    };
-  },
-
-  toJSON(message: ListValue): unknown {
-    const obj: any = {};
-
-    if (message.values) {
-      obj.values = message.values.map(e => e ? Value.toJSON(e) : undefined);
-    } else {
-      obj.values = [];
-    }
-
-    return obj;
   },
 
   fromPartial(object: Partial<ListValue>): ListValue {

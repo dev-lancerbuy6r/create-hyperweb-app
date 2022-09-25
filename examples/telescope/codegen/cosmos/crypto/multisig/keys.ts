@@ -1,15 +1,24 @@
-import { Any } from "../../../google/protobuf/any";
+import { Any, AnySDKType } from "../../../google/protobuf/any";
 import * as _m0 from "protobufjs/minimal";
-import { isSet } from "@osmonauts/helpers";
-
 /**
  * LegacyAminoPubKey specifies a public key type
  * which nests multiple public keys and a threshold,
  * it uses legacy amino address rules.
  */
+
 export interface LegacyAminoPubKey {
   threshold: number;
   publicKeys: Any[];
+}
+/**
+ * LegacyAminoPubKey specifies a public key type
+ * which nests multiple public keys and a threshold,
+ * it uses legacy amino address rules.
+ */
+
+export interface LegacyAminoPubKeySDKType {
+  threshold: number;
+  public_keys: AnySDKType[];
 }
 
 function createBaseLegacyAminoPubKey(): LegacyAminoPubKey {
@@ -56,26 +65,6 @@ export const LegacyAminoPubKey = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): LegacyAminoPubKey {
-    return {
-      threshold: isSet(object.threshold) ? Number(object.threshold) : 0,
-      publicKeys: Array.isArray(object?.publicKeys) ? object.publicKeys.map((e: any) => Any.fromJSON(e)) : []
-    };
-  },
-
-  toJSON(message: LegacyAminoPubKey): unknown {
-    const obj: any = {};
-    message.threshold !== undefined && (obj.threshold = Math.round(message.threshold));
-
-    if (message.publicKeys) {
-      obj.publicKeys = message.publicKeys.map(e => e ? Any.toJSON(e) : undefined);
-    } else {
-      obj.publicKeys = [];
-    }
-
-    return obj;
   },
 
   fromPartial(object: Partial<LegacyAminoPubKey>): LegacyAminoPubKey {

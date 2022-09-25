@@ -1,14 +1,18 @@
-import { Vote, LightBlock } from "./types";
+import { Vote, VoteSDKType, LightBlock, LightBlockSDKType } from "./types";
 import { Timestamp } from "../../google/protobuf/timestamp";
-import { Validator } from "./validator";
+import { Validator, ValidatorSDKType } from "./validator";
 import * as _m0 from "protobufjs/minimal";
-import { isSet, toTimestamp, Long, fromTimestamp, fromJsonTimestamp } from "@osmonauts/helpers";
+import { toTimestamp, Long, fromTimestamp } from "@osmonauts/helpers";
 export interface Evidence {
   duplicateVoteEvidence?: DuplicateVoteEvidence | undefined;
   lightClientAttackEvidence?: LightClientAttackEvidence | undefined;
 }
-
+export interface EvidenceSDKType {
+  duplicate_vote_evidence?: DuplicateVoteEvidenceSDKType | undefined;
+  light_client_attack_evidence?: LightClientAttackEvidenceSDKType | undefined;
+}
 /** DuplicateVoteEvidence contains evidence of a validator signed two conflicting votes. */
+
 export interface DuplicateVoteEvidence {
   voteA: Vote | undefined;
   voteB: Vote | undefined;
@@ -16,8 +20,17 @@ export interface DuplicateVoteEvidence {
   validatorPower: Long;
   timestamp: Date | undefined;
 }
+/** DuplicateVoteEvidence contains evidence of a validator signed two conflicting votes. */
 
+export interface DuplicateVoteEvidenceSDKType {
+  vote_a: VoteSDKType | undefined;
+  vote_b: VoteSDKType | undefined;
+  total_voting_power: Long;
+  validator_power: Long;
+  timestamp: Date | undefined;
+}
 /** LightClientAttackEvidence contains evidence of a set of validators attempting to mislead a light client. */
+
 export interface LightClientAttackEvidence {
   conflictingBlock: LightBlock | undefined;
   commonHeight: Long;
@@ -25,8 +38,20 @@ export interface LightClientAttackEvidence {
   totalVotingPower: Long;
   timestamp: Date | undefined;
 }
+/** LightClientAttackEvidence contains evidence of a set of validators attempting to mislead a light client. */
+
+export interface LightClientAttackEvidenceSDKType {
+  conflicting_block: LightBlockSDKType | undefined;
+  common_height: Long;
+  byzantine_validators: ValidatorSDKType[];
+  total_voting_power: Long;
+  timestamp: Date | undefined;
+}
 export interface EvidenceList {
   evidence: Evidence[];
+}
+export interface EvidenceListSDKType {
+  evidence: EvidenceSDKType[];
 }
 
 function createBaseEvidence(): Evidence {
@@ -73,20 +98,6 @@ export const Evidence = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): Evidence {
-    return {
-      duplicateVoteEvidence: isSet(object.duplicateVoteEvidence) ? DuplicateVoteEvidence.fromJSON(object.duplicateVoteEvidence) : undefined,
-      lightClientAttackEvidence: isSet(object.lightClientAttackEvidence) ? LightClientAttackEvidence.fromJSON(object.lightClientAttackEvidence) : undefined
-    };
-  },
-
-  toJSON(message: Evidence): unknown {
-    const obj: any = {};
-    message.duplicateVoteEvidence !== undefined && (obj.duplicateVoteEvidence = message.duplicateVoteEvidence ? DuplicateVoteEvidence.toJSON(message.duplicateVoteEvidence) : undefined);
-    message.lightClientAttackEvidence !== undefined && (obj.lightClientAttackEvidence = message.lightClientAttackEvidence ? LightClientAttackEvidence.toJSON(message.lightClientAttackEvidence) : undefined);
-    return obj;
   },
 
   fromPartial(object: Partial<Evidence>): Evidence {
@@ -169,26 +180,6 @@ export const DuplicateVoteEvidence = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): DuplicateVoteEvidence {
-    return {
-      voteA: isSet(object.voteA) ? Vote.fromJSON(object.voteA) : undefined,
-      voteB: isSet(object.voteB) ? Vote.fromJSON(object.voteB) : undefined,
-      totalVotingPower: isSet(object.totalVotingPower) ? Long.fromString(object.totalVotingPower) : Long.ZERO,
-      validatorPower: isSet(object.validatorPower) ? Long.fromString(object.validatorPower) : Long.ZERO,
-      timestamp: isSet(object.timestamp) ? fromJsonTimestamp(object.timestamp) : undefined
-    };
-  },
-
-  toJSON(message: DuplicateVoteEvidence): unknown {
-    const obj: any = {};
-    message.voteA !== undefined && (obj.voteA = message.voteA ? Vote.toJSON(message.voteA) : undefined);
-    message.voteB !== undefined && (obj.voteB = message.voteB ? Vote.toJSON(message.voteB) : undefined);
-    message.totalVotingPower !== undefined && (obj.totalVotingPower = (message.totalVotingPower || Long.ZERO).toString());
-    message.validatorPower !== undefined && (obj.validatorPower = (message.validatorPower || Long.ZERO).toString());
-    message.timestamp !== undefined && (obj.timestamp = message.timestamp.toISOString());
-    return obj;
   },
 
   fromPartial(object: Partial<DuplicateVoteEvidence>): DuplicateVoteEvidence {
@@ -276,32 +267,6 @@ export const LightClientAttackEvidence = {
     return message;
   },
 
-  fromJSON(object: any): LightClientAttackEvidence {
-    return {
-      conflictingBlock: isSet(object.conflictingBlock) ? LightBlock.fromJSON(object.conflictingBlock) : undefined,
-      commonHeight: isSet(object.commonHeight) ? Long.fromString(object.commonHeight) : Long.ZERO,
-      byzantineValidators: Array.isArray(object?.byzantineValidators) ? object.byzantineValidators.map((e: any) => Validator.fromJSON(e)) : [],
-      totalVotingPower: isSet(object.totalVotingPower) ? Long.fromString(object.totalVotingPower) : Long.ZERO,
-      timestamp: isSet(object.timestamp) ? fromJsonTimestamp(object.timestamp) : undefined
-    };
-  },
-
-  toJSON(message: LightClientAttackEvidence): unknown {
-    const obj: any = {};
-    message.conflictingBlock !== undefined && (obj.conflictingBlock = message.conflictingBlock ? LightBlock.toJSON(message.conflictingBlock) : undefined);
-    message.commonHeight !== undefined && (obj.commonHeight = (message.commonHeight || Long.ZERO).toString());
-
-    if (message.byzantineValidators) {
-      obj.byzantineValidators = message.byzantineValidators.map(e => e ? Validator.toJSON(e) : undefined);
-    } else {
-      obj.byzantineValidators = [];
-    }
-
-    message.totalVotingPower !== undefined && (obj.totalVotingPower = (message.totalVotingPower || Long.ZERO).toString());
-    message.timestamp !== undefined && (obj.timestamp = message.timestamp.toISOString());
-    return obj;
-  },
-
   fromPartial(object: Partial<LightClientAttackEvidence>): LightClientAttackEvidence {
     const message = createBaseLightClientAttackEvidence();
     message.conflictingBlock = object.conflictingBlock !== undefined && object.conflictingBlock !== null ? LightBlock.fromPartial(object.conflictingBlock) : undefined;
@@ -349,24 +314,6 @@ export const EvidenceList = {
     }
 
     return message;
-  },
-
-  fromJSON(object: any): EvidenceList {
-    return {
-      evidence: Array.isArray(object?.evidence) ? object.evidence.map((e: any) => Evidence.fromJSON(e)) : []
-    };
-  },
-
-  toJSON(message: EvidenceList): unknown {
-    const obj: any = {};
-
-    if (message.evidence) {
-      obj.evidence = message.evidence.map(e => e ? Evidence.toJSON(e) : undefined);
-    } else {
-      obj.evidence = [];
-    }
-
-    return obj;
   },
 
   fromPartial(object: Partial<EvidenceList>): EvidenceList {
