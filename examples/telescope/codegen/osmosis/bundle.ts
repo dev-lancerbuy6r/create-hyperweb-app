@@ -49,56 +49,42 @@ import * as _179 from "./txfees/v1beta1/feetoken";
 import * as _180 from "./txfees/v1beta1/genesis";
 import * as _181 from "./txfees/v1beta1/gov";
 import * as _182 from "./txfees/v1beta1/query";
-import * as _297 from "./gamm/pool-models/balancer/tx/tx.amino";
-import * as _298 from "./gamm/pool-models/stableswap/tx.amino";
-import * as _299 from "./gamm/v1beta1/tx.amino";
-import * as _300 from "./incentives/tx.amino";
-import * as _301 from "./lockup/tx.amino";
-import * as _302 from "./superfluid/tx.amino";
-import * as _303 from "./tokenfactory/v1beta1/tx.amino";
-import * as _304 from "./gamm/pool-models/balancer/tx/tx.registry";
-import * as _305 from "./gamm/pool-models/stableswap/tx.registry";
-import * as _306 from "./gamm/v1beta1/tx.registry";
-import * as _307 from "./incentives/tx.registry";
-import * as _308 from "./lockup/tx.registry";
-import * as _309 from "./superfluid/tx.registry";
-import * as _310 from "./tokenfactory/v1beta1/tx.registry";
-import * as _311 from "./claim/v1beta1/query.lcd";
-import * as _312 from "./epochs/query.lcd";
-import * as _313 from "./gamm/v1beta1/query.lcd";
-import * as _314 from "./gamm/v2/query.lcd";
-import * as _315 from "./ibc-rate-limit/v1beta1/query.lcd";
-import * as _316 from "./incentives/query.lcd";
-import * as _317 from "./lockup/query.lcd";
-import * as _318 from "./mint/v1beta1/query.lcd";
-import * as _319 from "./pool-incentives/v1beta1/query.lcd";
-import * as _320 from "./superfluid/query.lcd";
-import * as _321 from "./tokenfactory/v1beta1/query.lcd";
-import * as _322 from "./twap/v1beta1/query.lcd";
-import * as _323 from "./txfees/v1beta1/query.lcd";
-import * as _324 from "./claim/v1beta1/query.rpc.Query";
-import * as _325 from "./epochs/query.rpc.Query";
-import * as _326 from "./gamm/v1beta1/query.rpc.Query";
-import * as _327 from "./gamm/v2/query.rpc.Query";
-import * as _328 from "./ibc-rate-limit/v1beta1/query.rpc.Query";
-import * as _329 from "./incentives/query.rpc.Query";
-import * as _330 from "./lockup/query.rpc.Query";
-import * as _331 from "./mint/v1beta1/query.rpc.Query";
-import * as _332 from "./pool-incentives/v1beta1/query.rpc.Query";
-import * as _333 from "./superfluid/query.rpc.Query";
-import * as _334 from "./tokenfactory/v1beta1/query.rpc.Query";
-import * as _335 from "./twap/v1beta1/query.rpc.Query";
-import * as _336 from "./txfees/v1beta1/query.rpc.Query";
-import * as _337 from "./gamm/pool-models/balancer/tx/tx.rpc.msg";
-import * as _338 from "./gamm/pool-models/stableswap/tx.rpc.msg";
-import * as _339 from "./gamm/v1beta1/tx.rpc.msg";
-import * as _340 from "./incentives/tx.rpc.msg";
-import * as _341 from "./lockup/tx.rpc.msg";
-import * as _342 from "./superfluid/tx.rpc.msg";
-import * as _343 from "./tokenfactory/v1beta1/tx.rpc.msg";
-import * as _353 from "./lcd";
-import * as _354 from "./rpc.query";
-import * as _355 from "./rpc.tx";
+import * as _275 from "./gamm/pool-models/balancer/tx/tx.amino";
+import * as _276 from "./gamm/pool-models/stableswap/tx.amino";
+import * as _277 from "./gamm/v1beta1/tx.amino";
+import * as _278 from "./incentives/tx.amino";
+import * as _279 from "./lockup/tx.amino";
+import * as _280 from "./superfluid/tx.amino";
+import * as _281 from "./tokenfactory/v1beta1/tx.amino";
+import * as _282 from "./gamm/pool-models/balancer/tx/tx.registry";
+import * as _283 from "./gamm/pool-models/stableswap/tx.registry";
+import * as _284 from "./gamm/v1beta1/tx.registry";
+import * as _285 from "./incentives/tx.registry";
+import * as _286 from "./lockup/tx.registry";
+import * as _287 from "./superfluid/tx.registry";
+import * as _288 from "./tokenfactory/v1beta1/tx.registry";
+import * as _289 from "./claim/v1beta1/query.rpc.Query";
+import * as _290 from "./epochs/query.rpc.Query";
+import * as _291 from "./gamm/v1beta1/query.rpc.Query";
+import * as _292 from "./gamm/v2/query.rpc.Query";
+import * as _293 from "./ibc-rate-limit/v1beta1/query.rpc.Query";
+import * as _294 from "./incentives/query.rpc.Query";
+import * as _295 from "./lockup/query.rpc.Query";
+import * as _296 from "./mint/v1beta1/query.rpc.Query";
+import * as _297 from "./pool-incentives/v1beta1/query.rpc.Query";
+import * as _298 from "./superfluid/query.rpc.Query";
+import * as _299 from "./tokenfactory/v1beta1/query.rpc.Query";
+import * as _300 from "./twap/v1beta1/query.rpc.Query";
+import * as _301 from "./txfees/v1beta1/query.rpc.Query";
+import * as _302 from "./gamm/pool-models/balancer/tx/tx.rpc.msg";
+import * as _303 from "./gamm/pool-models/stableswap/tx.rpc.msg";
+import * as _304 from "./gamm/v1beta1/tx.rpc.msg";
+import * as _305 from "./incentives/tx.rpc.msg";
+import * as _306 from "./lockup/tx.rpc.msg";
+import * as _307 from "./superfluid/tx.rpc.msg";
+import * as _308 from "./tokenfactory/v1beta1/tx.rpc.msg";
+import * as _315 from "./rpc.query";
+import * as _316 from "./rpc.tx";
 export namespace osmosis {
   export namespace claim {
     export const v1beta1 = {
@@ -106,16 +92,14 @@ export namespace osmosis {
       ..._133,
       ..._134,
       ..._135,
-      ..._311,
-      ..._324
+      ..._289
     };
   }
   export namespace epochs {
     export const v1beta1 = {
       ..._136,
       ..._137,
-      ..._312,
-      ..._325
+      ..._290
     };
   }
   export namespace gamm {
@@ -124,43 +108,40 @@ export namespace osmosis {
       ..._139,
       ..._140,
       ..._141,
-      ..._299,
-      ..._306,
-      ..._313,
-      ..._326,
-      ..._339
+      ..._277,
+      ..._284,
+      ..._291,
+      ..._304
     };
     export namespace poolmodels {
       export namespace balancer {
         export const v1beta1 = {
           ..._142,
-          ..._297,
-          ..._304,
-          ..._337
+          ..._275,
+          ..._282,
+          ..._302
         };
       }
       export namespace stableswap {
         export const v1beta1 = {
           ..._143,
           ..._144,
-          ..._298,
-          ..._305,
-          ..._338
+          ..._276,
+          ..._283,
+          ..._303
         };
       }
     }
     export const v2 = {
       ..._145,
-      ..._314,
-      ..._327
+      ..._292
     };
   }
   export namespace ibcratelimit {
     export const v1beta1 = {
       ..._146,
       ..._147,
-      ..._315,
-      ..._328
+      ..._293
     };
   }
   export const incentives = {
@@ -169,11 +150,10 @@ export namespace osmosis {
     ..._150,
     ..._151,
     ..._152,
-    ..._300,
-    ..._307,
-    ..._316,
-    ..._329,
-    ..._340
+    ..._278,
+    ..._285,
+    ..._294,
+    ..._305
   };
   export const lockup = {
     ..._153,
@@ -181,19 +161,17 @@ export namespace osmosis {
     ..._155,
     ..._156,
     ..._157,
-    ..._301,
-    ..._308,
-    ..._317,
-    ..._330,
-    ..._341
+    ..._279,
+    ..._286,
+    ..._295,
+    ..._306
   };
   export namespace mint {
     export const v1beta1 = {
       ..._158,
       ..._159,
       ..._160,
-      ..._318,
-      ..._331
+      ..._296
     };
   }
   export namespace poolincentives {
@@ -202,8 +180,7 @@ export namespace osmosis {
       ..._162,
       ..._163,
       ..._164,
-      ..._319,
-      ..._332
+      ..._297
     };
   }
   export namespace store {
@@ -217,11 +194,10 @@ export namespace osmosis {
     ..._168,
     ..._169,
     ..._170,
-    ..._302,
-    ..._309,
-    ..._320,
-    ..._333,
-    ..._342
+    ..._280,
+    ..._287,
+    ..._298,
+    ..._307
   };
   export namespace tokenfactory {
     export const v1beta1 = {
@@ -230,11 +206,10 @@ export namespace osmosis {
       ..._173,
       ..._174,
       ..._175,
-      ..._303,
-      ..._310,
-      ..._321,
-      ..._334,
-      ..._343
+      ..._281,
+      ..._288,
+      ..._299,
+      ..._308
     };
   }
   export namespace twap {
@@ -242,8 +217,7 @@ export namespace osmosis {
       ..._176,
       ..._177,
       ..._178,
-      ..._322,
-      ..._335
+      ..._300
     };
   }
   export namespace txfees {
@@ -252,13 +226,11 @@ export namespace osmosis {
       ..._180,
       ..._181,
       ..._182,
-      ..._323,
-      ..._336
+      ..._301
     };
   }
   export const ClientFactory = {
-    ..._353,
-    ..._354,
-    ..._355
+    ..._315,
+    ..._316
   };
 }
