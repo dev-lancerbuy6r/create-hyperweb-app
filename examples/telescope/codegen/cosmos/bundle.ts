@@ -118,65 +118,47 @@ import * as _218 from "./slashing/v1beta1/tx.registry";
 import * as _219 from "./staking/v1beta1/tx.registry";
 import * as _220 from "./upgrade/v1beta1/tx.registry";
 import * as _221 from "./vesting/v1beta1/tx.registry";
-import * as _222 from "./auth/v1beta1/query.lcd";
-import * as _223 from "./authz/v1beta1/query.lcd";
-import * as _224 from "./bank/v1beta1/query.lcd";
-import * as _225 from "./base/tendermint/v1beta1/query.lcd";
-import * as _226 from "./distribution/v1beta1/query.lcd";
-import * as _227 from "./evidence/v1beta1/query.lcd";
-import * as _228 from "./feegrant/v1beta1/query.lcd";
-import * as _229 from "./gov/v1/query.lcd";
-import * as _230 from "./gov/v1beta1/query.lcd";
-import * as _231 from "./group/v1/query.lcd";
-import * as _232 from "./mint/v1beta1/query.lcd";
-import * as _233 from "./nft/v1beta1/query.lcd";
-import * as _234 from "./params/v1beta1/query.lcd";
-import * as _235 from "./slashing/v1beta1/query.lcd";
-import * as _236 from "./staking/v1beta1/query.lcd";
-import * as _237 from "./tx/v1beta1/service.lcd";
-import * as _238 from "./upgrade/v1beta1/query.lcd";
-import * as _239 from "./app/v1alpha1/query.rpc.Query";
-import * as _240 from "./auth/v1beta1/query.rpc.Query";
-import * as _241 from "./authz/v1beta1/query.rpc.Query";
-import * as _242 from "./bank/v1beta1/query.rpc.Query";
-import * as _243 from "./base/tendermint/v1beta1/query.rpc.Service";
-import * as _244 from "./distribution/v1beta1/query.rpc.Query";
-import * as _245 from "./evidence/v1beta1/query.rpc.Query";
-import * as _246 from "./feegrant/v1beta1/query.rpc.Query";
-import * as _247 from "./gov/v1/query.rpc.Query";
-import * as _248 from "./gov/v1beta1/query.rpc.Query";
-import * as _249 from "./group/v1/query.rpc.Query";
-import * as _250 from "./mint/v1beta1/query.rpc.Query";
-import * as _251 from "./nft/v1beta1/query.rpc.Query";
-import * as _252 from "./params/v1beta1/query.rpc.Query";
-import * as _253 from "./slashing/v1beta1/query.rpc.Query";
-import * as _254 from "./staking/v1beta1/query.rpc.Query";
-import * as _255 from "./tx/v1beta1/service.rpc.Service";
-import * as _256 from "./upgrade/v1beta1/query.rpc.Query";
-import * as _257 from "./authz/v1beta1/tx.rpc.msg";
-import * as _258 from "./bank/v1beta1/tx.rpc.msg";
-import * as _259 from "./crisis/v1beta1/tx.rpc.msg";
-import * as _260 from "./distribution/v1beta1/tx.rpc.msg";
-import * as _261 from "./evidence/v1beta1/tx.rpc.msg";
-import * as _262 from "./feegrant/v1beta1/tx.rpc.msg";
-import * as _263 from "./gov/v1/tx.rpc.msg";
-import * as _264 from "./gov/v1beta1/tx.rpc.msg";
-import * as _265 from "./group/v1/tx.rpc.msg";
-import * as _266 from "./nft/v1beta1/tx.rpc.msg";
-import * as _267 from "./slashing/v1beta1/tx.rpc.msg";
-import * as _268 from "./staking/v1beta1/tx.rpc.msg";
-import * as _269 from "./upgrade/v1beta1/tx.rpc.msg";
-import * as _270 from "./vesting/v1beta1/tx.rpc.msg";
-import * as _344 from "./lcd";
-import * as _345 from "./rpc.query";
-import * as _346 from "./rpc.tx";
+import * as _222 from "./app/v1alpha1/query.rpc.Query";
+import * as _223 from "./auth/v1beta1/query.rpc.Query";
+import * as _224 from "./authz/v1beta1/query.rpc.Query";
+import * as _225 from "./bank/v1beta1/query.rpc.Query";
+import * as _226 from "./base/tendermint/v1beta1/query.rpc.Service";
+import * as _227 from "./distribution/v1beta1/query.rpc.Query";
+import * as _228 from "./evidence/v1beta1/query.rpc.Query";
+import * as _229 from "./feegrant/v1beta1/query.rpc.Query";
+import * as _230 from "./gov/v1/query.rpc.Query";
+import * as _231 from "./gov/v1beta1/query.rpc.Query";
+import * as _232 from "./group/v1/query.rpc.Query";
+import * as _233 from "./mint/v1beta1/query.rpc.Query";
+import * as _234 from "./nft/v1beta1/query.rpc.Query";
+import * as _235 from "./params/v1beta1/query.rpc.Query";
+import * as _236 from "./slashing/v1beta1/query.rpc.Query";
+import * as _237 from "./staking/v1beta1/query.rpc.Query";
+import * as _238 from "./tx/v1beta1/service.rpc.Service";
+import * as _239 from "./upgrade/v1beta1/query.rpc.Query";
+import * as _240 from "./authz/v1beta1/tx.rpc.msg";
+import * as _241 from "./bank/v1beta1/tx.rpc.msg";
+import * as _242 from "./crisis/v1beta1/tx.rpc.msg";
+import * as _243 from "./distribution/v1beta1/tx.rpc.msg";
+import * as _244 from "./evidence/v1beta1/tx.rpc.msg";
+import * as _245 from "./feegrant/v1beta1/tx.rpc.msg";
+import * as _246 from "./gov/v1/tx.rpc.msg";
+import * as _247 from "./gov/v1beta1/tx.rpc.msg";
+import * as _248 from "./group/v1/tx.rpc.msg";
+import * as _249 from "./nft/v1beta1/tx.rpc.msg";
+import * as _250 from "./slashing/v1beta1/tx.rpc.msg";
+import * as _251 from "./staking/v1beta1/tx.rpc.msg";
+import * as _252 from "./upgrade/v1beta1/tx.rpc.msg";
+import * as _253 from "./vesting/v1beta1/tx.rpc.msg";
+import * as _309 from "./rpc.query";
+import * as _310 from "./rpc.tx";
 export namespace cosmos {
   export namespace app {
     export const v1alpha1 = {
       ..._2,
       ..._3,
       ..._4,
-      ..._239
+      ..._222
     };
   }
   export namespace auth {
@@ -184,8 +166,7 @@ export namespace cosmos {
       ..._5,
       ..._6,
       ..._7,
-      ..._222,
-      ..._240
+      ..._223
     };
   }
   export namespace authz {
@@ -197,9 +178,8 @@ export namespace cosmos {
       ..._12,
       ..._194,
       ..._208,
-      ..._223,
-      ..._241,
-      ..._257
+      ..._224,
+      ..._240
     };
   }
   export namespace bank {
@@ -211,9 +191,8 @@ export namespace cosmos {
       ..._17,
       ..._195,
       ..._209,
-      ..._224,
-      ..._242,
-      ..._258
+      ..._225,
+      ..._241
     };
   }
   export namespace base {
@@ -254,8 +233,7 @@ export namespace cosmos {
     export namespace tendermint {
       export const v1beta1 = {
         ..._26,
-        ..._225,
-        ..._243
+        ..._226
       };
     }
     export const v1beta1 = {
@@ -274,7 +252,7 @@ export namespace cosmos {
       ..._31,
       ..._196,
       ..._210,
-      ..._259
+      ..._242
     };
   }
   export namespace crypto {
@@ -309,9 +287,8 @@ export namespace cosmos {
       ..._41,
       ..._197,
       ..._211,
-      ..._226,
-      ..._244,
-      ..._260
+      ..._227,
+      ..._243
     };
   }
   export namespace evidence {
@@ -322,9 +299,8 @@ export namespace cosmos {
       ..._45,
       ..._198,
       ..._212,
-      ..._227,
-      ..._245,
-      ..._261
+      ..._228,
+      ..._244
     };
   }
   export namespace feegrant {
@@ -335,9 +311,8 @@ export namespace cosmos {
       ..._49,
       ..._199,
       ..._213,
-      ..._228,
-      ..._246,
-      ..._262
+      ..._229,
+      ..._245
     };
   }
   export namespace genutil {
@@ -353,9 +328,8 @@ export namespace cosmos {
       ..._54,
       ..._200,
       ..._214,
-      ..._229,
-      ..._247,
-      ..._263
+      ..._230,
+      ..._246
     };
     export const v1beta1 = {
       ..._55,
@@ -364,9 +338,8 @@ export namespace cosmos {
       ..._58,
       ..._201,
       ..._215,
-      ..._230,
-      ..._248,
-      ..._264
+      ..._231,
+      ..._247
     };
   }
   export namespace group {
@@ -378,9 +351,8 @@ export namespace cosmos {
       ..._63,
       ..._202,
       ..._216,
-      ..._231,
-      ..._249,
-      ..._265
+      ..._232,
+      ..._248
     };
   }
   export namespace mint {
@@ -388,8 +360,7 @@ export namespace cosmos {
       ..._64,
       ..._65,
       ..._66,
-      ..._232,
-      ..._250
+      ..._233
     };
   }
   export namespace msg {
@@ -406,9 +377,8 @@ export namespace cosmos {
       ..._72,
       ..._203,
       ..._217,
-      ..._233,
-      ..._251,
-      ..._266
+      ..._234,
+      ..._249
     };
   }
   export namespace orm {
@@ -423,8 +393,7 @@ export namespace cosmos {
     export const v1beta1 = {
       ..._75,
       ..._76,
-      ..._234,
-      ..._252
+      ..._235
     };
   }
   export namespace slashing {
@@ -435,9 +404,8 @@ export namespace cosmos {
       ..._80,
       ..._204,
       ..._218,
-      ..._235,
-      ..._253,
-      ..._267
+      ..._236,
+      ..._250
     };
   }
   export namespace staking {
@@ -449,9 +417,8 @@ export namespace cosmos {
       ..._85,
       ..._205,
       ..._219,
-      ..._236,
-      ..._254,
-      ..._268
+      ..._237,
+      ..._251
     };
   }
   export namespace tx {
@@ -463,8 +430,7 @@ export namespace cosmos {
     export const v1beta1 = {
       ..._87,
       ..._88,
-      ..._237,
-      ..._255
+      ..._238
     };
   }
   export namespace upgrade {
@@ -474,9 +440,8 @@ export namespace cosmos {
       ..._91,
       ..._206,
       ..._220,
-      ..._238,
-      ..._256,
-      ..._269
+      ..._239,
+      ..._252
     };
   }
   export namespace vesting {
@@ -485,12 +450,11 @@ export namespace cosmos {
       ..._93,
       ..._207,
       ..._221,
-      ..._270
+      ..._253
     };
   }
   export const ClientFactory = {
-    ..._344,
-    ..._345,
-    ..._346
+    ..._309,
+    ..._310
   };
 }
