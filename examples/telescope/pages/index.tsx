@@ -161,26 +161,6 @@ export default function Home() {
     )
   );
 
-  const {
-    data: validators,
-    isSuccess: isValidatorsLoaded,
-    isLoading: isFetchingValidators,
-  } = hooks.useValidators({
-    request: QueryValidatorsRequest.fromPartial({}),
-  });
-
-  console.log(
-    JSON.stringify(
-      {
-        validators,
-        isValidatorsLoaded,
-        isFetchingValidators,
-      },
-      null,
-      2
-    )
-  );
-
   return (
     <Container maxW="5xl" py={10}>
       <Head>
