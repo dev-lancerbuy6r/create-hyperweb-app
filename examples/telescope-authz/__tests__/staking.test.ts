@@ -1,5 +1,6 @@
 import { generateMnemonic } from '@confio/relayer/build/lib/helpers';
 import {
+  StdFee,
   assertIsDeliverTxSuccess,
   createProtobufRpcClient,
 } from '@cosmjs/stargate';
@@ -9,16 +10,26 @@ import BigNumber from 'bignumber.js';
 import { Tendermint34Client } from '@cosmjs/tendermint-rpc';
 import { QueryClient } from '@cosmjs/stargate';
 
-import { cosmos, getSigningOsmosisClient } from '../src/codegen';
+import {
+  EncodeObject,
+  TxRpc,
+  cosmos,
+  getSigningCosmosClient,
+} from '../src/codegen';
 import { useChain } from '../src';
 import './setup.test';
+import { MsgDelegate } from '../src/codegen/cosmos/staking/v1beta1/tx';
 
 describe('Staking tokens testing', () => {
-  let wallet, denom, address;
+  let wallet1, address1, denom;
+  let wallet2, address2;
   let chainInfo, getCoin, getStargateClient, getRpcEndpoint, creditFromFaucet;
 
   // Variables used accross testcases
   let queryClient;
+  let msgClient1;
+  let msgClient2;
+
   let validatorAddress;
   let delegationAmount;
 
@@ -33,27 +44,68 @@ describe('Staking tokens testing', () => {
     denom = getCoin().base;
 
     // Initialize wallet
-    wallet = await DirectSecp256k1HdWallet.fromMnemonic(generateMnemonic(), {
+    wallet1 = await DirectSecp256k1HdWallet.fromMnemonic(generateMnemonic(), {
       prefix: chainInfo.chain.bech32_prefix,
     });
-    address = (await wallet.getAccounts())[0].address;
+    address1 = (await wallet1.getAccounts())[0].address;
+
+    wallet2 = await DirectSecp256k1HdWallet.fromMnemonic(generateMnemonic(), {
+      prefix: chainInfo.chain.bech32_prefix,
+    });
+    address2 = (await wallet2.getAccounts())[0].address;
 
     const tmClient: any = await Tendermint34Client.connect(getRpcEndpoint());
     const client = new QueryClient(tmClient);
-    const rpc = createProtobufRpcClient(client);
+    const rpc1: any = createProtobufRpcClient(client);
+    const rpc2: any = createProtobufRpcClient(client);
+
+    const signingClient1 = await getSigningCosmosClient({
+      rpcEndpoint: getRpcEndpoint(),
+      signer: wallet1,
+    });
+    rpc1.signAndBroadcast = (
+      signerAddress: string,
+      messages: readonly EncodeObject[],
+      fee: number | StdFee | 'auto',
+      memo?: string | undefined
+    ) => {
+      return signingClient1.signAndBroadcast(signerAddress, messages, fee, memo);
+    };
+
+    const signingClient2 = await getSigningCosmosClient({
+      rpcEndpoint: getRpcEndpoint(),
+      signer: wallet2,
+    });
+    rpc2.signAndBroadcast = (
+      signerAddress: string,
+      messages: readonly EncodeObject[],
+      fee: number | StdFee | 'auto',
+      memo?: string | undefined
+    ) => {
+      return signingClient2.signAndBroadcast(signerAddress, messages, fee, memo);
+    };
 
     // Create custom cosmos interchain client
     queryClient = await cosmos.ClientFactory.createRPCQueryClient({
-      rpc,
+      rpc: rpc1,
+    });
+
+    msgClient1 = await cosmos.ClientFactory.createRPCMsgClient({
+      rpc: rpc1,
+    });
+
+    msgClient2 = await cosmos.ClientFactory.createRPCMsgClient({
+      rpc: rpc2,
     });
 
     // Transfer osmosis and ibc tokens to address, send only osmo to address
-    await creditFromFaucet(address);
+    await creditFromFaucet(address1);
+    await creditFromFaucet(address2);
   }, 200000);
 
   it('check address has tokens', async () => {
     const { balance } = await queryClient.cosmos.bank.v1beta1.balance({
-      address,
+      address: address1,
       denom,
     });
 
@@ -80,27 +132,19 @@ describe('Staking tokens testing', () => {
   });
 
   it('stake tokens to genesis validator', async () => {
-    const signingClient = await getSigningOsmosisClient({
+    const signingClient = await getSigningCosmosClient({
       rpcEndpoint: getRpcEndpoint(),
-      signer: wallet,
+      signer: wallet1,
     });
 
     const { balance } = await queryClient.cosmos.bank.v1beta1.balance({
-      address,
+      address: address1,
       denom,
     });
 
     // Stake half of the tokens
     // eslint-disable-next-line no-undef
     delegationAmount = (BigInt(balance.amount) / BigInt(2)).toString();
-    const msg = cosmos.staking.v1beta1.MessageComposer.fromPartial.delegate({
-      delegatorAddress: address,
-      validatorAddress: validatorAddress,
-      amount: {
-        amount: delegationAmount,
-        denom: balance.denom,
-      },
-    });
 
     const fee = {
       amount: [
@@ -112,14 +156,28 @@ describe('Staking tokens testing', () => {
       gas: '550000',
     };
 
-    const result = await signingClient.signAndBroadcast(address, [msg], fee);
+    let msg = MsgDelegate.fromPartial({
+      delegatorAddress: address1,
+      validatorAddress: validatorAddress,
+      amount: {
+        denom,
+        amount: delegationAmount,
+      },
+    });
+
+    const result = await msgClient1.cosmos.staking.v1beta1.delegate(
+      address1,
+      msg,
+      fee
+    );
+
     assertIsDeliverTxSuccess(result);
   });
 
   it('query delegation', async () => {
     const { delegationResponse } =
       await queryClient.cosmos.staking.v1beta1.delegation({
-        delegatorAddr: address,
+        delegatorAddr: address1,
         validatorAddr: validatorAddress,
       });
 
