@@ -2,7 +2,7 @@ import { Divider } from '@interchain-ui/react';
 import { useAuthzContext } from '@/context';
 import { Layout, LoginInfoBanner, StakingSection, Wallet } from '@/components';
 
-export default function SingleChain() {
+export default function Stake() {
   const { chainName, permission } = useAuthzContext();
 
   return (
