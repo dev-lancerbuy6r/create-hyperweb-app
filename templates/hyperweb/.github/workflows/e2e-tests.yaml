@@ -9,10 +9,6 @@ on:
       - main
   workflow_dispatch:
 
-permissions:
-  contents: read
-  packages: write
-
 jobs:
   e2e-tests:
     runs-on: ubuntu-latest
@@ -29,6 +25,9 @@ jobs:
 
       - name: Install Dependencies
         run: yarn install --frozen-lockfile
+
+      - name: Build contracts
+        run: yarn build
 
       - name: Set Up Starship Infrastructure
         id: starship-infra
