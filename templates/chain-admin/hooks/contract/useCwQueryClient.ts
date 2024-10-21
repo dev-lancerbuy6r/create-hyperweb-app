@@ -3,6 +3,10 @@ import { useChain } from '@cosmos-kit/react';
 import { useQuery } from '@tanstack/react-query';
 import { cosmwasm } from 'interchain-query';
 
+export type CwQueryClient = NonNullable<
+  Awaited<ReturnType<typeof useCwQueryClient>['data']>
+>;
+
 export const useCwQueryClient = () => {
   const { selectedChain } = useChainStore();
   const { getRpcEndpoint } = useChain(selectedChain);
